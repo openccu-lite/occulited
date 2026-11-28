@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-11-28T11:39:16Z",
+  "generated_at": "2026-11-28T18:56:21Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -4695,6 +4695,46 @@
     },
     "hobbyquaker/lite-addon-tools": {
       "releases": [
+        {
+          "tag_name": "v2026.08.2.1",
+          "name": "v2026.08.2.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-tools/releases/tag/v2026.08.2.1",
+          "published_at": "2026-11-28T12:25:38Z",
+          "assets": [
+            {
+              "name": "tools-aarch64-2026.08.2.1.tar.gz",
+              "size": 12987909,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-aarch64-2026.08.2.1.tar.gz"
+            },
+            {
+              "name": "tools-aarch64-2026.08.2.1.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-aarch64-2026.08.2.1.tar.gz.sha256"
+            },
+            {
+              "name": "tools-sources-2026.08.2.1.tar",
+              "size": 118456320,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-sources-2026.08.2.1.tar"
+            },
+            {
+              "name": "tools-sources-2026.08.2.1.tar.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-sources-2026.08.2.1.tar.sha256"
+            },
+            {
+              "name": "tools-x86_64-2026.08.2.1.tar.gz",
+              "size": 12039615,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-x86_64-2026.08.2.1.tar.gz"
+            },
+            {
+              "name": "tools-x86_64-2026.08.2.1.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-x86_64-2026.08.2.1.tar.gz.sha256"
+            }
+          ]
+        },
         {
           "tag_name": "v2026.08.1.1",
           "name": "v2026.08.1.1",
@@ -22881,6 +22921,71 @@
     "rdmtc/RedMatic": {
       "releases": [
         {
+          "tag_name": "v10.2.0",
+          "name": "v10.2.0",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/rdmtc/RedMatic/releases/tag/v10.2.0",
+          "published_at": "2026-11-28T13:12:05Z",
+          "assets": [
+            {
+              "name": "redmatic-10.2.0-sbom-nodes.json",
+              "size": 7585,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-10.2.0-sbom-nodes.json"
+            },
+            {
+              "name": "redmatic-10.2.0-sbom-runtime.json",
+              "size": 325989,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-10.2.0-sbom-runtime.json"
+            },
+            {
+              "name": "redmatic-10.2.0-sbom-www.json",
+              "size": 5564,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-10.2.0-sbom-www.json"
+            },
+            {
+              "name": "redmatic-10.2.0.tar.gz",
+              "size": 71699957,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-10.2.0.tar.gz"
+            },
+            {
+              "name": "redmatic-10.2.0.tar.gz.sha256",
+              "size": 89,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-10.2.0.tar.gz.sha256"
+            },
+            {
+              "name": "redmatic-aarch64-10.2.0.tar.gz",
+              "size": 103317904,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-aarch64-10.2.0.tar.gz"
+            },
+            {
+              "name": "redmatic-aarch64-10.2.0.tar.gz.sha256",
+              "size": 97,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-aarch64-10.2.0.tar.gz.sha256"
+            },
+            {
+              "name": "redmatic-armv7l-10.2.0.tar.gz",
+              "size": 71699957,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-armv7l-10.2.0.tar.gz"
+            },
+            {
+              "name": "redmatic-armv7l-10.2.0.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-armv7l-10.2.0.tar.gz.sha256"
+            },
+            {
+              "name": "redmatic-x86_64-10.2.0.tar.gz",
+              "size": 103320246,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-x86_64-10.2.0.tar.gz"
+            },
+            {
+              "name": "redmatic-x86_64-10.2.0.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v10.2.0/redmatic-x86_64-10.2.0.tar.gz.sha256"
+            }
+          ]
+        },
+        {
           "tag_name": "v10.1.0",
           "name": "v10.1.0",
           "draft": false,
@@ -23444,71 +23549,6 @@
               "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.5/redmatic-x86_64-9.17.5.tar.gz.sha256"
             }
           ]
-        },
-        {
-          "tag_name": "v9.17.4",
-          "name": "v9.17.4",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/rdmtc/RedMatic/releases/tag/v9.17.4",
-          "published_at": "2026-11-18T13:15:07Z",
-          "assets": [
-            {
-              "name": "redmatic-9.17.4-sbom-nodes.json",
-              "size": 7585,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-9.17.4-sbom-nodes.json"
-            },
-            {
-              "name": "redmatic-9.17.4-sbom-runtime.json",
-              "size": 325981,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-9.17.4-sbom-runtime.json"
-            },
-            {
-              "name": "redmatic-9.17.4-sbom-www.json",
-              "size": 5564,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-9.17.4-sbom-www.json"
-            },
-            {
-              "name": "redmatic-9.17.4.tar.gz",
-              "size": 64423941,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-9.17.4.tar.gz"
-            },
-            {
-              "name": "redmatic-9.17.4.tar.gz.sha256",
-              "size": 89,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-9.17.4.tar.gz.sha256"
-            },
-            {
-              "name": "redmatic-aarch64-9.17.4.tar.gz",
-              "size": 98575168,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-aarch64-9.17.4.tar.gz"
-            },
-            {
-              "name": "redmatic-aarch64-9.17.4.tar.gz.sha256",
-              "size": 97,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-aarch64-9.17.4.tar.gz.sha256"
-            },
-            {
-              "name": "redmatic-armv7l-9.17.4.tar.gz",
-              "size": 64423941,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-armv7l-9.17.4.tar.gz"
-            },
-            {
-              "name": "redmatic-armv7l-9.17.4.tar.gz.sha256",
-              "size": 96,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-armv7l-9.17.4.tar.gz.sha256"
-            },
-            {
-              "name": "redmatic-x86_64-9.17.4.tar.gz",
-              "size": 98564879,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-x86_64-9.17.4.tar.gz"
-            },
-            {
-              "name": "redmatic-x86_64-9.17.4.tar.gz.sha256",
-              "size": 96,
-              "browser_download_url": "https://github.com/rdmtc/RedMatic/releases/download/v9.17.4/redmatic-x86_64-9.17.4.tar.gz.sha256"
-            }
-          ]
         }
       ],
       "per_page": 10,
@@ -23530,7 +23570,7 @@
       "git": "https://github.com/rdmtc/RedMatic",
       "manifest": "addon_files/openccu-lite.json",
       "id": "redmatic",
-      "tag": "v10.1.0",
+      "tag": "v10.2.0",
       "release_repo": "rdmtc/RedMatic",
       "images": {
         "icon": "ok",
@@ -23642,7 +23682,7 @@
       "git": "https://github.com/hobbyquaker/lite-addon-tools",
       "manifest": "addon/openccu-lite.json",
       "id": "tools",
-      "tag": "v2026.08.1.1",
+      "tag": "v2026.08.2.1",
       "images": {
         "icon": "ok",
         "icon-dark": "ok"
