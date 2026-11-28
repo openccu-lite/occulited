@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-11-28T18:56:21Z",
+  "generated_at": "2026-11-28T21:01:16Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -2116,6 +2116,421 @@
     "hobbyquaker/homematic-manager": {
       "releases": [
         {
+          "tag_name": "v3.9.1",
+          "name": "v3.9.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/hobbyquaker/homematic-manager/releases/tag/v3.9.1",
+          "published_at": "2026-11-28T20:59:36Z",
+          "assets": [
+            {
+              "name": "hmm-ccu-aarch64-3.9.1.tar.gz",
+              "size": 51240522,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-aarch64-3.9.1.tar.gz"
+            },
+            {
+              "name": "hmm-ccu-aarch64-3.9.1.tar.gz.cdx.json",
+              "size": 22505,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-aarch64-3.9.1.tar.gz.cdx.json"
+            },
+            {
+              "name": "hmm-ccu-aarch64-3.9.1.tar.gz.sha256",
+              "size": 95,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-aarch64-3.9.1.tar.gz.sha256"
+            },
+            {
+              "name": "hmm-ccu-armv7l-3.9.1.tar.gz",
+              "size": 30744682,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-armv7l-3.9.1.tar.gz"
+            },
+            {
+              "name": "hmm-ccu-armv7l-3.9.1.tar.gz.cdx.json",
+              "size": 39003,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-armv7l-3.9.1.tar.gz.cdx.json"
+            },
+            {
+              "name": "hmm-ccu-armv7l-3.9.1.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-armv7l-3.9.1.tar.gz.sha256"
+            },
+            {
+              "name": "hmm-ccu-x86_64-3.9.1.tar.gz",
+              "size": 51560030,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-x86_64-3.9.1.tar.gz"
+            },
+            {
+              "name": "hmm-ccu-x86_64-3.9.1.tar.gz.cdx.json",
+              "size": 22498,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-x86_64-3.9.1.tar.gz.cdx.json"
+            },
+            {
+              "name": "hmm-ccu-x86_64-3.9.1.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/hmm-ccu-x86_64-3.9.1.tar.gz.sha256"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-arm64.AppImage",
+              "size": 129365966,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-arm64.AppImage"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-arm64.AppImage.cdx.json",
+              "size": 33883,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-arm64.AppImage.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-portable-arm64.exe",
+              "size": 107371020,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-portable-arm64.exe"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-portable-arm64.exe.cdx.json",
+              "size": 34148,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-portable-arm64.exe.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-portable-x64.exe",
+              "size": 113665446,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-portable-x64.exe"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-portable-x64.exe.cdx.json",
+              "size": 34144,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-portable-x64.exe.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-portable.exe",
+              "size": 220328335,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-portable.exe"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-portable.exe.cdx.json",
+              "size": 34136,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-portable.exe.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-universal-mac.zip",
+              "size": 230964816,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-universal-mac.zip"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-universal-mac.zip.blockmap",
+              "size": 241129,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-universal-mac.zip.blockmap"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-universal-mac.zip.cdx.json",
+              "size": 33631,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-universal-mac.zip.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-universal.dmg",
+              "size": 230977101,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-universal.dmg"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-universal.dmg.blockmap",
+              "size": 240719,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-universal.dmg.blockmap"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-universal.dmg.cdx.json",
+              "size": 33623,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-universal.dmg.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-x86_64.AppImage",
+              "size": 128043958,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-x86_64.AppImage"
+            },
+            {
+              "name": "Homematic-Manager-3.9.1-x86_64.AppImage.cdx.json",
+              "size": 33885,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-3.9.1-x86_64.AppImage.cdx.json"
+            },
+            {
+              "name": "homematic-manager-3.9.1.tgz",
+              "size": 1800181,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/homematic-manager-3.9.1.tgz"
+            },
+            {
+              "name": "homematic-manager-3.9.1.tgz.cdx.json",
+              "size": 21600,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/homematic-manager-3.9.1.tgz.cdx.json"
+            },
+            {
+              "name": "homematic-manager-docker-3.9.1.cdx.json",
+              "size": 323657,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/homematic-manager-docker-3.9.1.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-Setup-3.9.1.exe",
+              "size": 220627202,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-Setup-3.9.1.exe"
+            },
+            {
+              "name": "Homematic-Manager-Setup-3.9.1.exe.blockmap",
+              "size": 227782,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-Setup-3.9.1.exe.blockmap"
+            },
+            {
+              "name": "Homematic-Manager-Setup-3.9.1.exe.cdx.json",
+              "size": 34130,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/Homematic-Manager-Setup-3.9.1.exe.cdx.json"
+            },
+            {
+              "name": "homematic-manager_3.9.1_amd64.deb",
+              "size": 101880496,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/homematic-manager_3.9.1_amd64.deb"
+            },
+            {
+              "name": "homematic-manager_3.9.1_amd64.deb.cdx.json",
+              "size": 33868,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/homematic-manager_3.9.1_amd64.deb.cdx.json"
+            },
+            {
+              "name": "homematic-manager_3.9.1_arm64.deb",
+              "size": 97020448,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/homematic-manager_3.9.1_arm64.deb"
+            },
+            {
+              "name": "homematic-manager_3.9.1_arm64.deb.cdx.json",
+              "size": 33867,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/homematic-manager_3.9.1_arm64.deb.cdx.json"
+            },
+            {
+              "name": "latest-linux-arm64.yml",
+              "size": 561,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/latest-linux-arm64.yml"
+            },
+            {
+              "name": "latest-linux.yml",
+              "size": 564,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/latest-linux.yml"
+            },
+            {
+              "name": "latest-mac.yml",
+              "size": 547,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/latest-mac.yml"
+            },
+            {
+              "name": "latest.yml",
+              "size": 363,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/latest.yml"
+            },
+            {
+              "name": "sbom.cdx.json",
+              "size": 33805,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.1/sbom.cdx.json"
+            }
+          ]
+        },
+        {
+          "tag_name": "v3.9.0",
+          "name": "v3.9.0",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/hobbyquaker/homematic-manager/releases/tag/v3.9.0",
+          "published_at": "2026-11-28T20:38:47Z",
+          "assets": [
+            {
+              "name": "hmm-ccu-aarch64-3.9.0.tar.gz",
+              "size": 51240397,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-aarch64-3.9.0.tar.gz"
+            },
+            {
+              "name": "hmm-ccu-aarch64-3.9.0.tar.gz.cdx.json",
+              "size": 22505,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-aarch64-3.9.0.tar.gz.cdx.json"
+            },
+            {
+              "name": "hmm-ccu-aarch64-3.9.0.tar.gz.sha256",
+              "size": 95,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-aarch64-3.9.0.tar.gz.sha256"
+            },
+            {
+              "name": "hmm-ccu-armv7l-3.9.0.tar.gz",
+              "size": 30744377,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-armv7l-3.9.0.tar.gz"
+            },
+            {
+              "name": "hmm-ccu-armv7l-3.9.0.tar.gz.cdx.json",
+              "size": 39003,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-armv7l-3.9.0.tar.gz.cdx.json"
+            },
+            {
+              "name": "hmm-ccu-armv7l-3.9.0.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-armv7l-3.9.0.tar.gz.sha256"
+            },
+            {
+              "name": "hmm-ccu-x86_64-3.9.0.tar.gz",
+              "size": 51559494,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-x86_64-3.9.0.tar.gz"
+            },
+            {
+              "name": "hmm-ccu-x86_64-3.9.0.tar.gz.cdx.json",
+              "size": 22498,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-x86_64-3.9.0.tar.gz.cdx.json"
+            },
+            {
+              "name": "hmm-ccu-x86_64-3.9.0.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/hmm-ccu-x86_64-3.9.0.tar.gz.sha256"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-arm64.AppImage",
+              "size": 129365931,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-arm64.AppImage"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-arm64.AppImage.cdx.json",
+              "size": 33883,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-arm64.AppImage.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-portable-arm64.exe",
+              "size": 107371091,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-portable-arm64.exe"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-portable-arm64.exe.cdx.json",
+              "size": 34148,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-portable-arm64.exe.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-portable-x64.exe",
+              "size": 113665613,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-portable-x64.exe"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-portable-x64.exe.cdx.json",
+              "size": 34144,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-portable-x64.exe.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-portable.exe",
+              "size": 220328583,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-portable.exe"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-portable.exe.cdx.json",
+              "size": 34136,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-portable.exe.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-universal-mac.zip",
+              "size": 230964827,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-universal-mac.zip"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-universal-mac.zip.blockmap",
+              "size": 241044,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-universal-mac.zip.blockmap"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-universal-mac.zip.cdx.json",
+              "size": 33631,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-universal-mac.zip.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-universal.dmg",
+              "size": 230977306,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-universal.dmg"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-universal.dmg.blockmap",
+              "size": 240670,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-universal.dmg.blockmap"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-universal.dmg.cdx.json",
+              "size": 33623,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-universal.dmg.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-x86_64.AppImage",
+              "size": 128043899,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-x86_64.AppImage"
+            },
+            {
+              "name": "Homematic-Manager-3.9.0-x86_64.AppImage.cdx.json",
+              "size": 33885,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-3.9.0-x86_64.AppImage.cdx.json"
+            },
+            {
+              "name": "homematic-manager-3.9.0.tgz",
+              "size": 1800181,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/homematic-manager-3.9.0.tgz"
+            },
+            {
+              "name": "homematic-manager-3.9.0.tgz.cdx.json",
+              "size": 21600,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/homematic-manager-3.9.0.tgz.cdx.json"
+            },
+            {
+              "name": "Homematic-Manager-Setup-3.9.0.exe",
+              "size": 220627325,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-Setup-3.9.0.exe"
+            },
+            {
+              "name": "Homematic-Manager-Setup-3.9.0.exe.blockmap",
+              "size": 227574,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-Setup-3.9.0.exe.blockmap"
+            },
+            {
+              "name": "Homematic-Manager-Setup-3.9.0.exe.cdx.json",
+              "size": 34130,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/Homematic-Manager-Setup-3.9.0.exe.cdx.json"
+            },
+            {
+              "name": "homematic-manager_3.9.0_amd64.deb",
+              "size": 101881244,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/homematic-manager_3.9.0_amd64.deb"
+            },
+            {
+              "name": "homematic-manager_3.9.0_amd64.deb.cdx.json",
+              "size": 33868,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/homematic-manager_3.9.0_amd64.deb.cdx.json"
+            },
+            {
+              "name": "homematic-manager_3.9.0_arm64.deb",
+              "size": 97020056,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/homematic-manager_3.9.0_arm64.deb"
+            },
+            {
+              "name": "homematic-manager_3.9.0_arm64.deb.cdx.json",
+              "size": 33867,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/homematic-manager_3.9.0_arm64.deb.cdx.json"
+            },
+            {
+              "name": "latest-linux-arm64.yml",
+              "size": 561,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/latest-linux-arm64.yml"
+            },
+            {
+              "name": "latest-linux.yml",
+              "size": 564,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/latest-linux.yml"
+            },
+            {
+              "name": "latest-mac.yml",
+              "size": 547,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/latest-mac.yml"
+            },
+            {
+              "name": "latest.yml",
+              "size": 363,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/latest.yml"
+            },
+            {
+              "name": "sbom.cdx.json",
+              "size": 33805,
+              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.9.0/sbom.cdx.json"
+            }
+          ]
+        },
+        {
           "tag_name": "v3.8.0",
           "name": "v3.8.0",
           "draft": false,
@@ -3792,426 +4207,6 @@
               "name": "sbom.cdx.json",
               "size": 33287,
               "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.2/sbom.cdx.json"
-            }
-          ]
-        },
-        {
-          "tag_name": "v3.4.1",
-          "name": "v3.4.1",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/hobbyquaker/homematic-manager/releases/tag/v3.4.1",
-          "published_at": "2026-10-30T14:59:40Z",
-          "assets": [
-            {
-              "name": "hmm-ccu-aarch64-3.4.1.tar.gz",
-              "size": 46381454,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-aarch64-3.4.1.tar.gz"
-            },
-            {
-              "name": "hmm-ccu-aarch64-3.4.1.tar.gz.cdx.json",
-              "size": 22505,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-aarch64-3.4.1.tar.gz.cdx.json"
-            },
-            {
-              "name": "hmm-ccu-aarch64-3.4.1.tar.gz.sha256",
-              "size": 95,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-aarch64-3.4.1.tar.gz.sha256"
-            },
-            {
-              "name": "hmm-ccu-armv7l-3.4.1.tar.gz",
-              "size": 26891431,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-armv7l-3.4.1.tar.gz"
-            },
-            {
-              "name": "hmm-ccu-armv7l-3.4.1.tar.gz.cdx.json",
-              "size": 36663,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-armv7l-3.4.1.tar.gz.cdx.json"
-            },
-            {
-              "name": "hmm-ccu-armv7l-3.4.1.tar.gz.sha256",
-              "size": 94,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-armv7l-3.4.1.tar.gz.sha256"
-            },
-            {
-              "name": "hmm-ccu-x86_64-3.4.1.tar.gz",
-              "size": 46698197,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-x86_64-3.4.1.tar.gz"
-            },
-            {
-              "name": "hmm-ccu-x86_64-3.4.1.tar.gz.cdx.json",
-              "size": 22498,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-x86_64-3.4.1.tar.gz.cdx.json"
-            },
-            {
-              "name": "hmm-ccu-x86_64-3.4.1.tar.gz.sha256",
-              "size": 94,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/hmm-ccu-x86_64-3.4.1.tar.gz.sha256"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-arm64.AppImage",
-              "size": 129243146,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-arm64.AppImage"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-arm64.AppImage.cdx.json",
-              "size": 33883,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-arm64.AppImage.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-portable-arm64.exe",
-              "size": 107249786,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-portable-arm64.exe"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-portable-arm64.exe.cdx.json",
-              "size": 34148,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-portable-arm64.exe.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-portable-x64.exe",
-              "size": 113544402,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-portable-x64.exe"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-portable-x64.exe.cdx.json",
-              "size": 34144,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-portable-x64.exe.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-portable.exe",
-              "size": 220086071,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-portable.exe"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-portable.exe.cdx.json",
-              "size": 34136,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-portable.exe.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-universal-mac.zip",
-              "size": 230848762,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-universal-mac.zip"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-universal-mac.zip.blockmap",
-              "size": 241004,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-universal-mac.zip.blockmap"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-universal-mac.zip.cdx.json",
-              "size": 33631,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-universal-mac.zip.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-universal.dmg",
-              "size": 230873976,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-universal.dmg"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-universal.dmg.blockmap",
-              "size": 242383,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-universal.dmg.blockmap"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-universal.dmg.cdx.json",
-              "size": 33623,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-universal.dmg.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-x86_64.AppImage",
-              "size": 127925204,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-x86_64.AppImage"
-            },
-            {
-              "name": "Homematic-Manager-3.4.1-x86_64.AppImage.cdx.json",
-              "size": 33885,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-3.4.1-x86_64.AppImage.cdx.json"
-            },
-            {
-              "name": "homematic-manager-3.4.1.tgz",
-              "size": 1742275,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/homematic-manager-3.4.1.tgz"
-            },
-            {
-              "name": "homematic-manager-3.4.1.tgz.cdx.json",
-              "size": 21600,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/homematic-manager-3.4.1.tgz.cdx.json"
-            },
-            {
-              "name": "homematic-manager-docker-3.4.1.cdx.json",
-              "size": 412856,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/homematic-manager-docker-3.4.1.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-Setup-3.4.1.exe",
-              "size": 220384811,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-Setup-3.4.1.exe"
-            },
-            {
-              "name": "Homematic-Manager-Setup-3.4.1.exe.blockmap",
-              "size": 227397,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-Setup-3.4.1.exe.blockmap"
-            },
-            {
-              "name": "Homematic-Manager-Setup-3.4.1.exe.cdx.json",
-              "size": 34130,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/Homematic-Manager-Setup-3.4.1.exe.cdx.json"
-            },
-            {
-              "name": "homematic-manager_3.4.1_amd64.deb",
-              "size": 100713564,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/homematic-manager_3.4.1_amd64.deb"
-            },
-            {
-              "name": "homematic-manager_3.4.1_amd64.deb.cdx.json",
-              "size": 33868,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/homematic-manager_3.4.1_amd64.deb.cdx.json"
-            },
-            {
-              "name": "homematic-manager_3.4.1_arm64.deb",
-              "size": 95881648,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/homematic-manager_3.4.1_arm64.deb"
-            },
-            {
-              "name": "homematic-manager_3.4.1_arm64.deb.cdx.json",
-              "size": 33867,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/homematic-manager_3.4.1_arm64.deb.cdx.json"
-            },
-            {
-              "name": "latest-linux-arm64.yml",
-              "size": 561,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/latest-linux-arm64.yml"
-            },
-            {
-              "name": "latest-linux.yml",
-              "size": 564,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/latest-linux.yml"
-            },
-            {
-              "name": "latest-mac.yml",
-              "size": 547,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/latest-mac.yml"
-            },
-            {
-              "name": "latest.yml",
-              "size": 363,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/latest.yml"
-            },
-            {
-              "name": "sbom.cdx.json",
-              "size": 33805,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.1/sbom.cdx.json"
-            }
-          ]
-        },
-        {
-          "tag_name": "v3.4.0",
-          "name": "v3.4.0",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/hobbyquaker/homematic-manager/releases/tag/v3.4.0",
-          "published_at": "2026-10-27T15:43:52Z",
-          "assets": [
-            {
-              "name": "hmm-ccu-aarch64-3.4.0.tar.gz",
-              "size": 46365810,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-aarch64-3.4.0.tar.gz"
-            },
-            {
-              "name": "hmm-ccu-aarch64-3.4.0.tar.gz.cdx.json",
-              "size": 22505,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-aarch64-3.4.0.tar.gz.cdx.json"
-            },
-            {
-              "name": "hmm-ccu-aarch64-3.4.0.tar.gz.sha256",
-              "size": 95,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-aarch64-3.4.0.tar.gz.sha256"
-            },
-            {
-              "name": "hmm-ccu-armv7l-3.4.0.tar.gz",
-              "size": 26881619,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-armv7l-3.4.0.tar.gz"
-            },
-            {
-              "name": "hmm-ccu-armv7l-3.4.0.tar.gz.cdx.json",
-              "size": 36663,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-armv7l-3.4.0.tar.gz.cdx.json"
-            },
-            {
-              "name": "hmm-ccu-armv7l-3.4.0.tar.gz.sha256",
-              "size": 94,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-armv7l-3.4.0.tar.gz.sha256"
-            },
-            {
-              "name": "hmm-ccu-x86_64-3.4.0.tar.gz",
-              "size": 46692973,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-x86_64-3.4.0.tar.gz"
-            },
-            {
-              "name": "hmm-ccu-x86_64-3.4.0.tar.gz.cdx.json",
-              "size": 22498,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-x86_64-3.4.0.tar.gz.cdx.json"
-            },
-            {
-              "name": "hmm-ccu-x86_64-3.4.0.tar.gz.sha256",
-              "size": 94,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/hmm-ccu-x86_64-3.4.0.tar.gz.sha256"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-arm64.AppImage",
-              "size": 129222712,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-arm64.AppImage"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-arm64.AppImage.cdx.json",
-              "size": 33883,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-arm64.AppImage.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-portable-arm64.exe",
-              "size": 107234287,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-portable-arm64.exe"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-portable-arm64.exe.cdx.json",
-              "size": 34148,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-portable-arm64.exe.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-portable-x64.exe",
-              "size": 113528878,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-portable-x64.exe"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-portable-x64.exe.cdx.json",
-              "size": 34144,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-portable-x64.exe.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-portable.exe",
-              "size": 220055052,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-portable.exe"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-portable.exe.cdx.json",
-              "size": 34136,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-portable.exe.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-universal-mac.zip",
-              "size": 230827555,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-universal-mac.zip"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-universal-mac.zip.blockmap",
-              "size": 241159,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-universal-mac.zip.blockmap"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-universal-mac.zip.cdx.json",
-              "size": 33631,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-universal-mac.zip.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-universal.dmg",
-              "size": 230833570,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-universal.dmg"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-universal.dmg.blockmap",
-              "size": 241988,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-universal.dmg.blockmap"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-universal.dmg.cdx.json",
-              "size": 33623,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-universal.dmg.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-x86_64.AppImage",
-              "size": 127900696,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-x86_64.AppImage"
-            },
-            {
-              "name": "Homematic-Manager-3.4.0-x86_64.AppImage.cdx.json",
-              "size": 33885,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-3.4.0-x86_64.AppImage.cdx.json"
-            },
-            {
-              "name": "homematic-manager-3.4.0.tgz",
-              "size": 1733170,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/homematic-manager-3.4.0.tgz"
-            },
-            {
-              "name": "homematic-manager-3.4.0.tgz.cdx.json",
-              "size": 21600,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/homematic-manager-3.4.0.tgz.cdx.json"
-            },
-            {
-              "name": "homematic-manager-docker-3.4.0.cdx.json",
-              "size": 412856,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/homematic-manager-docker-3.4.0.cdx.json"
-            },
-            {
-              "name": "Homematic-Manager-Setup-3.4.0.exe",
-              "size": 220353800,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-Setup-3.4.0.exe"
-            },
-            {
-              "name": "Homematic-Manager-Setup-3.4.0.exe.blockmap",
-              "size": 227238,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-Setup-3.4.0.exe.blockmap"
-            },
-            {
-              "name": "Homematic-Manager-Setup-3.4.0.exe.cdx.json",
-              "size": 34130,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/Homematic-Manager-Setup-3.4.0.exe.cdx.json"
-            },
-            {
-              "name": "homematic-manager_3.4.0_amd64.deb",
-              "size": 101034360,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/homematic-manager_3.4.0_amd64.deb"
-            },
-            {
-              "name": "homematic-manager_3.4.0_amd64.deb.cdx.json",
-              "size": 33868,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/homematic-manager_3.4.0_amd64.deb.cdx.json"
-            },
-            {
-              "name": "homematic-manager_3.4.0_arm64.deb",
-              "size": 96198452,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/homematic-manager_3.4.0_arm64.deb"
-            },
-            {
-              "name": "homematic-manager_3.4.0_arm64.deb.cdx.json",
-              "size": 33867,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/homematic-manager_3.4.0_arm64.deb.cdx.json"
-            },
-            {
-              "name": "latest-linux-arm64.yml",
-              "size": 561,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/latest-linux-arm64.yml"
-            },
-            {
-              "name": "latest-linux.yml",
-              "size": 564,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/latest-linux.yml"
-            },
-            {
-              "name": "latest-mac.yml",
-              "size": 547,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/latest-mac.yml"
-            },
-            {
-              "name": "latest.yml",
-              "size": 363,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/latest.yml"
-            },
-            {
-              "name": "sbom.cdx.json",
-              "size": 33287,
-              "browser_download_url": "https://github.com/hobbyquaker/homematic-manager/releases/download/v3.4.0/sbom.cdx.json"
             }
           ]
         }
@@ -23560,7 +23555,7 @@
       "git": "https://github.com/hobbyquaker/homematic-manager",
       "manifest": "apps/ccu-addon/files/openccu-lite.json",
       "id": "hmm",
-      "tag": "v3.8.0",
+      "tag": "v3.9.1",
       "release_repo": "hobbyquaker/homematic-manager",
       "images": {
         "icon": "ok"
