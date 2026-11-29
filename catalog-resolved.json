@@ -1,10 +1,60 @@
 {
   "format": 1,
-  "generated_at": "2026-11-29T00:36:38Z",
+  "generated_at": "2026-11-29T08:10:12Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
       "releases": [
+        {
+          "tag_name": "v0.110.0",
+          "name": "v0.110.0",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/SukramJ/openccu-loom/releases/tag/v0.110.0",
+          "published_at": "2026-11-29T06:52:08Z",
+          "assets": [
+            {
+              "name": "checksums.txt",
+              "size": 530,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.110.0/checksums.txt"
+            },
+            {
+              "name": "hmcli_0.110.0_linux_amd64.tar.gz",
+              "size": 5880440,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.110.0/hmcli_0.110.0_linux_amd64.tar.gz"
+            },
+            {
+              "name": "openccu-loom-ccu-0.110.0.tar.gz",
+              "size": 91171590,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.110.0/openccu-loom-ccu-0.110.0.tar.gz"
+            },
+            {
+              "name": "openccu-loom-ccu-0.110.0.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.110.0/openccu-loom-ccu-0.110.0.tar.gz.sha256"
+            },
+            {
+              "name": "openccu-loom-remote_0.110.0_linux_amd64.tar.gz",
+              "size": 4150499,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.110.0/openccu-loom-remote_0.110.0_linux_amd64.tar.gz"
+            },
+            {
+              "name": "openccu-loom_0.110.0_linux_amd64.tar.gz",
+              "size": 32194364,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.110.0/openccu-loom_0.110.0_linux_amd64.tar.gz"
+            },
+            {
+              "name": "openccu-loom_0.110.0_linux_arm64.tar.gz",
+              "size": 30088439,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.110.0/openccu-loom_0.110.0_linux_arm64.tar.gz"
+            },
+            {
+              "name": "openccu-loom_0.110.0_linux_armv7.tar.gz",
+              "size": 30286937,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.110.0/openccu-loom_0.110.0_linux_armv7.tar.gz"
+            }
+          ]
+        },
         {
           "tag_name": "v0.109.1",
           "name": "v0.109.1",
@@ -452,56 +502,6 @@
               "name": "openccu-loom_0.105.0_linux_armv7.tar.gz",
               "size": 28283583,
               "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.105.0/openccu-loom_0.105.0_linux_armv7.tar.gz"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.104.1",
-          "name": "v0.104.1",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/SukramJ/openccu-loom/releases/tag/v0.104.1",
-          "published_at": "2026-11-15T14:29:00Z",
-          "assets": [
-            {
-              "name": "checksums.txt",
-              "size": 530,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.104.1/checksums.txt"
-            },
-            {
-              "name": "hmcli_0.104.1_linux_amd64.tar.gz",
-              "size": 5734864,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.104.1/hmcli_0.104.1_linux_amd64.tar.gz"
-            },
-            {
-              "name": "openccu-loom-ccu-0.104.1.tar.gz",
-              "size": 84852243,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.104.1/openccu-loom-ccu-0.104.1.tar.gz"
-            },
-            {
-              "name": "openccu-loom-ccu-0.104.1.tar.gz.sha256",
-              "size": 98,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.104.1/openccu-loom-ccu-0.104.1.tar.gz.sha256"
-            },
-            {
-              "name": "openccu-loom-remote_0.104.1_linux_amd64.tar.gz",
-              "size": 4106862,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.104.1/openccu-loom-remote_0.104.1_linux_amd64.tar.gz"
-            },
-            {
-              "name": "openccu-loom_0.104.1_linux_amd64.tar.gz",
-              "size": 29952432,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.104.1/openccu-loom_0.104.1_linux_amd64.tar.gz"
-            },
-            {
-              "name": "openccu-loom_0.104.1_linux_arm64.tar.gz",
-              "size": 28008119,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.104.1/openccu-loom_0.104.1_linux_arm64.tar.gz"
-            },
-            {
-              "name": "openccu-loom_0.104.1_linux_armv7.tar.gz",
-              "size": 28236343,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.104.1/openccu-loom_0.104.1_linux_armv7.tar.gz"
             }
           ]
         }
@@ -1018,6 +1018,46 @@
     "hobbyquaker/ccu-addon-battery": {
       "releases": [
         {
+          "tag_name": "v1.6.0",
+          "name": "v1.6.0",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/tag/v1.6.0",
+          "published_at": "2026-11-29T00:46:23Z",
+          "assets": [
+            {
+              "name": "battery-aarch64-1.6.0.tar.gz",
+              "size": 5052154,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.6.0/battery-aarch64-1.6.0.tar.gz"
+            },
+            {
+              "name": "battery-aarch64-1.6.0.tar.gz.sha256",
+              "size": 95,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.6.0/battery-aarch64-1.6.0.tar.gz.sha256"
+            },
+            {
+              "name": "battery-armv7l-1.6.0.tar.gz",
+              "size": 5149167,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.6.0/battery-armv7l-1.6.0.tar.gz"
+            },
+            {
+              "name": "battery-armv7l-1.6.0.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.6.0/battery-armv7l-1.6.0.tar.gz.sha256"
+            },
+            {
+              "name": "battery-x86_64-1.6.0.tar.gz",
+              "size": 5410886,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.6.0/battery-x86_64-1.6.0.tar.gz"
+            },
+            {
+              "name": "battery-x86_64-1.6.0.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.6.0/battery-x86_64-1.6.0.tar.gz.sha256"
+            }
+          ]
+        },
+        {
           "tag_name": "v1.5.10",
           "name": "v1.5.10",
           "draft": false,
@@ -1374,46 +1414,6 @@
               "name": "battery-x86_64-1.5.2.tar.gz.sha256",
               "size": 94,
               "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.2/battery-x86_64-1.5.2.tar.gz.sha256"
-            }
-          ]
-        },
-        {
-          "tag_name": "v1.5.1",
-          "name": "v1.5.1",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/tag/v1.5.1",
-          "published_at": "2026-11-21T21:08:01Z",
-          "assets": [
-            {
-              "name": "battery-aarch64-1.5.1.tar.gz",
-              "size": 5013223,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.1/battery-aarch64-1.5.1.tar.gz"
-            },
-            {
-              "name": "battery-aarch64-1.5.1.tar.gz.sha256",
-              "size": 95,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.1/battery-aarch64-1.5.1.tar.gz.sha256"
-            },
-            {
-              "name": "battery-armv7l-1.5.1.tar.gz",
-              "size": 5107303,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.1/battery-armv7l-1.5.1.tar.gz"
-            },
-            {
-              "name": "battery-armv7l-1.5.1.tar.gz.sha256",
-              "size": 94,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.1/battery-armv7l-1.5.1.tar.gz.sha256"
-            },
-            {
-              "name": "battery-x86_64-1.5.1.tar.gz",
-              "size": 5366553,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.1/battery-x86_64-1.5.1.tar.gz"
-            },
-            {
-              "name": "battery-x86_64-1.5.1.tar.gz.sha256",
-              "size": 94,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.1/battery-x86_64-1.5.1.tar.gz.sha256"
             }
           ]
         }
@@ -23611,7 +23611,7 @@
       "git": "https://github.com/hobbyquaker/ccu-addon-battery",
       "manifest": "addon/openccu-lite.json",
       "id": "battery",
-      "tag": "v1.5.10",
+      "tag": "v1.6.0",
       "release_repo": "hobbyquaker/ccu-addon-battery",
       "images": {
         "icon": "ok",
@@ -23737,7 +23737,7 @@
       "git": "https://github.com/SukramJ/openccu-loom",
       "manifest": "packaging/ccu-addon/ccu/openccu-lite.json",
       "id": "openccu-loom",
-      "tag": "v0.109.1",
+      "tag": "v0.110.0",
       "release_repo": "SukramJ/openccu-loom",
       "images": {
         "icon": "ok",
