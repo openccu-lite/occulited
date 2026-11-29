@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-11-29T17:48:52Z",
+  "generated_at": "2026-11-29T18:53:57Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -13687,156 +13687,6 @@
       "per_page": 10,
       "stars": 35
     },
-    "jp112sdl/JP-HB-Devices-addon": {
-      "releases": [
-        {
-          "tag_name": "6.3",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/6.3",
-          "published_at": "2026-11-13T17:01:53Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1814310,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/6.3/jp-hb-devices-addon.tgz"
-            }
-          ]
-        },
-        {
-          "tag_name": "6.2",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/6.2",
-          "published_at": "2026-11-08T14:09:37Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1814238,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/6.2/jp-hb-devices-addon.tgz"
-            }
-          ]
-        },
-        {
-          "tag_name": "6.1",
-          "name": "JP-HB-Devices-addon ",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/6.1",
-          "published_at": "2024-01-02T06:01:56Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1810766,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/6.1/jp-hb-devices-addon.tgz"
-            }
-          ]
-        },
-        {
-          "tag_name": "6.0",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/6.0",
-          "published_at": "2022-07-06T14:25:36Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1768493,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/6.0/jp-hb-devices-addon.tgz"
-            }
-          ]
-        },
-        {
-          "tag_name": "5.10",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/5.10",
-          "published_at": "2022-05-14T10:37:14Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1769351,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/5.10/jp-hb-devices-addon.tgz"
-            }
-          ]
-        },
-        {
-          "tag_name": "5.9a",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/5.9a",
-          "published_at": "2022-04-24T19:48:09Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1746799,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/5.9a/jp-hb-devices-addon.tgz"
-            }
-          ]
-        },
-        {
-          "tag_name": "5.9",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/5.9",
-          "published_at": "2022-04-19T13:00:16Z",
-          "assets": []
-        },
-        {
-          "tag_name": "5.8",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/5.8",
-          "published_at": "2021-11-23T05:58:21Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1624768,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/5.8/jp-hb-devices-addon.tgz"
-            }
-          ]
-        },
-        {
-          "tag_name": "5.7",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/5.7",
-          "published_at": "2021-11-23T05:58:11Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1625125,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/5.7/jp-hb-devices-addon.tgz"
-            }
-          ]
-        },
-        {
-          "tag_name": "5.6",
-          "name": "JP-HB-Devices-addon",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/tag/5.6",
-          "published_at": "2021-11-23T05:58:02Z",
-          "assets": [
-            {
-              "name": "jp-hb-devices-addon.tgz",
-              "size": 1625274,
-              "browser_download_url": "https://github.com/jp112sdl/JP-HB-Devices-addon/releases/download/5.6/jp-hb-devices-addon.tgz"
-            }
-          ]
-        }
-      ],
-      "per_page": 10,
-      "stars": 57
-    },
     "mdzio/ccu-jack": {
       "releases": [
         {
@@ -14342,6 +14192,92 @@
       ],
       "per_page": 10,
       "stars": 148
+    },
+    "openccu-lite/lite-addon-alarm": {
+      "releases": [
+        {
+          "tag_name": "v1.0.0-dev.1",
+          "name": "v1.0.0-dev.1",
+          "draft": false,
+          "prerelease": true,
+          "html_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/tag/v1.0.0-dev.1",
+          "published_at": "2026-11-29T16:03:51Z",
+          "assets": [
+            {
+              "name": "alarm-aarch64-1.0.0-dev.1.tar.gz",
+              "size": 12632429,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.1/alarm-aarch64-1.0.0-dev.1.tar.gz"
+            },
+            {
+              "name": "alarm-aarch64-1.0.0-dev.1.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.1/alarm-aarch64-1.0.0-dev.1.tar.gz.sha256"
+            },
+            {
+              "name": "alarm-armv7l-1.0.0-dev.1.tar.gz",
+              "size": 12905670,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.1/alarm-armv7l-1.0.0-dev.1.tar.gz"
+            },
+            {
+              "name": "alarm-armv7l-1.0.0-dev.1.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.1/alarm-armv7l-1.0.0-dev.1.tar.gz.sha256"
+            },
+            {
+              "name": "alarm-x86_64-1.0.0-dev.1.tar.gz",
+              "size": 13089038,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.1/alarm-x86_64-1.0.0-dev.1.tar.gz"
+            },
+            {
+              "name": "alarm-x86_64-1.0.0-dev.1.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.1/alarm-x86_64-1.0.0-dev.1.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v1.0.0-dev.0",
+          "name": "v1.0.0-dev.0",
+          "draft": false,
+          "prerelease": true,
+          "html_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/tag/v1.0.0-dev.0",
+          "published_at": "2026-11-29T14:02:37Z",
+          "assets": [
+            {
+              "name": "alarm-aarch64-1.0.0-dev.0.tar.gz",
+              "size": 9892927,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.0/alarm-aarch64-1.0.0-dev.0.tar.gz"
+            },
+            {
+              "name": "alarm-aarch64-1.0.0-dev.0.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.0/alarm-aarch64-1.0.0-dev.0.tar.gz.sha256"
+            },
+            {
+              "name": "alarm-armv7l-1.0.0-dev.0.tar.gz",
+              "size": 10159458,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.0/alarm-armv7l-1.0.0-dev.0.tar.gz"
+            },
+            {
+              "name": "alarm-armv7l-1.0.0-dev.0.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.0/alarm-armv7l-1.0.0-dev.0.tar.gz.sha256"
+            },
+            {
+              "name": "alarm-x86_64-1.0.0-dev.0.tar.gz",
+              "size": 10343694,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.0/alarm-x86_64-1.0.0-dev.0.tar.gz"
+            },
+            {
+              "name": "alarm-x86_64-1.0.0-dev.0.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.0/alarm-x86_64-1.0.0-dev.0.tar.gz.sha256"
+            }
+          ]
+        }
+      ],
+      "per_page": 10,
+      "stars": 0
     },
     "openccu-lite/lite-addon-logic": {
       "releases": [
@@ -24078,10 +24014,15 @@
       }
     },
     {
-      "git": "https://github.com/jp112sdl/JP-HB-Devices-addon",
-      "manifest": "catalog/manifests/jp-hb-devices-addon.json",
-      "id": "jp-hb-devices-addon",
-      "release_repo": "jp112sdl/JP-HB-Devices-addon"
+      "git": "https://github.com/openccu-lite/lite-addon-alarm",
+      "manifest": "addon/openccu-lite.json",
+      "id": "alarm",
+      "tag": "v1.0.0-dev.1",
+      "release_repo": "openccu-lite/lite-addon-alarm",
+      "images": {
+        "icon": "ok",
+        "icon-dark": "ok"
+      }
     },
     {
       "git": "https://github.com/SukramJ/openccu-loom",
