@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-11-30T21:30:29Z",
+  "generated_at": "2026-11-30T22:31:54Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -4862,6 +4862,161 @@
     },
     "hobbyquaker/openccu-lite": {
       "releases": [
+        {
+          "tag_name": "v2.1.0-dev.2",
+          "name": "v2.1.0-dev.2",
+          "draft": false,
+          "prerelease": true,
+          "html_url": "https://github.com/openccu-lite/openccu-lite/releases/tag/v2.1.0-dev.2",
+          "published_at": "2026-11-30T22:25:24Z",
+          "assets": [
+            {
+              "name": "occulited-asyncapi-2.1.0-dev.2.json",
+              "size": 56718,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-asyncapi-2.1.0-dev.2.json"
+            },
+            {
+              "name": "occulited-asyncapi-2.1.0-dev.2.json.sha256",
+              "size": 102,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-asyncapi-2.1.0-dev.2.json.sha256"
+            },
+            {
+              "name": "occulited-lite-rpc-methods-2.1.0-dev.2.json",
+              "size": 5148,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-lite-rpc-methods-2.1.0-dev.2.json"
+            },
+            {
+              "name": "occulited-lite-rpc-methods-2.1.0-dev.2.json.sha256",
+              "size": 110,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-lite-rpc-methods-2.1.0-dev.2.json.sha256"
+            },
+            {
+              "name": "occulited-openapi-2.1.0-dev.2.json",
+              "size": 1071077,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-openapi-2.1.0-dev.2.json"
+            },
+            {
+              "name": "occulited-openapi-2.1.0-dev.2.json.sha256",
+              "size": 101,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-openapi-2.1.0-dev.2.json.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2-ccu3.tgz",
+              "size": 309410594,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2-ccu3.tgz"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2-ccu3.tgz.sha256",
+              "size": 113,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2-ccu3.tgz.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.cdx.json",
+              "size": 2466139,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.cdx.json"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.cdx.json.sha256",
+              "size": 113,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.cdx.json.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.kernel-files.txt",
+              "size": 157624,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.kernel-files.txt"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.kernel-files.txt.sha256",
+              "size": 121,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.kernel-files.txt.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.zip",
+              "size": 313244912,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.zip"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.zip.sha256",
+              "size": 108,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.zip.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.cdx.json",
+              "size": 2473420,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.cdx.json"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.cdx.json.sha256",
+              "size": 113,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.cdx.json.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.kernel-files.txt",
+              "size": 157548,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.kernel-files.txt"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.kernel-files.txt.sha256",
+              "size": 121,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.kernel-files.txt.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.zip",
+              "size": 313280848,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.zip"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.zip.sha256",
+              "size": 108,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.zip.sha256"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.cdx.json",
+              "size": 2431852,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.cdx.json"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.cdx.json.sha256",
+              "size": 111,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.cdx.json.sha256"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.kernel-files.txt",
+              "size": 108221,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.kernel-files.txt"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.kernel-files.txt.sha256",
+              "size": 119,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.kernel-files.txt.sha256"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.ova",
+              "size": 311879680,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.ova"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.ova.sha256",
+              "size": 106,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.ova.sha256"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.zip",
+              "size": 306746772,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.zip"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.zip.sha256",
+              "size": 106,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.zip.sha256"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 3202,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/SHA256SUMS"
+            }
+          ]
+        },
         {
           "tag_name": "v2.1.0-dev.1",
           "name": "v2.1.0-dev.1",
@@ -15020,6 +15175,161 @@
     },
     "openccu-lite/openccu-lite": {
       "releases": [
+        {
+          "tag_name": "v2.1.0-dev.2",
+          "name": "v2.1.0-dev.2",
+          "draft": false,
+          "prerelease": true,
+          "html_url": "https://github.com/openccu-lite/openccu-lite/releases/tag/v2.1.0-dev.2",
+          "published_at": "2026-11-30T22:25:24Z",
+          "assets": [
+            {
+              "name": "occulited-asyncapi-2.1.0-dev.2.json",
+              "size": 56718,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-asyncapi-2.1.0-dev.2.json"
+            },
+            {
+              "name": "occulited-asyncapi-2.1.0-dev.2.json.sha256",
+              "size": 102,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-asyncapi-2.1.0-dev.2.json.sha256"
+            },
+            {
+              "name": "occulited-lite-rpc-methods-2.1.0-dev.2.json",
+              "size": 5148,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-lite-rpc-methods-2.1.0-dev.2.json"
+            },
+            {
+              "name": "occulited-lite-rpc-methods-2.1.0-dev.2.json.sha256",
+              "size": 110,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-lite-rpc-methods-2.1.0-dev.2.json.sha256"
+            },
+            {
+              "name": "occulited-openapi-2.1.0-dev.2.json",
+              "size": 1071077,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-openapi-2.1.0-dev.2.json"
+            },
+            {
+              "name": "occulited-openapi-2.1.0-dev.2.json.sha256",
+              "size": 101,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/occulited-openapi-2.1.0-dev.2.json.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2-ccu3.tgz",
+              "size": 309410594,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2-ccu3.tgz"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2-ccu3.tgz.sha256",
+              "size": 113,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2-ccu3.tgz.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.cdx.json",
+              "size": 2466139,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.cdx.json"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.cdx.json.sha256",
+              "size": 113,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.cdx.json.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.kernel-files.txt",
+              "size": 157624,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.kernel-files.txt"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.kernel-files.txt.sha256",
+              "size": 121,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.kernel-files.txt.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.zip",
+              "size": 313244912,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.zip"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi3-2.1.0-dev.2.zip.sha256",
+              "size": 108,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi3-2.1.0-dev.2.zip.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.cdx.json",
+              "size": 2473420,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.cdx.json"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.cdx.json.sha256",
+              "size": 113,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.cdx.json.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.kernel-files.txt",
+              "size": 157548,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.kernel-files.txt"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.kernel-files.txt.sha256",
+              "size": 121,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.kernel-files.txt.sha256"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.zip",
+              "size": 313280848,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.zip"
+            },
+            {
+              "name": "openccu-lite-aarch64-rpi4-2.1.0-dev.2.zip.sha256",
+              "size": 108,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-aarch64-rpi4-2.1.0-dev.2.zip.sha256"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.cdx.json",
+              "size": 2431852,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.cdx.json"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.cdx.json.sha256",
+              "size": 111,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.cdx.json.sha256"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.kernel-files.txt",
+              "size": 108221,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.kernel-files.txt"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.kernel-files.txt.sha256",
+              "size": 119,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.kernel-files.txt.sha256"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.ova",
+              "size": 311879680,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.ova"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.ova.sha256",
+              "size": 106,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.ova.sha256"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.zip",
+              "size": 306746772,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.zip"
+            },
+            {
+              "name": "openccu-lite-x86_64-ova-2.1.0-dev.2.zip.sha256",
+              "size": 106,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/openccu-lite-x86_64-ova-2.1.0-dev.2.zip.sha256"
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 3202,
+              "browser_download_url": "https://github.com/openccu-lite/openccu-lite/releases/download/v2.1.0-dev.2/SHA256SUMS"
+            }
+          ]
+        },
         {
           "tag_name": "v2.1.0-dev.1",
           "name": "v2.1.0-dev.1",
