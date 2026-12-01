@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-01T12:33:35Z",
+  "generated_at": "2026-12-01T14:02:01Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -4776,6 +4776,46 @@
     },
     "hobbyquaker/lite-addon-wireguard": {
       "releases": [
+        {
+          "tag_name": "v0.2.1",
+          "name": "v0.2.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/tag/v0.2.1",
+          "published_at": "2026-12-01T14:00:15Z",
+          "assets": [
+            {
+              "name": "wireguard-aarch64-0.2.1.tar.gz",
+              "size": 4083972,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-aarch64-0.2.1.tar.gz"
+            },
+            {
+              "name": "wireguard-aarch64-0.2.1.tar.gz.sha256",
+              "size": 97,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-aarch64-0.2.1.tar.gz.sha256"
+            },
+            {
+              "name": "wireguard-armv7l-0.2.1.tar.gz",
+              "size": 4303803,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-armv7l-0.2.1.tar.gz"
+            },
+            {
+              "name": "wireguard-armv7l-0.2.1.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-armv7l-0.2.1.tar.gz.sha256"
+            },
+            {
+              "name": "wireguard-x86_64-0.2.1.tar.gz",
+              "size": 4497171,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-x86_64-0.2.1.tar.gz"
+            },
+            {
+              "name": "wireguard-x86_64-0.2.1.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-x86_64-0.2.1.tar.gz.sha256"
+            }
+          ]
+        },
         {
           "tag_name": "v0.2.0",
           "name": "v0.2.0",
@@ -15213,6 +15253,132 @@
       "per_page": 10,
       "stars": 0
     },
+    "openccu-lite/lite-addon-wireguard": {
+      "releases": [
+        {
+          "tag_name": "v0.2.1",
+          "name": "v0.2.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/tag/v0.2.1",
+          "published_at": "2026-12-01T14:00:15Z",
+          "assets": [
+            {
+              "name": "wireguard-aarch64-0.2.1.tar.gz",
+              "size": 4083972,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-aarch64-0.2.1.tar.gz"
+            },
+            {
+              "name": "wireguard-aarch64-0.2.1.tar.gz.sha256",
+              "size": 97,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-aarch64-0.2.1.tar.gz.sha256"
+            },
+            {
+              "name": "wireguard-armv7l-0.2.1.tar.gz",
+              "size": 4303803,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-armv7l-0.2.1.tar.gz"
+            },
+            {
+              "name": "wireguard-armv7l-0.2.1.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-armv7l-0.2.1.tar.gz.sha256"
+            },
+            {
+              "name": "wireguard-x86_64-0.2.1.tar.gz",
+              "size": 4497171,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-x86_64-0.2.1.tar.gz"
+            },
+            {
+              "name": "wireguard-x86_64-0.2.1.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.1/wireguard-x86_64-0.2.1.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.2.0",
+          "name": "v0.2.0",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/tag/v0.2.0",
+          "published_at": "2026-10-30T14:29:01Z",
+          "assets": [
+            {
+              "name": "wireguard-aarch64-0.2.0.tar.gz",
+              "size": 4082382,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.0/wireguard-aarch64-0.2.0.tar.gz"
+            },
+            {
+              "name": "wireguard-aarch64-0.2.0.tar.gz.sha256",
+              "size": 97,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.0/wireguard-aarch64-0.2.0.tar.gz.sha256"
+            },
+            {
+              "name": "wireguard-armv7l-0.2.0.tar.gz",
+              "size": 4304068,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.0/wireguard-armv7l-0.2.0.tar.gz"
+            },
+            {
+              "name": "wireguard-armv7l-0.2.0.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.0/wireguard-armv7l-0.2.0.tar.gz.sha256"
+            },
+            {
+              "name": "wireguard-x86_64-0.2.0.tar.gz",
+              "size": 4497107,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.0/wireguard-x86_64-0.2.0.tar.gz"
+            },
+            {
+              "name": "wireguard-x86_64-0.2.0.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.2.0/wireguard-x86_64-0.2.0.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "v0.1.0",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/tag/v0.1.0",
+          "published_at": "2026-10-30T13:37:34Z",
+          "assets": [
+            {
+              "name": "wireguard-aarch64-0.1.0.tar.gz",
+              "size": 4040854,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.1.0/wireguard-aarch64-0.1.0.tar.gz"
+            },
+            {
+              "name": "wireguard-aarch64-0.1.0.tar.gz.sha256",
+              "size": 97,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.1.0/wireguard-aarch64-0.1.0.tar.gz.sha256"
+            },
+            {
+              "name": "wireguard-armv7l-0.1.0.tar.gz",
+              "size": 4259776,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.1.0/wireguard-armv7l-0.1.0.tar.gz"
+            },
+            {
+              "name": "wireguard-armv7l-0.1.0.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.1.0/wireguard-armv7l-0.1.0.tar.gz.sha256"
+            },
+            {
+              "name": "wireguard-x86_64-0.1.0.tar.gz",
+              "size": 4450330,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.1.0/wireguard-x86_64-0.1.0.tar.gz"
+            },
+            {
+              "name": "wireguard-x86_64-0.1.0.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-wireguard/releases/download/v0.1.0/wireguard-x86_64-0.1.0.tar.gz.sha256"
+            }
+          ]
+        }
+      ],
+      "per_page": 10,
+      "stars": 0
+    },
     "openccu-lite/openccu-lite": {
       "releases": [
         {
@@ -24641,8 +24807,8 @@
       "git": "https://github.com/hobbyquaker/lite-addon-wireguard",
       "manifest": "addon/openccu-lite.json",
       "id": "wireguard",
-      "tag": "v0.2.0",
-      "release_repo": "hobbyquaker/lite-addon-wireguard",
+      "tag": "v0.2.1",
+      "release_repo": "openccu-lite/lite-addon-wireguard",
       "images": {
         "icon": "ok",
         "icon-dark": "ok"
