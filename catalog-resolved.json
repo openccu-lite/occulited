@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-01T14:02:01Z",
+  "generated_at": "2026-12-01T14:21:14Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -4690,6 +4690,46 @@
     },
     "hobbyquaker/lite-addon-tools": {
       "releases": [
+        {
+          "tag_name": "v2026.08.2.2",
+          "name": "v2026.08.2.2",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-tools/releases/tag/v2026.08.2.2",
+          "published_at": "2026-12-01T14:19:35Z",
+          "assets": [
+            {
+              "name": "tools-aarch64-2026.08.2.2.tar.gz",
+              "size": 12987990,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-aarch64-2026.08.2.2.tar.gz"
+            },
+            {
+              "name": "tools-aarch64-2026.08.2.2.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-aarch64-2026.08.2.2.tar.gz.sha256"
+            },
+            {
+              "name": "tools-sources-2026.08.2.2.tar",
+              "size": 118456320,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-sources-2026.08.2.2.tar"
+            },
+            {
+              "name": "tools-sources-2026.08.2.2.tar.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-sources-2026.08.2.2.tar.sha256"
+            },
+            {
+              "name": "tools-x86_64-2026.08.2.2.tar.gz",
+              "size": 12039649,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-x86_64-2026.08.2.2.tar.gz"
+            },
+            {
+              "name": "tools-x86_64-2026.08.2.2.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-x86_64-2026.08.2.2.tar.gz.sha256"
+            }
+          ]
+        },
         {
           "tag_name": "v2026.08.2.1",
           "name": "v2026.08.2.1",
@@ -15253,6 +15293,132 @@
       "per_page": 10,
       "stars": 0
     },
+    "openccu-lite/lite-addon-tools": {
+      "releases": [
+        {
+          "tag_name": "v2026.08.2.2",
+          "name": "v2026.08.2.2",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-tools/releases/tag/v2026.08.2.2",
+          "published_at": "2026-12-01T14:19:35Z",
+          "assets": [
+            {
+              "name": "tools-aarch64-2026.08.2.2.tar.gz",
+              "size": 12987990,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-aarch64-2026.08.2.2.tar.gz"
+            },
+            {
+              "name": "tools-aarch64-2026.08.2.2.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-aarch64-2026.08.2.2.tar.gz.sha256"
+            },
+            {
+              "name": "tools-sources-2026.08.2.2.tar",
+              "size": 118456320,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-sources-2026.08.2.2.tar"
+            },
+            {
+              "name": "tools-sources-2026.08.2.2.tar.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-sources-2026.08.2.2.tar.sha256"
+            },
+            {
+              "name": "tools-x86_64-2026.08.2.2.tar.gz",
+              "size": 12039649,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-x86_64-2026.08.2.2.tar.gz"
+            },
+            {
+              "name": "tools-x86_64-2026.08.2.2.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.2/tools-x86_64-2026.08.2.2.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v2026.08.2.1",
+          "name": "v2026.08.2.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-tools/releases/tag/v2026.08.2.1",
+          "published_at": "2026-11-28T12:25:38Z",
+          "assets": [
+            {
+              "name": "tools-aarch64-2026.08.2.1.tar.gz",
+              "size": 12987909,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-aarch64-2026.08.2.1.tar.gz"
+            },
+            {
+              "name": "tools-aarch64-2026.08.2.1.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-aarch64-2026.08.2.1.tar.gz.sha256"
+            },
+            {
+              "name": "tools-sources-2026.08.2.1.tar",
+              "size": 118456320,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-sources-2026.08.2.1.tar"
+            },
+            {
+              "name": "tools-sources-2026.08.2.1.tar.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-sources-2026.08.2.1.tar.sha256"
+            },
+            {
+              "name": "tools-x86_64-2026.08.2.1.tar.gz",
+              "size": 12039615,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-x86_64-2026.08.2.1.tar.gz"
+            },
+            {
+              "name": "tools-x86_64-2026.08.2.1.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.2.1/tools-x86_64-2026.08.2.1.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v2026.08.1.1",
+          "name": "v2026.08.1.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-tools/releases/tag/v2026.08.1.1",
+          "published_at": "2026-11-11T18:57:29Z",
+          "assets": [
+            {
+              "name": "tools-aarch64-2026.08.1.1.tar.gz",
+              "size": 12987761,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.1.1/tools-aarch64-2026.08.1.1.tar.gz"
+            },
+            {
+              "name": "tools-aarch64-2026.08.1.1.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.1.1/tools-aarch64-2026.08.1.1.tar.gz.sha256"
+            },
+            {
+              "name": "tools-sources-2026.08.1.1.tar",
+              "size": 118312960,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.1.1/tools-sources-2026.08.1.1.tar"
+            },
+            {
+              "name": "tools-sources-2026.08.1.1.tar.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.1.1/tools-sources-2026.08.1.1.tar.sha256"
+            },
+            {
+              "name": "tools-x86_64-2026.08.1.1.tar.gz",
+              "size": 12036228,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.1.1/tools-x86_64-2026.08.1.1.tar.gz"
+            },
+            {
+              "name": "tools-x86_64-2026.08.1.1.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tools/releases/download/v2026.08.1.1/tools-x86_64-2026.08.1.1.tar.gz.sha256"
+            }
+          ]
+        }
+      ],
+      "per_page": 10,
+      "stars": 2
+    },
     "openccu-lite/lite-addon-wireguard": {
       "releases": [
         {
@@ -24829,7 +24995,8 @@
       "git": "https://github.com/hobbyquaker/lite-addon-tools",
       "manifest": "addon/openccu-lite.json",
       "id": "tools",
-      "tag": "v2026.08.2.1",
+      "tag": "v2026.08.2.2",
+      "release_repo": "openccu-lite/lite-addon-tools",
       "images": {
         "icon": "ok",
         "icon-dark": "ok"
