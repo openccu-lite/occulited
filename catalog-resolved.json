@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-01T09:23:19Z",
+  "generated_at": "2026-12-01T10:54:42Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -14506,6 +14506,46 @@
     "openccu-lite/lite-addon-alarm": {
       "releases": [
         {
+          "tag_name": "v1.0.0-dev.3",
+          "name": "v1.0.0-dev.3",
+          "draft": false,
+          "prerelease": true,
+          "html_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/tag/v1.0.0-dev.3",
+          "published_at": "2026-12-01T09:35:24Z",
+          "assets": [
+            {
+              "name": "alarm-aarch64-1.0.0-dev.3.tar.gz",
+              "size": 12640921,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.3/alarm-aarch64-1.0.0-dev.3.tar.gz"
+            },
+            {
+              "name": "alarm-aarch64-1.0.0-dev.3.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.3/alarm-aarch64-1.0.0-dev.3.tar.gz.sha256"
+            },
+            {
+              "name": "alarm-armv7l-1.0.0-dev.3.tar.gz",
+              "size": 12912471,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.3/alarm-armv7l-1.0.0-dev.3.tar.gz"
+            },
+            {
+              "name": "alarm-armv7l-1.0.0-dev.3.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.3/alarm-armv7l-1.0.0-dev.3.tar.gz.sha256"
+            },
+            {
+              "name": "alarm-x86_64-1.0.0-dev.3.tar.gz",
+              "size": 13097405,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.3/alarm-x86_64-1.0.0-dev.3.tar.gz"
+            },
+            {
+              "name": "alarm-x86_64-1.0.0-dev.3.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-alarm/releases/download/v1.0.0-dev.3/alarm-x86_64-1.0.0-dev.3.tar.gz.sha256"
+            }
+          ]
+        },
+        {
           "tag_name": "v1.0.0-dev.2",
           "name": "v1.0.0-dev.2",
           "draft": false,
@@ -24677,7 +24717,7 @@
       "git": "https://github.com/openccu-lite/lite-addon-alarm",
       "manifest": "addon/openccu-lite.json",
       "id": "alarm",
-      "tag": "v1.0.0-dev.2",
+      "tag": "v1.0.0-dev.3",
       "release_repo": "openccu-lite/lite-addon-alarm",
       "images": {
         "icon": "ok",
