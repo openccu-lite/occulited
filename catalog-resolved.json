@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-03T11:34:12Z",
+  "generated_at": "2026-12-03T16:36:53Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -1710,6 +1710,46 @@
     "hobbyquaker/hm2mqtt.js": {
       "releases": [
         {
+          "tag_name": "v3.12.1",
+          "name": "v3.12.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/tag/v3.12.1",
+          "published_at": "2026-12-03T16:35:06Z",
+          "assets": [
+            {
+              "name": "hm2mqtt-ccu-aarch64-3.12.1.tar.gz",
+              "size": 47373690,
+              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.12.1/hm2mqtt-ccu-aarch64-3.12.1.tar.gz"
+            },
+            {
+              "name": "hm2mqtt-ccu-aarch64-3.12.1.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.12.1/hm2mqtt-ccu-aarch64-3.12.1.tar.gz.sha256"
+            },
+            {
+              "name": "hm2mqtt-ccu-armv7l-3.12.1.tar.gz",
+              "size": 27712629,
+              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.12.1/hm2mqtt-ccu-armv7l-3.12.1.tar.gz"
+            },
+            {
+              "name": "hm2mqtt-ccu-armv7l-3.12.1.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.12.1/hm2mqtt-ccu-armv7l-3.12.1.tar.gz.sha256"
+            },
+            {
+              "name": "hm2mqtt-ccu-x86_64-3.12.1.tar.gz",
+              "size": 47772003,
+              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.12.1/hm2mqtt-ccu-x86_64-3.12.1.tar.gz"
+            },
+            {
+              "name": "hm2mqtt-ccu-x86_64-3.12.1.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.12.1/hm2mqtt-ccu-x86_64-3.12.1.tar.gz.sha256"
+            }
+          ]
+        },
+        {
           "tag_name": "v3.12.0",
           "name": "v3.12.0",
           "draft": false,
@@ -2066,46 +2106,6 @@
               "name": "hm2mqtt-ccu-x86_64-3.8.4.tar.gz.sha256",
               "size": 98,
               "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.8.4/hm2mqtt-ccu-x86_64-3.8.4.tar.gz.sha256"
-            }
-          ]
-        },
-        {
-          "tag_name": "v3.8.3",
-          "name": "v3.8.3",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/tag/v3.8.3",
-          "published_at": "2026-10-03T09:46:14Z",
-          "assets": [
-            {
-              "name": "hm2mqtt-ccu-aarch64-3.8.3.tar.gz",
-              "size": 46969060,
-              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.8.3/hm2mqtt-ccu-aarch64-3.8.3.tar.gz"
-            },
-            {
-              "name": "hm2mqtt-ccu-aarch64-3.8.3.tar.gz.sha256",
-              "size": 99,
-              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.8.3/hm2mqtt-ccu-aarch64-3.8.3.tar.gz.sha256"
-            },
-            {
-              "name": "hm2mqtt-ccu-armv7l-3.8.3.tar.gz",
-              "size": 28950583,
-              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.8.3/hm2mqtt-ccu-armv7l-3.8.3.tar.gz"
-            },
-            {
-              "name": "hm2mqtt-ccu-armv7l-3.8.3.tar.gz.sha256",
-              "size": 98,
-              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.8.3/hm2mqtt-ccu-armv7l-3.8.3.tar.gz.sha256"
-            },
-            {
-              "name": "hm2mqtt-ccu-x86_64-3.8.3.tar.gz",
-              "size": 47283337,
-              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.8.3/hm2mqtt-ccu-x86_64-3.8.3.tar.gz"
-            },
-            {
-              "name": "hm2mqtt-ccu-x86_64-3.8.3.tar.gz.sha256",
-              "size": 98,
-              "browser_download_url": "https://github.com/hobbyquaker/hm2mqtt.js/releases/download/v3.8.3/hm2mqtt-ccu-x86_64-3.8.3.tar.gz.sha256"
             }
           ]
         }
@@ -25894,7 +25894,7 @@
       "git": "https://github.com/hobbyquaker/hm2mqtt.js",
       "manifest": "addon/files/openccu-lite.json",
       "id": "hm2mqtt",
-      "tag": "v3.12.0",
+      "tag": "v3.12.1",
       "release_repo": "hobbyquaker/hm2mqtt.js",
       "images": {
         "icon": "ok",
