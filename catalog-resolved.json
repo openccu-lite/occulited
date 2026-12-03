@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-03T19:56:22Z",
+  "generated_at": "2026-12-03T20:44:06Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -1018,6 +1018,46 @@
     "hobbyquaker/ccu-addon-battery": {
       "releases": [
         {
+          "tag_name": "v1.7.2",
+          "name": "v1.7.2",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/tag/v1.7.2",
+          "published_at": "2026-12-03T20:42:33Z",
+          "assets": [
+            {
+              "name": "battery-aarch64-1.7.2.tar.gz",
+              "size": 5060985,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.7.2/battery-aarch64-1.7.2.tar.gz"
+            },
+            {
+              "name": "battery-aarch64-1.7.2.tar.gz.sha256",
+              "size": 95,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.7.2/battery-aarch64-1.7.2.tar.gz.sha256"
+            },
+            {
+              "name": "battery-armv7l-1.7.2.tar.gz",
+              "size": 5157117,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.7.2/battery-armv7l-1.7.2.tar.gz"
+            },
+            {
+              "name": "battery-armv7l-1.7.2.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.7.2/battery-armv7l-1.7.2.tar.gz.sha256"
+            },
+            {
+              "name": "battery-x86_64-1.7.2.tar.gz",
+              "size": 5419885,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.7.2/battery-x86_64-1.7.2.tar.gz"
+            },
+            {
+              "name": "battery-x86_64-1.7.2.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.7.2/battery-x86_64-1.7.2.tar.gz.sha256"
+            }
+          ]
+        },
+        {
           "tag_name": "v1.7.1",
           "name": "v1.7.1",
           "draft": false,
@@ -1374,46 +1414,6 @@
               "name": "battery-x86_64-1.5.5.tar.gz.sha256",
               "size": 94,
               "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.5/battery-x86_64-1.5.5.tar.gz.sha256"
-            }
-          ]
-        },
-        {
-          "tag_name": "v1.5.4",
-          "name": "v1.5.4",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/tag/v1.5.4",
-          "published_at": "2026-11-22T21:10:23Z",
-          "assets": [
-            {
-              "name": "battery-aarch64-1.5.4.tar.gz",
-              "size": 5024512,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.4/battery-aarch64-1.5.4.tar.gz"
-            },
-            {
-              "name": "battery-aarch64-1.5.4.tar.gz.sha256",
-              "size": 95,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.4/battery-aarch64-1.5.4.tar.gz.sha256"
-            },
-            {
-              "name": "battery-armv7l-1.5.4.tar.gz",
-              "size": 5118608,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.4/battery-armv7l-1.5.4.tar.gz"
-            },
-            {
-              "name": "battery-armv7l-1.5.4.tar.gz.sha256",
-              "size": 94,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.4/battery-armv7l-1.5.4.tar.gz.sha256"
-            },
-            {
-              "name": "battery-x86_64-1.5.4.tar.gz",
-              "size": 5377863,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.4/battery-x86_64-1.5.4.tar.gz"
-            },
-            {
-              "name": "battery-x86_64-1.5.4.tar.gz.sha256",
-              "size": 94,
-              "browser_download_url": "https://github.com/hobbyquaker/ccu-addon-battery/releases/download/v1.5.4/battery-x86_64-1.5.4.tar.gz.sha256"
             }
           ]
         }
@@ -26227,7 +26227,7 @@
       "git": "https://github.com/hobbyquaker/ccu-addon-battery",
       "manifest": "addon/openccu-lite.json",
       "id": "battery",
-      "tag": "v1.7.1",
+      "tag": "v1.7.2",
       "release_repo": "hobbyquaker/ccu-addon-battery",
       "images": {
         "icon": "ok",
