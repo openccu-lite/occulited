@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-05T09:38:16Z",
+  "generated_at": "2026-12-05T13:42:20Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -4524,6 +4524,46 @@
     },
     "hobbyquaker/lite-addon-tailscale": {
       "releases": [
+        {
+          "tag_name": "v0.1.5",
+          "name": "v0.1.5",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/tag/v0.1.5",
+          "published_at": "2026-12-05T13:33:16Z",
+          "assets": [
+            {
+              "name": "tailscale-aarch64-0.1.5.tar.gz",
+              "size": 7133322,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-aarch64-0.1.5.tar.gz"
+            },
+            {
+              "name": "tailscale-aarch64-0.1.5.tar.gz.sha256",
+              "size": 97,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-aarch64-0.1.5.tar.gz.sha256"
+            },
+            {
+              "name": "tailscale-armv7l-0.1.5.tar.gz",
+              "size": 7494273,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-armv7l-0.1.5.tar.gz"
+            },
+            {
+              "name": "tailscale-armv7l-0.1.5.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-armv7l-0.1.5.tar.gz.sha256"
+            },
+            {
+              "name": "tailscale-x86_64-0.1.5.tar.gz",
+              "size": 7898482,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-x86_64-0.1.5.tar.gz"
+            },
+            {
+              "name": "tailscale-x86_64-0.1.5.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-x86_64-0.1.5.tar.gz.sha256"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.4",
           "name": "v0.1.4",
@@ -15467,6 +15507,46 @@
     "openccu-lite/lite-addon-logic": {
       "releases": [
         {
+          "tag_name": "v1.0.0-beta.7",
+          "name": "v1.0.0-beta.7",
+          "draft": false,
+          "prerelease": true,
+          "html_url": "https://github.com/openccu-lite/lite-addon-logic/releases/tag/v1.0.0-beta.7",
+          "published_at": "2026-12-05T13:39:15Z",
+          "assets": [
+            {
+              "name": "logic-aarch64-1.0.0-beta.7.tar.gz",
+              "size": 7351110,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.7/logic-aarch64-1.0.0-beta.7.tar.gz"
+            },
+            {
+              "name": "logic-aarch64-1.0.0-beta.7.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.7/logic-aarch64-1.0.0-beta.7.tar.gz.sha256"
+            },
+            {
+              "name": "logic-armv7l-1.0.0-beta.7.tar.gz",
+              "size": 7668285,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.7/logic-armv7l-1.0.0-beta.7.tar.gz"
+            },
+            {
+              "name": "logic-armv7l-1.0.0-beta.7.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.7/logic-armv7l-1.0.0-beta.7.tar.gz.sha256"
+            },
+            {
+              "name": "logic-x86_64-1.0.0-beta.7.tar.gz",
+              "size": 7917547,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.7/logic-x86_64-1.0.0-beta.7.tar.gz"
+            },
+            {
+              "name": "logic-x86_64-1.0.0-beta.7.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.7/logic-x86_64-1.0.0-beta.7.tar.gz.sha256"
+            }
+          ]
+        },
+        {
           "tag_name": "v1.0.0-beta.6",
           "name": "v1.0.0-beta.6",
           "draft": false,
@@ -16232,6 +16312,46 @@
     },
     "openccu-lite/lite-addon-tailscale": {
       "releases": [
+        {
+          "tag_name": "v0.1.5",
+          "name": "v0.1.5",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/tag/v0.1.5",
+          "published_at": "2026-12-05T13:33:16Z",
+          "assets": [
+            {
+              "name": "tailscale-aarch64-0.1.5.tar.gz",
+              "size": 7133322,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-aarch64-0.1.5.tar.gz"
+            },
+            {
+              "name": "tailscale-aarch64-0.1.5.tar.gz.sha256",
+              "size": 97,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-aarch64-0.1.5.tar.gz.sha256"
+            },
+            {
+              "name": "tailscale-armv7l-0.1.5.tar.gz",
+              "size": 7494273,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-armv7l-0.1.5.tar.gz"
+            },
+            {
+              "name": "tailscale-armv7l-0.1.5.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-armv7l-0.1.5.tar.gz.sha256"
+            },
+            {
+              "name": "tailscale-x86_64-0.1.5.tar.gz",
+              "size": 7898482,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-x86_64-0.1.5.tar.gz"
+            },
+            {
+              "name": "tailscale-x86_64-0.1.5.tar.gz.sha256",
+              "size": 96,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-tailscale/releases/download/v0.1.5/tailscale-x86_64-0.1.5.tar.gz.sha256"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.4",
           "name": "v0.1.4",
@@ -26902,7 +27022,7 @@
       "git": "https://github.com/openccu-lite/lite-addon-tailscale",
       "manifest": "addon/openccu-lite.json",
       "id": "tailscale",
-      "tag": "v0.1.4",
+      "tag": "v0.1.5",
       "release_repo": "hobbyquaker/lite-addon-tailscale",
       "images": {
         "icon": "ok",
@@ -26957,7 +27077,7 @@
       "git": "https://github.com/openccu-lite/lite-addon-logic",
       "manifest": "addon/openccu-lite.json",
       "id": "logic",
-      "tag": "v1.0.0-beta.6",
+      "tag": "v1.0.0-beta.7",
       "release_repo": "openccu-lite/lite-addon-logic",
       "images": {
         "icon": "ok",
