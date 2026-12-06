@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-06T15:05:15Z",
+  "generated_at": "2026-12-06T15:41:00Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -16018,6 +16018,46 @@
     "openccu-lite/lite-addon-notify": {
       "releases": [
         {
+          "tag_name": "v0.2.1",
+          "name": "v0.2.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/openccu-lite/lite-addon-notify/releases/tag/v0.2.1",
+          "published_at": "2026-12-06T15:40:02Z",
+          "assets": [
+            {
+              "name": "notify-aarch64-0.2.1.tar.gz",
+              "size": 4450477,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-notify/releases/download/v0.2.1/notify-aarch64-0.2.1.tar.gz"
+            },
+            {
+              "name": "notify-aarch64-0.2.1.tar.gz.sha256",
+              "size": 94,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-notify/releases/download/v0.2.1/notify-aarch64-0.2.1.tar.gz.sha256"
+            },
+            {
+              "name": "notify-armv7l-0.2.1.tar.gz",
+              "size": 4732643,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-notify/releases/download/v0.2.1/notify-armv7l-0.2.1.tar.gz"
+            },
+            {
+              "name": "notify-armv7l-0.2.1.tar.gz.sha256",
+              "size": 93,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-notify/releases/download/v0.2.1/notify-armv7l-0.2.1.tar.gz.sha256"
+            },
+            {
+              "name": "notify-x86_64-0.2.1.tar.gz",
+              "size": 4963543,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-notify/releases/download/v0.2.1/notify-x86_64-0.2.1.tar.gz"
+            },
+            {
+              "name": "notify-x86_64-0.2.1.tar.gz.sha256",
+              "size": 93,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-notify/releases/download/v0.2.1/notify-x86_64-0.2.1.tar.gz.sha256"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.2.0",
           "name": "v0.2.0",
           "draft": false,
@@ -27446,7 +27486,7 @@
       "git": "https://github.com/openccu-lite/lite-addon-notify",
       "manifest": "addon/openccu-lite.json",
       "id": "notify",
-      "tag": "v0.2.0",
+      "tag": "v0.2.1",
       "release_repo": "openccu-lite/lite-addon-notify",
       "images": {
         "icon": "ok",
