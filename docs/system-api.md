@@ -1252,6 +1252,38 @@ that for a malformed body). Uploads (backups, addons, firmware) stream to the di
 server closes a keep-alive connection that carries no request for 120 s; a request's header has to arrive within 10 s.
 A running request — the streams, the log follow, lite-rpc's events, an upload — has no time limit.
 
+## The address for addons: `http://127.0.0.1:8183`
+
+**An addon's backend on the system calls occulited directly on `http://127.0.0.1:8183`** (occulited task 193),
+not lighttpd on `http://127.0.0.1` (port 80): one hop less, no lighttpd reload in the way, no proxy timeouts on a
+stream. The address is fixed and documented for addons: occulited's default `listen` (`config.DefaultListen`) and
+not moved again. A system whose `listen` in `occulited.json` was changed by hand is unsupported for addons. Every
+route of `/api/...` answers the same on both addresses. The addon's confinement does not limit its loopback
+traffic. `http://127.0.0.1` stays a working fallback.
+
+What lighttpd adds on `/api/...`, and what that means on the direct address:
+
+- **The caller's address:** lighttpd appends the connection's address to `X-Forwarded-For`, and occulited takes
+  the last element on a loopback connection. For a backend on the system that is the loopback either way, so a
+  token's ranges, the loopback-only routes and B-129's credential check answer the same. The direct connection
+  sends no `X-Forwarded-For`, and an addon must not send one (or `X-Occulite-Ingress`): occulited would take it as
+  the address lighttpd forwarded.
+- **Credentials:** the same on both: `Authorization: Bearer` (a token, a session id), basic auth with a token, the
+  cookies. `X-Occulite-Session` is never a credential of the API. lighttpd strips it on `/api`; it is the gate's
+  hand-over to an addon's own pages under `/addons/`, and those stay behind lighttpd.
+- **The cross-site rule** (Origin, `Sec-Fetch-Site`) and `X-Occulite-Request` are occulited's own checks. A backend
+  with a header credential is not subject to them either way.
+- **Body limits:** lighttpd caps a JSON route's body at 8 MiB, and occulited's own caps (4 KiB to 4 MiB a route) are
+  tighter, so the direct path changes nothing.
+- **While occulited does not answer** (its start, a restart, an update): lighttpd answers `/api/...` with a 503 and
+  `Retry-After`; the direct address refuses the connection. A client treats both as "try again shortly".
+- **HTTPS:** neither address uses it. The HTTPS redirect leaves loopback callers alone, and the direct address
+  sends no `X-Forwarded-Proto`, so a cookie occulited sets there lacks `Secure`. A backend uses a header credential,
+  not cookies.
+- **On a classic CCU or OpenCCU, port 8183 is ReGaHSS's HTTP port.** An addon that runs on both firmwares
+  (`ccu-addon-*`) uses `127.0.0.1:8183` only once it knows it runs on openccu-lite, for example where it reads
+  `/api/auth/v1/state` today.
+
 ## Addon notices
 
 occulited task 119: an addon raises its own notice on the Status page - a battery due, a storage
@@ -1265,7 +1297,8 @@ language with the addon's name in front.
 `/run/occulite/addon-tokens/<id>` (minted for every addon in rc.d at every start of occulited,
 readable by the addon's user alone; the one `POST /addonctl` takes). It reaches that addon's notices
 and nothing else - no session, no scope, the routes are open and the handler checks the token. The
-addon calls occulited on the loopback, `http://127.0.0.1:8183/api/system/v1/addon-notices…`.
+addon calls occulited on the loopback, `http://127.0.0.1:8183/api/system/v1/addon-notices…` (*The address for
+addons* above).
 `401 unauthenticated` without the token or with an unknown one, `501 unsupported` without the
 systemd product.
 
