@@ -31893,6 +31893,16 @@
         "security": [
           {
             "bearer": [
+              "rpc:configure"
+            ]
+          },
+          {
+            "cookie": [
+              "rpc:configure"
+            ]
+          },
+          {
+            "bearer": [
               "system:write"
             ]
           },
@@ -31907,6 +31917,7 @@
           "system/groups"
         ],
         "x-occulite-scopes": [
+          "rpc:configure",
           "system:write"
         ]
       }
@@ -32025,6 +32036,16 @@
         "security": [
           {
             "bearer": [
+              "rpc:configure"
+            ]
+          },
+          {
+            "cookie": [
+              "rpc:configure"
+            ]
+          },
+          {
+            "bearer": [
               "system:write"
             ]
           },
@@ -32039,6 +32060,7 @@
           "system/groups"
         ],
         "x-occulite-scopes": [
+          "rpc:configure",
           "system:write"
         ]
       },
@@ -32217,6 +32239,16 @@
         "security": [
           {
             "bearer": [
+              "rpc:configure"
+            ]
+          },
+          {
+            "cookie": [
+              "rpc:configure"
+            ]
+          },
+          {
+            "bearer": [
               "system:write"
             ]
           },
@@ -32231,6 +32263,7 @@
           "system/groups"
         ],
         "x-occulite-scopes": [
+          "rpc:configure",
           "system:write"
         ]
       }

@@ -644,9 +644,13 @@ func (a *SystemAPI) Register(mux *http.ServeMux) {
 	route(mux, auth.ScopeSystemRead, "GET "+p+"/groups", a.groupsList)
 	route(mux, auth.ScopeSystemRead, "GET "+p+"/groups/types", a.groupsTypes)
 	route(mux, auth.ScopeSystemRead, "GET "+p+"/groups/{id}", a.groupsGet)
-	route(mux, auth.ScopeSystemWrite, "POST "+p+"/groups", a.groupsCreate)
-	route(mux, auth.ScopeSystemWrite, "PUT "+p+"/groups/{id}", a.groupsUpdate)
-	route(mux, auth.ScopeSystemWrite, "DELETE "+p+"/groups/{id}", a.groupsDelete)
+	// occulited task 240: a heating group is device configuration - what rpc:configure already
+	// does through lite-rpc (addVirtualDevice, links, MASTER paramsets) - so an addon that manages
+	// devices writes groups with that tier instead of system:write, which also opens the network,
+	// the firewall, SSH and the timers. system:write keeps them (homematic-manager's token).
+	route(mux, auth.ScopeRPCConfigure, "POST "+p+"/groups", a.groupsCreate, auth.ScopeSystemWrite)
+	route(mux, auth.ScopeRPCConfigure, "PUT "+p+"/groups/{id}", a.groupsUpdate, auth.ScopeSystemWrite)
+	route(mux, auth.ScopeRPCConfigure, "DELETE "+p+"/groups/{id}", a.groupsDelete, auth.ScopeSystemWrite)
 	route(mux, scopeOpen, "POST /api/homematic.cgi", a.homematicCGI)
 	route(mux, auth.ScopeSystemRead, "GET "+p+"/remote-access", a.remoteAccess)
 	route(mux, auth.ScopeSystemWrite, "PUT "+p+"/remote-access", a.remoteAccessPut)

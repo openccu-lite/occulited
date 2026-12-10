@@ -106,10 +106,17 @@ var quietRoutes = map[string]bool{
 
 // audited reports whether a request to the route pattern with these scopes changes the system.
 func audited(method, pattern string, scopes []auth.Scope) bool {
-	if safeMethod(method) || pattern == "" || len(scopes) == 0 || quietScopes[scopes[0]] || quietRoutes[pattern] {
+	if safeMethod(method) || pattern == "" || len(scopes) == 0 || quietRoutes[pattern] {
 		return false
 	}
-	return true
+	// occulited task 240: a route any of whose scopes changes the system is audited - the heating
+	// group writes take rpc:configure or system:write, and stay in the log either way
+	for _, s := range scopes {
+		if !quietScopes[s] {
+			return true
+		}
+	}
+	return false
 }
 
 // serveAudited serves a change and, unless the handler logged it with its caller, writes the

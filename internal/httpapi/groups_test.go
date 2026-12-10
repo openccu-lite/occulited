@@ -57,11 +57,12 @@ func inGroup(t *testing.T, ms *meta.Store, ref string) any {
 func TestGroupsRoutes(t *testing.T) {
 	mux, f, ms, _ := groupsRig(t)
 	const p = "/api/system/v1/groups"
-	// the scopes are the middleware's: reads system:read, changes system:write, the CGI open
+	// the scopes are the middleware's: reads system:read, changes rpc:configure or system:write
+	// (task 240, TestGroupWritesWithRPCConfigure), the CGI open
 	scopes := RouteScopes()
 	for pattern, want := range map[string]auth.Scope{"GET " + p: auth.ScopeSystemRead, "GET " + p + "/types": auth.ScopeSystemRead, "GET " + p + "/{id}": auth.ScopeSystemRead,
-		"POST " + p: auth.ScopeSystemWrite, "PUT " + p + "/{id}": auth.ScopeSystemWrite, "DELETE " + p + "/{id}": auth.ScopeSystemWrite, "POST /api/homematic.cgi": scopeOpen} {
-		if got := scopes[pattern]; len(got) != 1 || got[0] != want {
+		"POST " + p: auth.ScopeRPCConfigure, "PUT " + p + "/{id}": auth.ScopeRPCConfigure, "DELETE " + p + "/{id}": auth.ScopeRPCConfigure, "POST /api/homematic.cgi": scopeOpen} {
+		if got := scopes[pattern]; len(got) == 0 || got[0] != want {
 			t.Errorf("scopes of %s: %v, want %s", pattern, got, want)
 		}
 	}

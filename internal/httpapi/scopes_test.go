@@ -9,6 +9,7 @@ import (
 	"net/netip"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"sort"
 	"strings"
@@ -365,5 +366,47 @@ func TestDevicesAddonReads(t *testing.T) {
 	}
 	if got := table["GET /api/meta/v1/version"]; len(got) != 1 || got[0] != scopeOpen {
 		t.Errorf("version: %v, want open", got)
+	}
+}
+
+// The heating group writes (occulited task 240): an addon's token with rpc:configure writes groups
+// without system:write, system:write still does, system:read alone is refused naming rpc:configure,
+// and the writes stay in the audit log though rpc:configure is a quiet scope.
+func TestGroupWritesWithRPCConfigure(t *testing.T) {
+	srv, store := fullAPI(t)
+	addon, _, _, err := store.MintAddonToken("devices", []string{"system:read", "rpc:configure"})
+	if err != nil || addon == "" {
+		t.Fatal("no addon token", err)
+	}
+	write, err := store.CreateToken("hm", auth.TokenOptions{Scopes: auth.Scopes{auth.ScopeSystemWrite}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	read, err := store.CreateToken("ro", auth.TokenOptions{Scopes: auth.Scopes{auth.ScopeSystemRead}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	table := RouteScopes()
+	for _, route := range []string{"POST /api/system/v1/groups", "PUT /api/system/v1/groups/{id}", "DELETE /api/system/v1/groups/{id}"} {
+		want := []auth.Scope{auth.ScopeRPCConfigure, auth.ScopeSystemWrite}
+		if got := table[route]; !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: %v, want %v", route, got, want)
+		}
+		method, path, _ := strings.Cut(route, " ")
+		path = fillPattern(path)
+		for name, tok := range map[string]string{"addon rpc:configure": addon, "system:write": write} {
+			if st, _ := callScoped(t, srv, method, path, tok); st == 401 || st == 403 {
+				t.Errorf("%s with %s: %d", route, name, st)
+			}
+		}
+		if st, scope := callScoped(t, srv, method, path, read); st != 403 || scope != "rpc:configure" {
+			t.Errorf("%s with system:read: %d %q", route, st, scope)
+		}
+		if !audited(method, route, table[route]) {
+			t.Errorf("%s is not audited", route)
+		}
+	}
+	if audited("POST", "POST /api/system/v1/service-messages/suppress", table["POST /api/system/v1/service-messages/suppress"]) {
+		t.Error("a suppression (rpc:configure alone) is audited")
 	}
 }
