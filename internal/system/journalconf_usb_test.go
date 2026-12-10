@@ -328,7 +328,7 @@ func TestJournalDiskUsage(t *testing.T) {
 	if _, ok := (JournalLog{}).DiskUsage(); ok {
 		t.Error("a figure without a root")
 	}
-	for in, want := range map[int64]string{0: "0B", 1023: "1023B", 1024: "1.0K", 33_973_862: "32.4M", 3 << 30: "3.0G"} {
+	for in, want := range map[int64]string{0: "0B", 1023: "1023B", 1024: "1.0K", 33_973_862: "32.3M", 29_859_840: "28.4M", 3 << 30: "3.0G"} {
 		if got := journalBytesText(in); got != want {
 			t.Errorf("%d: %q, want %q", in, got, want)
 		}

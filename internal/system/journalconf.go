@@ -938,13 +938,15 @@ func JournalUsageText(n int64) string {
 	return "Archived and active journals take up " + journalBytesText(n) + " in the file system."
 }
 
-// journalBytesText formats as systemd's format_bytes: base 1024, one decimal, B K M G T.
+// journalBytesText formats as systemd's format_bytes: base 1024, one decimal cut off (not rounded:
+// 28.48M is "28.4M", as journalctl prints it - seen on a system), B K M G T.
 func journalBytesText(n int64) string {
 	units := []string{"T", "G", "M", "K"}
 	for i, u := range units {
 		f := int64(1) << (10 * (len(units) - i))
 		if n >= f {
-			return strconv.FormatFloat(float64(n)/float64(f), 'f', 1, 64) + u
+			q := n * 10 / f
+			return strconv.FormatInt(q/10, 10) + "." + strconv.FormatInt(q%10, 10) + u
 		}
 	}
 	return strconv.FormatInt(n, 10) + "B"
