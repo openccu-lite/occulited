@@ -1,10 +1,55 @@
 {
   "format": 1,
-  "generated_at": "2026-12-10T06:53:04Z",
+  "generated_at": "2026-12-10T18:37:48Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
       "releases": [
+        {
+          "tag_name": "v0.114.0",
+          "name": "v0.114.0",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/SukramJ/openccu-loom/releases/tag/v0.114.0",
+          "published_at": "2026-12-10T10:34:35Z",
+          "assets": [
+            {
+              "name": "checksums.txt",
+              "size": 424,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.114.0/checksums.txt"
+            },
+            {
+              "name": "hmcli_0.114.0_linux_amd64.tar.gz",
+              "size": 5879466,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.114.0/hmcli_0.114.0_linux_amd64.tar.gz"
+            },
+            {
+              "name": "openccu-loom-ccu-0.114.0.tar.gz",
+              "size": 61775890,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.114.0/openccu-loom-ccu-0.114.0.tar.gz"
+            },
+            {
+              "name": "openccu-loom-ccu-0.114.0.tar.gz.sha256",
+              "size": 98,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.114.0/openccu-loom-ccu-0.114.0.tar.gz.sha256"
+            },
+            {
+              "name": "openccu-loom-remote_0.114.0_linux_amd64.tar.gz",
+              "size": 4162096,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.114.0/openccu-loom-remote_0.114.0_linux_amd64.tar.gz"
+            },
+            {
+              "name": "openccu-loom_0.114.0_linux_amd64.tar.gz",
+              "size": 32374104,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.114.0/openccu-loom_0.114.0_linux_amd64.tar.gz"
+            },
+            {
+              "name": "openccu-loom_0.114.0_linux_arm64.tar.gz",
+              "size": 30231578,
+              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.114.0/openccu-loom_0.114.0_linux_arm64.tar.gz"
+            }
+          ]
+        },
         {
           "tag_name": "v0.113.0",
           "name": "v0.113.0",
@@ -432,56 +477,6 @@
               "name": "openccu-loom_0.108.0_linux_armv7.tar.gz",
               "size": 30102087,
               "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.108.0/openccu-loom_0.108.0_linux_armv7.tar.gz"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.107.1",
-          "name": "v0.107.1",
-          "draft": false,
-          "prerelease": false,
-          "html_url": "https://github.com/SukramJ/openccu-loom/releases/tag/v0.107.1",
-          "published_at": "2026-11-23T08:54:37Z",
-          "assets": [
-            {
-              "name": "checksums.txt",
-              "size": 530,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.107.1/checksums.txt"
-            },
-            {
-              "name": "hmcli_0.107.1_linux_amd64.tar.gz",
-              "size": 5735457,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.107.1/hmcli_0.107.1_linux_amd64.tar.gz"
-            },
-            {
-              "name": "openccu-loom-ccu-0.107.1.tar.gz",
-              "size": 86237518,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.107.1/openccu-loom-ccu-0.107.1.tar.gz"
-            },
-            {
-              "name": "openccu-loom-ccu-0.107.1.tar.gz.sha256",
-              "size": 98,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.107.1/openccu-loom-ccu-0.107.1.tar.gz.sha256"
-            },
-            {
-              "name": "openccu-loom-remote_0.107.1_linux_amd64.tar.gz",
-              "size": 4150489,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.107.1/openccu-loom-remote_0.107.1_linux_amd64.tar.gz"
-            },
-            {
-              "name": "openccu-loom_0.107.1_linux_amd64.tar.gz",
-              "size": 30419884,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.107.1/openccu-loom_0.107.1_linux_amd64.tar.gz"
-            },
-            {
-              "name": "openccu-loom_0.107.1_linux_arm64.tar.gz",
-              "size": 28459983,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.107.1/openccu-loom_0.107.1_linux_arm64.tar.gz"
-            },
-            {
-              "name": "openccu-loom_0.107.1_linux_armv7.tar.gz",
-              "size": 28695171,
-              "browser_download_url": "https://github.com/SukramJ/openccu-loom/releases/download/v0.107.1/openccu-loom_0.107.1_linux_armv7.tar.gz"
             }
           ]
         }
@@ -4192,7 +4187,7 @@
         }
       ],
       "per_page": 10,
-      "stars": 199
+      "stars": 200
     },
     "hobbyquaker/lite-addon-forwarder": {
       "releases": [
@@ -16491,6 +16486,46 @@
     },
     "openccu-lite/lite-addon-logic": {
       "releases": [
+        {
+          "tag_name": "v1.0.0-beta.9",
+          "name": "v1.0.0-beta.9",
+          "draft": false,
+          "prerelease": true,
+          "html_url": "https://github.com/openccu-lite/lite-addon-logic/releases/tag/v1.0.0-beta.9",
+          "published_at": "2026-12-10T18:34:15Z",
+          "assets": [
+            {
+              "name": "logic-aarch64-1.0.0-beta.9.tar.gz",
+              "size": 7363225,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.9/logic-aarch64-1.0.0-beta.9.tar.gz"
+            },
+            {
+              "name": "logic-aarch64-1.0.0-beta.9.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.9/logic-aarch64-1.0.0-beta.9.tar.gz.sha256"
+            },
+            {
+              "name": "logic-armv7l-1.0.0-beta.9.tar.gz",
+              "size": 7681651,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.9/logic-armv7l-1.0.0-beta.9.tar.gz"
+            },
+            {
+              "name": "logic-armv7l-1.0.0-beta.9.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.9/logic-armv7l-1.0.0-beta.9.tar.gz.sha256"
+            },
+            {
+              "name": "logic-x86_64-1.0.0-beta.9.tar.gz",
+              "size": 7934596,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.9/logic-x86_64-1.0.0-beta.9.tar.gz"
+            },
+            {
+              "name": "logic-x86_64-1.0.0-beta.9.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.9/logic-x86_64-1.0.0-beta.9.tar.gz.sha256"
+            }
+          ]
+        },
         {
           "tag_name": "v1.0.0-beta.8",
           "name": "v1.0.0-beta.8",
@@ -29112,7 +29147,7 @@
       "git": "https://github.com/openccu-lite/lite-addon-logic",
       "manifest": "addon/openccu-lite.json",
       "id": "logic",
-      "tag": "v1.0.0-beta.8",
+      "tag": "v1.0.0-beta.9",
       "release_repo": "openccu-lite/lite-addon-logic",
       "images": {
         "icon": "ok",
@@ -29144,7 +29179,7 @@
       "git": "https://github.com/SukramJ/openccu-loom",
       "manifest": "packaging/ccu-addon/ccu/openccu-lite.json",
       "id": "openccu-loom",
-      "tag": "v0.113.0",
+      "tag": "v0.114.0",
       "release_repo": "SukramJ/openccu-loom",
       "images": {
         "icon": "ok",
