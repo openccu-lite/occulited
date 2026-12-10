@@ -333,6 +333,8 @@ func run(opts daemonOptions) error {
 		if lerr := users.EnsureLocalToken(filepath.Join(cfg.StateDir, "local-token")); lerr != nil {
 			slog.Warn("local token", "err", lerr)
 		}
+		// task 215: tokens that expired more than 30 days ago go (each logged); Sweep, once a day
+		users.PruneTokens()
 	}
 	if err != nil {
 		return fmt.Errorf("users: %w", err)

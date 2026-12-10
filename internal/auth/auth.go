@@ -462,6 +462,8 @@ type Store struct {
 	sessDisk    []byte
 	sessOnDisk  map[string]bool
 	sessFlushed time.Time
+	// tokensPruned is when PruneTokens last looked (task 215): at the start and once a day
+	tokensPruned time.Time
 }
 
 // tokenUse is one stored token's latest use that users.json does not hold yet.
@@ -2211,7 +2213,48 @@ func (s *Store) Sweep() {
 	if s.opt.SessionRunFile != "" && (now.Sub(s.sessFlushed) >= 24*time.Hour || !sameDay(now, s.sessFlushed)) {
 		s.persistSessions()
 	}
+	// task 215: tokens that expired long ago go, once a day
+	if now.Sub(s.tokensPruned) >= 24*time.Hour {
+		s.pruneTokens(now)
+	}
 	s.syncGateTokens() // an expired token, or a rotation's previous secret past its minute, leaves the gate
+}
+
+// TokenExpiredKeep is how long an expired token stays listed (as expired) before it is deleted
+// (task 215).
+const TokenExpiredKeep = 30 * 24 * time.Hour
+
+// PruneTokens deletes the tokens that expired more than TokenExpiredKeep ago, each with a log line,
+// and answers how many went. occulited calls it at its start; Sweep then once a day.
+func (s *Store) PruneTokens() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	_ = s.reload()
+	return s.pruneTokens(s.opt.Now())
+}
+
+// pruneTokens is PruneTokens with mu held.
+func (s *Store) pruneTokens(now time.Time) int {
+	s.tokensPruned = now
+	kept := s.tokens[:0:0]
+	n := 0
+	for _, t := range s.tokens {
+		if t.Expires != nil && now.Sub(*t.Expires) > TokenExpiredKeep {
+			slog.Info("tokens: deleted a token that expired more than 30 days ago", "name", t.Name, "expired", t.Expires.UTC().Format(time.RFC3339))
+			delete(s.usage, t.Name)
+			n++
+			continue
+		}
+		kept = append(kept, t)
+	}
+	if n == 0 {
+		return 0
+	}
+	s.tokens = kept
+	if err := s.save(); err != nil {
+		slog.Warn("tokens: cannot write users.json after deleting expired tokens", "err", err)
+	}
+	return n
 }
 
 // Close writes the last-seen times the session store does not have yet, the tokens' use and the
