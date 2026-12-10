@@ -13,6 +13,8 @@
     import {frames, markBlocked, type KeptFrame} from './frames.svelte';
     import {postLook} from './theme.svelte';
     import {i18n} from './i18n.svelte';
+    import {navigate} from './router.svelte';
+    import {watchNavLinks} from './framelinks';
 
     let {active}: {active: string} = $props();
     const shown = $derived(frames.list.some((f) => f.key === active && !f.blocked));
@@ -24,6 +26,7 @@
     function loaded(f: KeptFrame, e: Event) {
         const el = e.currentTarget as HTMLIFrameElement;
         postLook(el.contentWindow);
+        watchNavLinks(el.contentWindow, navigate); // occulited task 230
         if (!f.detectBlocked) return;
         // a page that refuses embedding (X-Frame-Options / frame-ancestors) is an error page of
         // another origin, detected by the access failure; AddonFrame offers the new tab (task 10)
@@ -60,7 +63,7 @@
         {#if !f.blocked}
             <!-- data-addon: B-132 names the addon in the console when its frame comes back as the
                  shell's own page, and the frame is found by its contentWindow (App.svelte) -->
-            <iframe class="ol-frame ol-kept-frame" class:ol-kept-shown={f.key === active} data-addon={f.addon} src={f.src} allow="geolocation" title={f.title} inert={f.key !== active} onload={(e) => loaded(f, e)}></iframe>
+            <iframe class="ol-frame ol-kept-frame" class:ol-kept-shown={f.key === active} data-addon={f.addon} data-key={f.key} src={f.src} allow="geolocation" title={f.title} inert={f.key !== active} onload={(e) => loaded(f, e)}></iframe>
         {/if}
     {/each}
 </div>

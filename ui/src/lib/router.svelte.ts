@@ -59,7 +59,15 @@ function canonical(pathname: string, hash: string): {path: string; hash: string}
 // `/system/interfaces#security-key`, and the page scrolls to it once it has mounted (task 131).
 const first = canonical(location.pathname, location.hash);
 if (first.path !== location.pathname || first.hash !== location.hash) history.replaceState(history.state, '', first.path + location.search + first.hash);
-export const router = $state({path: first.path, search: location.search});
+// hash: the fragment the route was reached with - an addon frame's inner address below /nav/<id>
+// (occulited tasks 230, 191); the other pages read location.hash once they have mounted
+export const router = $state({path: first.path, search: location.search, hash: first.hash});
+
+/**
+ * occulited task 230: below /nav/<id> the fragment is the frame's own, and a new one is a new place;
+ * none at all (the menu's /nav/<id>) leaves a kept frame where it is.
+ */
+const hashRoutes = (path: string) => path.startsWith('/nav/');
 
 /**
  * Navigates to a path, which may carry a query string and a #fragment. The fragment stays in the
@@ -69,10 +77,11 @@ export const router = $state({path: first.path, search: location.search});
 export function navigate(path: string): void {
     const url = new URL(path, location.href);
     const c = canonical(url.pathname, url.hash);
-    if (c.path !== router.path || url.search !== router.search) {
+    if (c.path !== router.path || url.search !== router.search || (hashRoutes(c.path) && c.hash !== '' && c.hash !== router.hash)) {
         history.pushState(null, '', c.path + url.search + c.hash);
         router.path = c.path;
         router.search = url.search;
+        router.hash = c.hash;
     }
 }
 
@@ -86,6 +95,20 @@ export function replace(path: string): void {
     history.replaceState(null, '', c.path + url.search + c.hash);
     router.path = c.path;
     router.search = url.search;
+    router.hash = c.hash;
+}
+
+/**
+ * occulited task 191: the address an addon frame has navigated to, written into the shell's own
+ * without a history entry of its own - the frame's navigation made one already, and Back walks it.
+ */
+export function reflect(path: string): void {
+    const url = new URL(path, location.href);
+    if (url.pathname + url.search + url.hash === location.pathname + location.search + location.hash) return;
+    history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    router.path = url.pathname;
+    router.search = url.search;
+    router.hash = url.hash;
 }
 
 window.addEventListener('popstate', () => {
@@ -93,6 +116,7 @@ window.addEventListener('popstate', () => {
     if (c.path !== location.pathname || c.hash !== location.hash) history.replaceState(history.state, '', c.path + location.search + c.hash);
     router.path = c.path;
     router.search = location.search;
+    router.hash = c.hash;
 });
 
 /** Intercepts same-origin link clicks so the app does not reload. */
@@ -104,7 +128,7 @@ export function link(node: HTMLAnchorElement): {destroy(): void} {
         if (url.origin !== location.origin) return;
         // a place on the page that is showing (the Status page's storage warning points at its
         // own panel): the browser's jump to the anchor, which the router has nothing to add to
-        if (url.hash && url.pathname === location.pathname && url.search === location.search) return;
+        if (url.hash && url.pathname === location.pathname && url.search === location.search && !hashRoutes(url.pathname)) return;
         e.preventDefault();
         navigate(url.pathname + url.search + url.hash);
     };

@@ -5371,6 +5371,20 @@ const srv = http.createServer((req, res) => {
     parent.postMessage({type: 'request-theme'}, '*');
 </script>`);
         }
+        // occulited tasks 230/191: an addon frontend with routes - hash links, a pushState, links to
+        // other addons' views; any path below /addons/routes-probe*/ is the page; its loads are
+        // counted in the tab's sessionStorage (`stub.rloads:<dir>`, shared with the shell)
+        const probe = /^\/addons\/(routes-probe\d*)\//.exec(u.pathname);
+        if (probe) {
+            res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
+            return res.end(`<!doctype html><body style="font:13px system-ui;padding:20px">routes probe
+<a id="to-b" href="#/b">b</a> <a id="to-c" href="#/c">c</a>
+<button id="push" type="button" onclick="history.pushState(null, '', '/addons/${probe[1]}/pushed/page?p=1')">push</button>
+<a id="to-other" href="/nav/routes2#/from-link" target="_top">other addon</a>
+<a id="to-routes" href="/nav/routes#/c" target="_top">routes c</a>
+<a id="to-new-tab" href="/nav/routes#/tab" target="_blank">new tab</a>
+<script>{ const k = 'stub.rloads:${probe[1]}'; sessionStorage.setItem(k, String(Number(sessionStorage.getItem(k) ?? 0) + 1)); }</script></body>`);
+        }
         // an addon settings page in the iframe: a stand-in, so the frame is not a 404
         res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
         return res.end(`<!doctype html><body style="font:13px system-ui;padding:20px">addon page stub: ${u.pathname}${FRAME_PROBE}</body>`);

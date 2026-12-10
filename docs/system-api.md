@@ -1435,6 +1435,21 @@ keeps receiving the look messages below. What the page gets:
   again on every change; and the editor's language, a localStorage key of the shared origin
   (`editor-language`, `de` or `en-US`), is kept in step with the shell's. RedMatic needs nothing
   for either.
+- **The frame's own address** (occulited tasks 230, 191): what follows `/nav/<id>` in the shell's address -
+  a sub-path, the query and the hash - is the frontend's address below its entry's `href`:
+  `/nav/logic#/variables` frames `/addons/logic/#/variables`, `/nav/notify/rules?x=1#new` frames
+  `/addons/notify/rules?x=1#new` (the query joined to the `href`'s own, before `theme`/`lang`). So a
+  page of one addon opens a certain view of another inside the shell by a **plain link**,
+  `<a href="/nav/notify#rule-new?…" target="_top">` - the shell takes the click (a link to a `/nav/…`
+  path in any same-origin frame, unless the page handled it, a modifier key is held or it opens a new
+  tab), shows the addon and hands it the place: a kept frame gets a new hash as a fragment navigation
+  (no reload), another path or query loads that page. Plain `/nav/<id>` (the addon dropdown) leaves a
+  kept frame where it is. The other way round, the frame's own navigation - its links, hash routes and
+  `history.pushState` - is written into the shell's address (without `theme`, `lang` and `sid`, and
+  without a history entry of its own; Back and Forward walk the frame's history as before), so a reload
+  or a bookmark opens the addon where it was. A frame that leaves its entry's directory is not written
+  back. Images before occulited task 230 frame only the `href`; a page that must work there too keeps a
+  fallback of its own (e.g. a `sessionStorage` note read at its start).
 - **Escape hatch**: the shell detects a page that refuses embedding (`X-Frame-Options`,
   `frame-ancestors`) and offers "open in a new tab" instead. Since 28.5 the same two values are also cookies on the origin, `ol-theme` (`light`\|`dark`, with `system` resolved against `prefers-color-scheme`) and `ol-lang` (`de`\|`en`), set by the shell whenever they change, for addon pages rendered on the server that never see the frame URL or a message.
 

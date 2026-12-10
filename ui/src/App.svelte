@@ -3,6 +3,7 @@
     import {router, link, replace} from './lib/router.svelte';
     import {prefs, loadPreferences, resetPreferences, effectiveStartPage, addonFullscreen} from './lib/prefs.svelte';
     import {onPage, segmentOf, SETTINGS_BASE} from './lib/routes';
+    import {navParts} from './lib/navaddress';
     import {opensFilter, shortcutLabel, systemPageAt, worstDot} from './lib/systemmenu';
     import {refreshDots, systemMenu, toggleSystemMenu} from './lib/systemmenu.svelte';
     import SystemMenu from './lib/SystemMenu.svelte';
@@ -372,7 +373,8 @@
     // B-81: an addon's settings page is /addon-settings/<id> (lib/routes.ts). /addons/<id>, where it
     // was, is lighttpd's on a box and only an in-app alias now, which the router rewrites.
     const addonId = $derived(segmentOf(router.path, SETTINGS_BASE));
-    const navId = $derived(segmentOf(router.path, '/nav'));
+    // occulited task 230: /nav/<id>/<sub-path> is the entry's page too - the frame's own address below it
+    const navId = $derived(navParts(router.path)?.id ?? '');
     const navEntry = $derived(extra.find((e) => e.id === navId));
     // Task 88 (D-61): an addon's frontend is /nav/<the path segment its drop-in proxies> - /nav/red for
     // RedMatic's Node-RED at /addons/red/. /nav/<addon id>, the route before, from a bookmark or an
@@ -380,7 +382,7 @@
     $effect(() => {
         if (!navLoaded || navId === '' || navEntry) return;
         const moved = extra.find((e) => e.addon === navId && e.id !== navId);
-        if (moved) untrack(() => replace(`/nav/${encodeURIComponent(moved.id)}${router.search}`));
+        if (moved) untrack(() => replace(`/nav/${encodeURIComponent(moved.id)}${navParts(router.path)?.rest ?? ''}${router.search}${router.hash}`));
     });
 
     // ---- the kept addon pages (task 39) --------------------------------------------------------
