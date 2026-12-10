@@ -22,6 +22,8 @@ var routeDocs = map[string]apidoc.Doc{
 	"POST /api/auth/v1/logout":                       {Summary: "Ends the sessions the request carries and deletes the cookies"},
 	"GET /api/auth/v1/me/preferences":                {Summary: "The caller's own shell preferences"},
 	"PUT /api/auth/v1/me/preferences":                {Summary: "Stores the caller's own shell preferences"},
+	"GET /api/auth/v1/me/addon-preferences/{addon}":  {Summary: "An addon's own settings of the caller's account"},
+	"PUT /api/auth/v1/me/addon-preferences/{addon}":  {Summary: "Stores an addon's own settings of the caller's account"},
 	"GET /api/auth/v1/me/display-names":              {Summary: "The caller's own display names in Control"},
 	"PUT /api/auth/v1/me/display-names/{id}":         {Summary: "Sets the caller's own display name of a channel in Control"},
 	"DELETE /api/auth/v1/me/display-names/{id}":      {Summary: "Removes the caller's own display name of a channel in Control"},

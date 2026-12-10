@@ -187,6 +187,10 @@ func (t *AddonTokens) forget(root Root, id string) {
 	if t.Minter != nil {
 		t.Minter.SyncGateTokens() // a token's addon:<id> opens nothing for a gone addon's segments
 	}
+	// occulited task 234: and the addon's settings kept with every account (the auth store)
+	if f, ok := t.Minter.(interface{ ForgetAddon(id string) }); ok {
+		f.ForgetAddon(id)
+	}
 }
 
 // RefreshAddonTokens mints or rewrites the tokens of every addon in rc.d, owned by the user its

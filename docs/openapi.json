@@ -841,6 +841,13 @@
       },
       "AuthAccount": {
         "properties": {
+          "addon_preferences": {
+            "additionalProperties": {},
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "console_reset": {
             "format": "date-time",
             "type": [
@@ -18375,6 +18382,100 @@
         "summary": "Ends the sessions the request carries and deletes the cookies",
         "tags": [
           "auth/logout"
+        ],
+        "x-occulite-scopes": [
+          "self"
+        ]
+      }
+    },
+    "/api/auth/v1/me/addon-preferences/{addon}": {
+      "get": {
+        "operationId": "getAuthMeAddonPreferencesByAddon",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "addon",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "self"
+            ]
+          },
+          {
+            "cookie": [
+              "self"
+            ]
+          }
+        ],
+        "summary": "An addon's own settings of the caller's account",
+        "tags": [
+          "auth/me"
+        ],
+        "x-occulite-scopes": [
+          "self"
+        ]
+      },
+      "put": {
+        "operationId": "putAuthMeAddonPreferencesByAddon",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "addon",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "self"
+            ]
+          },
+          {
+            "cookie": [
+              "self"
+            ]
+          }
+        ],
+        "summary": "Stores an addon's own settings of the caller's account",
+        "tags": [
+          "auth/me"
         ],
         "x-occulite-scopes": [
           "self"

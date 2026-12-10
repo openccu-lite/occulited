@@ -336,6 +336,8 @@ func (a *AuthAPI) Register(mux *http.ServeMux) {
 	route(mux, auth.ScopeAuthAdmin, "PATCH "+p+"/users/{name}", a.patchUser)
 	route(mux, auth.ScopeSelf, "GET "+p+"/me/preferences", a.preferences) // preferences.go
 	route(mux, auth.ScopeSelf, "PUT "+p+"/me/preferences", a.putPreferences)
+	route(mux, auth.ScopeSelf, "GET "+p+"/me/addon-preferences/{addon}", a.addonPreferences) // addonprefs.go, task 234
+	route(mux, auth.ScopeSelf, "PUT "+p+"/me/addon-preferences/{addon}", a.putAddonPreferences)
 	route(mux, auth.ScopeSelf, "GET "+p+"/me/display-names", a.displayNames) // displaynames.go, task 73
 	route(mux, auth.ScopeSelf, "PUT "+p+"/me/display-names/{id}", a.putDisplayName)
 	route(mux, auth.ScopeSelf, "DELETE "+p+"/me/display-names/{id}", a.deleteDisplayName)

@@ -92,6 +92,7 @@ type fakeMinter struct {
 	minted  []string
 	dropped []string
 	synced  int
+	forgot  []string
 }
 
 func (m *fakeMinter) MintAddonToken(id string, declared []string) (string, []string, []string, error) {
@@ -113,6 +114,9 @@ func (m *fakeMinter) MintAddonToken(id string, declared []string) (string, []str
 func (m *fakeMinter) DropAddonToken(id string) { m.dropped = append(m.dropped, id) }
 
 func (m *fakeMinter) SyncGateTokens() { m.synced++ }
+
+// ForgetAddon is the auth store's: the addon's settings kept with the accounts (task 234).
+func (m *fakeMinter) ForgetAddon(id string) { m.forgot = append(m.forgot, id) }
 
 // The addons' API tokens (task 66): minted from the policy's api_scopes with the refused ones
 // left out, the file beside the control token, 0600 and the addon's user; minted again only when
@@ -214,5 +218,9 @@ func TestAddonAPITokens(t *testing.T) {
 	}
 	if strings.Join(minter.dropped, ",") != "redmatic" || a.Tokens.APIScopes("redmatic") != nil {
 		t.Errorf("forget: %v", minter.dropped)
+	}
+	// task 234: and its settings in every account
+	if strings.Join(minter.forgot, ",") != "redmatic" {
+		t.Errorf("addon preferences not forgotten: %v", minter.forgot)
 	}
 }

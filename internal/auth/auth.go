@@ -125,6 +125,10 @@ type User struct {
 	MustChangePW bool      `json:"must_change_password,omitempty"`
 	// Preferences are the shell's per-account settings (preferences.go); nil when there are none.
 	Preferences *Preferences `json:"preferences,omitempty"`
+	// AddonPreferences are the addons' own settings for this account (occulited task 234,
+	// addonprefs.go): per addon id a JSON object the addon's page keeps, e.g. Devices' expert mode;
+	// nil when there are none.
+	AddonPreferences map[string]json.RawMessage `json:"addon_preferences,omitempty"`
 	// DisplayNames are the account's own names for channels in Control (occulited task 73,
 	// displaynames.go), keyed by the metadata object's id; nil when there are none.
 	DisplayNames map[string]string `json:"display_names,omitempty"`
@@ -1353,6 +1357,7 @@ func accountOf(u *User) Account {
 	c.Hash = ""
 	c.Preferences = nil // the list is about accounts, not what their shells remember
 	c.DisplayNames = nil
+	c.AddonPreferences = nil
 	c.WebAuthn = nil // the count says enough; the records hold public keys and counters
 	return c
 }
