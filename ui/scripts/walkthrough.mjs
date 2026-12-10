@@ -126,6 +126,9 @@ const ROOMS_MORE = {
     'Logic.prg-markise:1': {name: 'Markise einfahren', enums: ['functions/haus'], meta: {}},
 };
 /** endpoint path (no query) -> function(json, shot) returning the patched json */
+// openccu-lite task 547: addons the stub keeps installed for its specs that the real catalogue dropped
+const GONE_ADDONS = ['jp-hb-devices-addon'];
+const withoutGone = (installed) => (installed ? Object.fromEntries(Object.entries(installed).filter(([id]) => !GONE_ADDONS.includes(id))) : installed);
 const PATCH = {
     '/api/system/v1/health': (j) => ({...j, version: head, release: RELEASE}),
     '/api/system/v1/status': (j) => ({...j, occulited_version: head, version: {...j.version, lite: RELEASE, version: '3.89.9.20260914'}}),
@@ -141,9 +144,11 @@ const PATCH = {
         return j;
     },
     // the addons' own images, as their manifests declare them (the stub draws placeholder letters)
-    '/api/system/v1/addons': (j) => ({...j, addons: (j.addons ?? []).map((a) => (a.id === 'mh' ? {...a, version: HMM_VERSION, images: {icon: '/api/system/v1/addons/mh/images/icon'}} : a.id === 'mosquitto' ? {...a, images: {icon: '/api/system/v1/addons/mosquitto/images/icon', logo: '/api/system/v1/addons/mosquitto/images/logo'}} : a))}),
+    // openccu-lite task 547: the stub's JP HB Devices (installed, no catalogue entry - its specs' case) left the real
+    // catalogue for good, so the walkthrough's system does not have it
+    '/api/system/v1/addons': (j) => ({...j, addons: (j.addons ?? []).filter((a) => !GONE_ADDONS.includes(a.id)).map((a) => (a.id === 'mh' ? {...a, version: HMM_VERSION, images: {icon: '/api/system/v1/addons/mh/images/icon'}} : a.id === 'mosquitto' ? {...a, images: {icon: '/api/system/v1/addons/mosquitto/images/icon', logo: '/api/system/v1/addons/mosquitto/images/logo'}} : a))}),
     // the stub's test texts (a summary, an overlong description) are not the addons' own
-    '/api/system/v1/catalog': (j) => (j.catalog?.addons ? {...j, catalog: {...j.catalog, addons: j.catalog.addons.map((e) => (e.id === 'xml-api' ? {...e, images: undefined}
+    '/api/system/v1/catalog': (j) => (j.catalog?.addons ? {...j, installed: withoutGone(j.installed), catalog: {...j.catalog, addons: j.catalog.addons.map((e) => (e.id === 'xml-api' ? {...e, images: undefined}
         : e.id === 'mosquitto' ? {...e, summary: {de: 'MQTT-Broker', en: 'MQTT broker'}}
             : e.id === 'tm-devices' ? {...e, description: {de: 'Geräteunterstützung für Eigenbauten', en: 'Device support for home-built sensors'}} : e))}} : j),
     // two passkeys that both sign in, on the system's own name
