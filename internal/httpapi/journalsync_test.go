@@ -36,7 +36,7 @@ func TestJournalSyncNow(t *testing.T) {
 	svc := &fakeServices{}
 	run := func(context.Context, string, ...string) ([]byte, error) { return []byte("32.4M\n"), nil }
 	mux := http.NewServeMux()
-	(&SystemAPI{Root: r, Services: svc, Journal: &system.JournalLog{Run: run}}).Register(mux)
+	(&SystemAPI{Root: r, Services: svc, Journal: &system.JournalLog{Run: run, Root: r}}).Register(mux)
 	srv := httptest.NewServer(mux)
 	t.Cleanup(srv.Close)
 
@@ -55,7 +55,7 @@ func TestJournalSyncNow(t *testing.T) {
 	if st != 200 || fmt.Sprint(svc.calls) != "[occu-journal-sync restart]" {
 		t.Fatalf("copy now: %d %v %v", st, out, svc.calls)
 	}
-	if out["effective"] != "ram-sync" || out["last_sync_result"] != "ok" || out["last_sync_copied"] != 3.0 || out["last_sync"] != "2026-09-12T18:00:00Z" || out["next_sync"] != "2026-09-13T00:00:00Z" || out["usage"] != "32.4M" {
+	if out["effective"] != "ram-sync" || out["last_sync_result"] != "ok" || out["last_sync_copied"] != 3.0 || out["last_sync"] != "2026-09-12T18:00:00Z" || out["next_sync"] != "2026-09-13T00:00:00Z" || out["usage_bytes"] != out["ram_usage"] {
 		t.Errorf("answer %v", out)
 	}
 

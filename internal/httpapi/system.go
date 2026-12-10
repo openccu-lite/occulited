@@ -4018,6 +4018,13 @@ func (a *SystemAPI) deviceDescriptionsReset(w http.ResponseWriter, r *http.Reque
 
 // ---- the journal's knobs (task 23, task 85) --------------------------------------------------
 
+// journalUsage fills the journal's disk usage (task 231: summed in Go, no journalctl).
+func (a *SystemAPI) journalUsage(c *system.JournalConfig) {
+	if n, ok := a.Journal.DiskUsage(); ok {
+		c.Usage, c.UsageBytes = system.JournalUsageText(n), &n
+	}
+}
+
 // journalConfig answers the file, what is in effect and the figures (system.ReadJournalConfig).
 func (a *SystemAPI) journalConfig(w http.ResponseWriter, r *http.Request) {
 	if a.Journal == nil {
@@ -4025,7 +4032,7 @@ func (a *SystemAPI) journalConfig(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	c := a.Root.ReadJournalConfig()
-	c.Usage = a.Journal.DiskUsage(r.Context())
+	a.journalUsage(&c)
 	a.journalCheck.apply(&c)
 	writeJSON(w, http.StatusOK, c)
 }
@@ -4096,7 +4103,7 @@ func (a *SystemAPI) journalConfigPut(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	c := a.Root.ReadJournalConfig()
-	c.Usage = a.Journal.DiskUsage(r.Context())
+	a.journalUsage(&c)
 	a.journalCheck.apply(&c)
 	writeJSON(w, http.StatusOK, c)
 }
@@ -4241,7 +4248,7 @@ func (a *SystemAPI) journalSyncNow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	c = a.Root.ReadJournalConfig()
-	c.Usage = a.Journal.DiskUsage(r.Context())
+	a.journalUsage(&c)
 	writeJSON(w, http.StatusOK, c)
 }
 

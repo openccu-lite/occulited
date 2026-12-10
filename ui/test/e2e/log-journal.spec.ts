@@ -54,7 +54,7 @@ test('the modes, the target, the figures and when a switch applies', async ({pag
     await expect(storage.locator('option')).toHaveText(['Product default (Persistent)', 'RAM only', 'RAM, copied to the userfs', 'Persistent on the userfs']);
     expect(await storage.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))).toEqual(['', 'ram', 'ram-sync', 'persistent']);
     await expect(storage).toHaveValue('');
-    await expect(panel.locator('.jr-now')).toHaveText('The journal is on the userfs now · Archived and active journals take up 32.4M in the file system..');
+    await expect(panel.locator('.jr-now')).toHaveText('The journal is on the userfs now · 34.0 MB in all.');
     // task 216, task 228: the target is picked with the location picker - the userfs here, its folder fixed
     await expect(panel.locator('[data-location-button]')).toContainText('System storage (userfs)');
     await expect(panel.locator('[data-location-folder]')).toHaveValue('var/log/journal');
@@ -265,8 +265,8 @@ const LOCATIONS = {
         {id: 'share:media', kind: 'share', name: 'media', detail: 'nas:/media', state: 'idle', read_only: true, uses: [], allowed: false, code: 'read-only'},
     ],
 };
-const STICK_ON = {...RAM_SYNC, persistent: false, target: 'usb:LOG_STICK/journal', target_label: 'LOG_STICK', target_dir: 'journal', target_path: '/media/usb2/journal', target_usage: 7_300_000, target_free: 12_884_901_888, last_sync_reason: 'plug', usage: ''};
-const SHARE_ON = {...RAM_SYNC, persistent: false, target: 'share:nas/ccu/journal', target_share: 'nas', target_dir: 'ccu/journal', target_path: '/media/net/nas/ccu/journal', target_usage: null, target_free: null, last_sync_reason: 'interval', usage: ''};
+const STICK_ON = {...RAM_SYNC, persistent: false, target: 'usb:LOG_STICK/journal', target_label: 'LOG_STICK', target_dir: 'journal', target_path: '/media/usb2/journal', target_usage: 7_300_000, target_free: 12_884_901_888, last_sync_reason: 'plug', usage: '', usage_bytes: null};
+const SHARE_ON = {...RAM_SYNC, persistent: false, target: 'share:nas/ccu/journal', target_share: 'nas', target_dir: 'ccu/journal', target_path: '/media/net/nas/ccu/journal', target_usage: null, target_free: null, last_sync_reason: 'interval', usage: '', usage_bytes: null};
 
 async function locations(page: Page, list = LOCATIONS) {
     await page.route('**/api/system/v1/storage/locations?use=journal', (route) => route.fulfill({json: list}));

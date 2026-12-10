@@ -763,7 +763,10 @@ export interface JournalConfig {
     target_ok: boolean;
     /** B-223: the copies are written, and the system's own user cannot read them back (a root-squashed NFS export) */
     target_unreadable?: boolean;
+    /** journalctl --disk-usage's English sentence (kept for API clients) */
     usage?: string;
+    /** task 231: the journal's disk usage in bytes, all copies; null when there is none to count */
+    usage_bytes?: number | null;
 }
 
 /** task 27.8: per-daemon log levels, from /etc/config/syslog and lighttpd's drop-in */

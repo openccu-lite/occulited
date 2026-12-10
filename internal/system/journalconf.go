@@ -1,12 +1,10 @@
 package system
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"io/fs"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -186,7 +184,8 @@ type JournalConfig struct {
 	// system's own user, which reads them for the Log page, cannot - a root-squashed NFS export.
 	// From a look while the share is mounted, or the last write test of the target.
 	TargetUnreadable bool   `json:"target_unreadable,omitempty"`
-	Usage            string `json:"usage,omitempty"` // journalctl --disk-usage, filled by the caller
+	Usage            string `json:"usage,omitempty"` // journalctl --disk-usage's sentence, filled by the caller
+	UsageBytes       *int64 `json:"usage_bytes"`     // the same figure in bytes (task 231); null without a journal to count
 	// ram-sync's copies: the last one (null before the first of this boot), its result "ok" or
 	// "failed", the files it copied and why it failed; the next one while the copy unit runs.
 	LastSync       *time.Time `json:"last_sync"`
@@ -893,18 +892,60 @@ func JournalIntervalSeconds(s string) (int64, bool) {
 	return n * unit, true
 }
 
-// DiskUsage is journalctl's one line about the journal's size, or "".
-func (j JournalLog) DiskUsage(ctx context.Context) string {
-	var out []byte
-	var err error
-	args := append([]string{"--disk-usage"}, j.sourceArgs()...)
-	if j.Run != nil {
-		out, err = j.Run(ctx, "journalctl", args...)
-	} else {
-		out, err = exec.CommandContext(ctx, "journalctl", args...).Output()
+// DiskUsage is the space the journal takes, in bytes: what `journalctl --disk-usage` printed (task
+// 231), without running it - that one opened every copy on a stick or a share (0.46 s cold with 41
+// files on a Pi 4's stick). The same files: with copies on a stick or a share those sourceArgs names
+// (the RAM journal and every boot's folder), otherwise this machine's journal under /run/log/journal
+// and /var/log/journal, the active and the archived files (*.journal, *.journal~); each counted by
+// its allocated blocks, as journalctl did. ok is false only without a Root.
+func (j JournalLog) DiskUsage() (int64, bool) {
+	if j.Root == "" {
+		return 0, false
 	}
-	if err != nil {
-		return ""
+	files := j.sourceFilesFor("")
+	if files == nil {
+		files = j.Root.localJournalFiles()
 	}
-	return strings.TrimSpace(string(out))
+	var n int64
+	for _, f := range files {
+		if fi, err := os.Stat(f); err == nil && fi.Mode().IsRegular() {
+			n += allocatedBytes(fi)
+		}
+	}
+	return n, true
+}
+
+// localJournalFiles is the journal files journalctl opens by default (this machine's): those in
+// /run/log/journal/<machine id>/ and /var/log/journal/<machine id>/, or every machine directory's
+// where /etc/machine-id cannot be read.
+func (r Root) localJournalFiles() []string {
+	id := r.machineID()
+	if id == "" {
+		id = "*"
+	}
+	var out []string
+	for _, dir := range []string{"/run/log/journal", "/var/log/journal"} {
+		for _, pat := range []string{"*.journal", "*.journal~"} {
+			m, _ := filepath.Glob(r.join(dir + "/" + id + "/" + pat))
+			out = append(out, m...)
+		}
+	}
+	return out
+}
+
+// JournalUsageText is the sentence `journalctl --disk-usage` printed, for the API's usage field.
+func JournalUsageText(n int64) string {
+	return "Archived and active journals take up " + journalBytesText(n) + " in the file system."
+}
+
+// journalBytesText formats as systemd's format_bytes: base 1024, one decimal, B K M G T.
+func journalBytesText(n int64) string {
+	units := []string{"T", "G", "M", "K"}
+	for i, u := range units {
+		f := int64(1) << (10 * (len(units) - i))
+		if n >= f {
+			return strconv.FormatFloat(float64(n)/float64(f), 'f', 1, 64) + u
+		}
+	}
+	return strconv.FormatInt(n, 10) + "B"
 }

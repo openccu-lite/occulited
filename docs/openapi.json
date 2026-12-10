@@ -13190,6 +13190,12 @@
           },
           "usage": {
             "type": "string"
+          },
+          "usage_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         },
         "required": [
@@ -13218,7 +13224,8 @@
           "target_max_use_default",
           "target_ok",
           "target_oldest",
-          "target_usage"
+          "target_usage",
+          "usage_bytes"
         ],
         "type": "object"
       },

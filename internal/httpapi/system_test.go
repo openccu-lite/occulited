@@ -1078,7 +1078,8 @@ func TestJournalRoutes(t *testing.T) {
 		return []byte("Archived and active journals take up 32.4M in the file system.\n"), nil
 	}
 	mux := http.NewServeMux()
-	(&SystemAPI{Root: r, Services: svc, Journal: &system.JournalLog{Run: run}}).Register(mux)
+	// task 231: the disk usage is summed in Go (Root), journalctl does not run for it
+	(&SystemAPI{Root: r, Services: svc, Journal: &system.JournalLog{Run: run, Root: r}}).Register(mux)
 	srv := httptest.NewServer(mux)
 	t.Cleanup(srv.Close)
 
@@ -1086,7 +1087,7 @@ func TestJournalRoutes(t *testing.T) {
 	st, out, _ := do(t, srv, "GET", "/api/system/v1/journal", "", nil)
 	if st != 200 || out["storage"] != "" || out["default_storage"] != "persistent" || out["target"] != "userfs" || out["runtime_max_use"] != "" ||
 		out["persist"] != "" || out["default_persistent"] != true || out["persistent"] != false || out["reboot_pending"] != false ||
-		out["ram_usage"] != 0.0 || out["target_usage"] != 0.0 || out["target_ok"] != true || !strings.Contains(out["usage"].(string), "32.4M") {
+		out["ram_usage"] != 0.0 || out["target_usage"] != 0.0 || out["target_ok"] != true || out["usage"] != "Archived and active journals take up 0B in the file system." || out["usage_bytes"] != 0.0 {
 		t.Fatalf("get: %d %v", st, out)
 	}
 	if free, ok := out["target_free"].(float64); !ok || free <= 0 {

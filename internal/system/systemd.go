@@ -832,6 +832,15 @@ func (j JournalLog) sourceArgs() []string { return j.sourceArgsFor("") }
 // an offset that is not resolved to an id (-1) reads every boot as before. nil, as sourceArgs: no
 // stick, or no copy on it.
 func (j JournalLog) sourceArgsFor(boot string) []string {
+	files := j.sourceFilesFor(boot)
+	if files == nil {
+		return nil
+	}
+	return fileArgs(j.Root, files)
+}
+
+// sourceFilesFor is the files sourceArgsFor names, as paths below the Root; nil where it names none.
+func (j JournalLog) sourceFilesFor(boot string) []string {
 	if j.Root == "" {
 		return nil
 	}
@@ -869,7 +878,7 @@ func (j JournalLog) sourceArgsFor(boot string) []string {
 	if !one || boot == this {
 		ram = j.Root.ramJournalFiles()
 	}
-	return fileArgs(j.Root, append(ram, stick...))
+	return append(ram, stick...)
 }
 
 // ramJournalFiles: the RAM journal's files, as paths below the Root.

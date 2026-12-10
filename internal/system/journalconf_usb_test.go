@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -191,13 +192,12 @@ func TestJournalSourceArgs(t *testing.T) {
 	if _, err := j.Boots(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	_ = j.DiskUsage(context.Background())
 	for _, c := range calls {
 		if !slices.Contains(c, want[1]) || !slices.Contains(c, want[0]) {
 			t.Errorf("a read without the stick's files: %v", c)
 		}
 	}
-	if len(calls) != 3 {
+	if len(calls) != 2 {
 		t.Errorf("%d calls", len(calls))
 	}
 	if a := j.args(LogQuery{Follow: true}); namesFiles(a) {
@@ -283,5 +283,57 @@ func TestJournalStickMaxUseAndOldest(t *testing.T) {
 	}
 	if c = journalRoot(t, "rpi4", "STORAGE=ram-sync\n").ReadJournalConfig(); c.TargetOldest != nil {
 		t.Errorf("no copies: oldest %v", c.TargetOldest)
+	}
+}
+
+// task 231: the journal's disk usage is the sum of its files' allocated blocks - the files
+// journalctl --disk-usage counted - and no journalctl runs for it
+func TestJournalDiskUsage(t *testing.T) {
+	r := stickRoot(t, "STORAGE=ram-sync\nTARGET=usb:LOGSTICK/journal\n", "rw")
+	putFile(t, r, "etc/machine-id", "0123abcd\n")
+	j := JournalLog{Root: r, Run: func(context.Context, string, ...string) ([]byte, error) {
+		t.Error("journalctl ran")
+		return nil, nil
+	}}
+	sum := func(files ...string) int64 {
+		var n int64
+		for _, f := range files {
+			fi, err := os.Stat(filepath.Join(string(r), f))
+			if err != nil {
+				t.Fatal(err)
+			}
+			n += allocatedBytes(fi)
+		}
+		return n
+	}
+	big := strings.Repeat("j", 70_000)
+	// no copy on the stick: this machine's journal in /run and /var, active and archived files
+	putFile(t, r, "run/log/journal/0123abcd/system.journal", big)
+	putFile(t, r, "var/log/journal/0123abcd/system@x-1-1.journal", big)
+	putFile(t, r, "var/log/journal/0123abcd/system@x-1-2.journal~", "x")
+	putFile(t, r, "var/log/journal/0123abcd/notes.txt", big)      // not a journal file
+	putFile(t, r, "var/log/journal/ffff0000/system.journal", big) // another machine's
+	n, ok := j.DiskUsage()
+	if want := sum("run/log/journal/0123abcd/system.journal", "var/log/journal/0123abcd/system@x-1-1.journal", "var/log/journal/0123abcd/system@x-1-2.journal~"); !ok || n != want || n == 0 {
+		t.Errorf("local: %d %v, want %d", n, ok, want)
+	}
+	// copies on the stick: the RAM journal and every boot's folder, as the Log page reads them
+	putFile(t, r, "media/usb2/journal/0123abcd/system@a-1-1.journal", big)
+	putFile(t, r, "media/usb2/journal/b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1/system@b-1-1.journal", big)
+	putFile(t, r, "media/usb2/journal/.occu-sync.state", big)
+	n, _ = j.DiskUsage()
+	if want := sum("run/log/journal/0123abcd/system.journal", "media/usb2/journal/0123abcd/system@a-1-1.journal", "media/usb2/journal/b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1/system@b-1-1.journal"); n != want {
+		t.Errorf("stick: %d, want %d", n, want)
+	}
+	if _, ok := (JournalLog{}).DiskUsage(); ok {
+		t.Error("a figure without a root")
+	}
+	for in, want := range map[int64]string{0: "0B", 1023: "1023B", 1024: "1.0K", 33_973_862: "32.4M", 3 << 30: "3.0G"} {
+		if got := journalBytesText(in); got != want {
+			t.Errorf("%d: %q, want %q", in, got, want)
+		}
+	}
+	if got := JournalUsageText(1536); got != "Archived and active journals take up 1.5K in the file system." {
+		t.Errorf("text %q", got)
 	}
 }

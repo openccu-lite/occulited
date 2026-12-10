@@ -356,7 +356,7 @@
                                 ? t('The journal is in RAM now and copied to the network share {name}', {name: journal.target_share})
                               : journal.effective === 'ram-sync'
                                 ? t('The journal is in RAM now and copied to the userfs')
-                                : t('The journal is in RAM now')}{#if journal.usage}{' · '}{journal.usage}{/if}.
+                                : t('The journal is in RAM now')}{#if journal.usage_bytes != null}{' · '}{t('{size} in all', {size: formatBytes(journal.usage_bytes)})}{/if}.
                     </p>
                     <dl class="jr-figures">
                         <div><dt>{t('In RAM')}</dt><dd class="hmm-mono" data-figure="ram">{journalBytes(journal.ram_usage)}</dd></div>

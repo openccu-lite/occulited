@@ -800,6 +800,8 @@ const CATALOGUE: Record<string, {de: string; en?: string}> = {
     'RAM only': {de: 'Nur RAM'},
     'Persistent on the userfs': {de: 'Dauerhaft auf dem Userfs'},
     'Target': {de: 'Ziel'},
+    // task 231: the journal's disk usage, all copies
+    '{size} in all': {de: '{size} insgesamt'},
     'In RAM': {de: 'Im RAM'},
     'On the userfs': {de: 'Auf dem Userfs'},
     'Free on the userfs': {de: 'Frei auf dem Userfs'},
