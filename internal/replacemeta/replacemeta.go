@@ -39,6 +39,8 @@ const Namespace = "servicemessages"
 type Store interface {
 	Snapshot() *meta.Document
 	MoveObjects(ifMatch *uint64, moves []meta.Move) (uint64, bool, error)
+	// Bulk removes a deleted device's objects (task 237, delete.go).
+	Bulk(ifMatch *uint64, set map[string]meta.ObjectPatch, del []string) (uint64, bool, error)
 }
 
 // Devices are the interface processes' descriptions (the paramset cache).
@@ -66,10 +68,17 @@ type Service struct {
 	AfterFunc func(d time.Duration, f func()) *time.Timer
 	// Done, when set, is told after every attempt (tests): the result, nil once moved or nothing to move.
 	Done func(iface, old, new string, err error)
+	// DeleteGrace is how long a deleted device's objects wait (task 237); 0 = DefaultDeleteGrace.
+	// DeleteDone, when set, is told after a removal (tests). Now is the clock; nil = time.Now.
+	DeleteGrace time.Duration
+	DeleteDone  func(iface, device string, objects int, err error)
+	Now         func() time.Time
 
-	run     sync.Mutex // one attempt at a time: the moves are read from one snapshot each
-	mu      sync.Mutex
-	pending map[string]*job // iface + "/" + old
+	run      sync.Mutex // one attempt at a time: the moves are read from one snapshot each
+	mu       sync.Mutex
+	pending  map[string]*job      // iface + "/" + old
+	deletes  map[string]*deletion // iface + "/" + device: a delete in its grace (task 237)
+	replaced map[string]time.Time // iface + "/" + old device: when it was replaced
 }
 
 type job struct {
@@ -97,13 +106,15 @@ func (s *Service) Interface(name, state string, _ time.Time) {
 }
 
 // Devices starts a move on replaced, and tries a waiting one again when its new device is
-// announced (newDevices, readdedDevice).
+// announced (newDevices, readdedDevice). A deleted device's objects are removed after a grace
+// (task 237, delete.go).
 func (s *Service) Devices(iface, op string, addresses []string) {
 	switch op {
 	case "replaced":
 		if len(addresses) != 2 || addresses[0] == "" || addresses[1] == "" || addresses[0] == addresses[1] {
 			return
 		}
+		s.markReplaced(iface, addresses[0])
 		j := &job{iface: iface, old: addresses[0], new: addresses[1]}
 		s.mu.Lock()
 		if s.pending == nil {
@@ -115,7 +126,12 @@ func (s *Service) Devices(iface, op string, addresses []string) {
 		s.pending[iface+"/"+j.old] = j
 		s.mu.Unlock()
 		go s.attempt(j)
+	case "deleted":
+		s.scheduleDelete(iface, addresses)
 	case "new", "readded":
+		for _, a := range addresses {
+			s.cancelDelete(iface, deviceOf(a))
+		}
 		s.retry(func(j *job) bool {
 			if j.iface != iface {
 				return false

@@ -87,7 +87,22 @@ functions and other namespaces on those objects stay as they are.
 
 An object with a name and nothing else is valid. An entry is never deleted by the store on its own;
 `orphaned` is how "gone" is expressed, so that a device that is gone for a while keeps its room
-assignment. The one exception is a replaced device (below): its objects move to the new address.
+assignment. Two exceptions: a replaced device's objects move to the new address, and a deleted
+device's objects are removed (both below).
+
+### A deleted device
+
+When an interface process reports a device deleted (`deleteDevices`: the user deleted it, at the
+interface or through a client), the system (occulited) removes the objects of that device and of
+its channels - `<interface>.<address>` and every `<interface>.<address>:<n>`, with name, enums and
+every `meta` namespace - so that a device paired again later starts without a name, as a new one
+(occulited task 237). It waits about 30 seconds first, and keeps the objects when in that time the
+interface process reports the device replaced (`replaceDevice` with it as the old device; its
+objects move, below) or announces it again (`newDevices`, `readdedDevice`). A device replaced in the
+last ten minutes or so is never removed this way: the channels its new device lacks stay at the old
+address, orphaned. The removal is one revision of the store (an `object.deleted` of each ref,
+meta-api.md *The change stream*). A device that vanishes without a `deleteDevices` - an interface
+process that stops reporting it, a CCU restored from an older backup - keeps its objects, orphaned.
 
 ### A replaced device
 

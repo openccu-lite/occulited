@@ -38,7 +38,8 @@ does not repeat them.
   `scope` field.
   The `orphaned` flag is set only by the owning process, never through the API, and so is the move
   of a replaced device's objects to the new address (meta-format.md *A replaced device*; the
-  corpus calls it `objects.move`).
+  corpus calls it `objects.move`) and the removal of a deleted device's objects (*A deleted
+  device*).
 
 ## The page
 
