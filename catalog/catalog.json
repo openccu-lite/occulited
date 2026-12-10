@@ -22,7 +22,7 @@
       "tags": ["integration", "mqtt", "home-assistant"]
     },
     {
-      "git": "https://github.com/hobbyquaker/ccu-addon-longpressdim",
+      "git": "https://github.com/homematic-community/ccu-addon-longpressdim",
       "manifest": "addon/openccu-lite.json",
       "tags": ["automation"]
     },
