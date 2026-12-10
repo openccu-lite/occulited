@@ -2599,7 +2599,7 @@ func (a *SystemAPI) backup(w http.ResponseWriter, r *http.Request) {
 	if encrypted {
 		name += ".age"
 		w.Header().Set("Content-Disposition", "attachment; filename=\""+name+"\"")
-		sha, n, err := a.streamEncrypted(w, f)
+		sha, n, err := a.streamEncrypted(w, system.DropBehind(f))
 		if err != nil {
 			slog.Warn("backup: encrypted download not finished", "err", err)
 			return
@@ -2616,7 +2616,8 @@ func (a *SystemAPI) backup(w http.ResponseWriter, r *http.Request) {
 	}
 	h := sha256.New()
 	cw := &countWriter{w: io.MultiWriter(w, h)}
-	if _, err := io.Copy(cw, f); err != nil {
+	// occulited task 212: read once and removed afterwards - its pages leave the page cache as it goes
+	if _, err := io.Copy(cw, system.DropBehind(f)); err != nil {
 		return
 	}
 	a.recordCreated(SessionFrom(r), name, hex.EncodeToString(h.Sum(nil)), cw.n, false)

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/rand"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -125,5 +126,46 @@ func TestStageFileGently(t *testing.T) {
 	}
 	if got, _ := os.ReadFile(path); !bytes.Equal(got, data) {
 		t.Error("the staged file differs")
+	}
+}
+
+// occulited task 212: DropBehind reads the file unchanged and drops it from the page cache in
+// gentleChunk steps, the rest at the end.
+func TestDropBehind(t *testing.T) {
+	var calls [][2]int64
+	old := fadvise
+	fadvise = func(_ int, off, n int64) { calls = append(calls, [2]int64{off, n}) }
+	defer func() { fadvise = old }()
+	path := filepath.Join(t.TempDir(), "big")
+	data := bytes.Repeat([]byte("0123456789abcdef"), (2*gentleChunk+12345)/16)
+	if err := os.WriteFile(path, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	got, err := io.ReadAll(DropBehind(f))
+	if err != nil || !bytes.Equal(got, data) {
+		t.Fatalf("read %d bytes, err %v", len(got), err)
+	}
+	var sum, at int64
+	for _, c := range calls {
+		if c[0] != at {
+			t.Fatalf("ranges not contiguous: %v", calls)
+		}
+		at += c[1]
+		sum += c[1]
+	}
+	if sum != int64(len(data)) || len(calls) < 2 {
+		t.Fatalf("dropped %d of %d in %v", sum, len(data), calls)
+	}
+	// the real fadvise on a real file: no error to see, no panic
+	f2, _ := os.Open(path)
+	defer f2.Close()
+	fadvise = old
+	if _, err := io.Copy(io.Discard, DropBehind(f2)); err != nil {
+		t.Fatal(err)
 	}
 }

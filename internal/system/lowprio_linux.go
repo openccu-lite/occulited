@@ -2,6 +2,7 @@ package system
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"runtime"
 
@@ -105,4 +106,34 @@ func (g *gentleWriter) wait(fd int, end int64) {
 func (g *gentleWriter) settle() {
 	g.wait(int(g.f.Fd()), g.off)
 	g.started = g.off
+}
+
+// occulited task 212: a download of a prepared backup (a 369 MB .sbk on the Pi 3 in the lab) read
+// the whole file into the page cache, charged to occulited's cgroup (memory.peak 88 -> 269 MB),
+// and the cache pushed the other services' memory (hmipserver's JVM, Node-RED) into zram while it
+// lasted. The file is read once and removed afterwards, so nothing gains from keeping its pages.
+
+// fadvise is the hook that drops a range of a file from the page cache (tests count the calls).
+var fadvise = func(fd int, off, n int64) { _ = unix.Fadvise(fd, off, n, unix.FADV_DONTNEED) }
+
+// dropBehind reads f and drops what it has read from the page cache every gentleChunk bytes.
+type dropBehind struct {
+	f       *os.File
+	off     int64
+	dropped int64
+}
+
+// DropBehind returns a reader of f that leaves at most about gentleChunk bytes of it in the page
+// cache: for a large file read once from start to end and not again (a backup on its way to the
+// browser). At the end of the file the rest is dropped too.
+func DropBehind(f *os.File) io.Reader { return &dropBehind{f: f} }
+
+func (d *dropBehind) Read(p []byte) (int, error) {
+	n, err := d.f.Read(p)
+	d.off += int64(n)
+	if d.off-d.dropped >= gentleChunk || (err == io.EOF && d.off > d.dropped) {
+		fadvise(int(d.f.Fd()), d.dropped, d.off-d.dropped)
+		d.dropped = d.off
+	}
+	return n, err
 }
