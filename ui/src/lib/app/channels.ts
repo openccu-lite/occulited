@@ -145,6 +145,9 @@ export function classify(desc: Description | undefined, type?: string): Model {
         }
     }
     if (writable(desc, 'PRESS_SHORT')) return {widget: 'button', tile: 'act', stateKey: 'PRESS_SHORT', commandKey: 'PRESS_SHORT'};
+    // occulited task 204: a motion detector whose MOTION carries no CONTROL (the BidCos HM-Sec-MDIR, HM-Sen-MDIR-SM/-O/
+    // -WM55) - recognised by its datapoints, a readable truth value MOTION beside a brightness - is a motion tile
+    if (isMotionChannel(desc)) return {widget: 'motion', tile: 'read', stateKey: 'MOTION', commandKey: ''};
     // no CONTROL (the HM-CC-TC's WEATHER channel): a reading, if there is one
     const reading = first('ACTUAL_TEMPERATURE|TEMPERATURE|HUMIDITY|ILLUMINATION|POWER', desc);
     if (reading) return {widget: 'reading', tile: 'read', stateKey: reading, commandKey: ''};
@@ -153,6 +156,14 @@ export function classify(desc: Description | undefined, type?: string): Model {
     const vals = readingKeys(desc);
     if (vals.length) return {widget: 'readings', tile: 'read', stateKey: vals.find((k) => !SUPPLY.test(k)) ?? vals[0]!, commandKey: ''};
     return {widget: 'none', tile: 'read', stateKey: '', commandKey: ''};
+}
+
+/** occulited task 204: a motion detector by its datapoints - MOTION a readable truth value, with BRIGHTNESS or
+ *  ILLUMINATION beside it (CUxD's generic channels name a MOTION too, but no brightness). */
+export function isMotionChannel(desc: Description | undefined): boolean {
+    const mo = desc?.MOTION;
+    if (!mo || mo.TYPE !== 'BOOL' || ((mo.OPERATIONS ?? 0) & 5) === 0) return false;
+    return ['BRIGHTNESS', 'ILLUMINATION', 'CURRENT_ILLUMINATION'].some((k) => desc?.[k] !== undefined);
 }
 
 // ---- occulited task 202: the generic readings of a channel without a known kind

@@ -374,3 +374,31 @@ describe('the unassigned list leaves out (openccu-lite task 411)', () => {
         expect(isVirtualKey({type: 'KEY_TRANSCEIVER', address: '000ABC:1', parent: 'HmIP-WRC2'})).toBe(false);
     });
 });
+
+// occulited task 204: the BidCos motion detectors' MOTION carries no CONTROL; their datapoints make them a motion tile
+describe('a motion detector by its datapoints (task 204)', () => {
+    // the HM-Sec-MDIR's VALUES as rfd describes them (hm-simulator's paramset descriptions); the HM-Sen-MDIR-SM/-O/-WM55
+    // have the same without ERROR
+    const mdir: Description = {
+        BRIGHTNESS: {TYPE: 'INTEGER', OPERATIONS: 5, FLAGS: 1, UNIT: ''},
+        ERROR: {TYPE: 'ENUM', OPERATIONS: 5, FLAGS: 9, CONTROL: 'NONE', UNIT: ''},
+        INSTALL_TEST: {TYPE: 'ACTION', OPERATIONS: 4, FLAGS: 3, UNIT: ''},
+        MOTION: {TYPE: 'BOOL', OPERATIONS: 5, FLAGS: 1, UNIT: ''},
+    };
+    it('makes the HM-Sec-MDIR and its siblings a motion tile on MOTION', () => {
+        expect(classify(mdir, 'MOTION_DETECTOR')).toEqual({widget: 'motion', tile: 'read', stateKey: 'MOTION', commandKey: ''});
+        const {ERROR: _e, ...sm} = mdir;
+        expect(classify(sm, 'MOTION_DETECTOR').widget).toBe('motion');
+        expect(stateText(classify(mdir), {MOTION: true}, mdir, t)).toBe('Motion');
+        expect(stateText(classify(mdir), {MOTION: false}, mdir, t)).toBe('No motion');
+    });
+    it('keeps the HmIP detectors on their CONTROL, and leaves a MOTION without a brightness alone', () => {
+        const smi: Description = {MOTION: {TYPE: 'BOOL', OPERATIONS: 5, CONTROL: 'MOTIONDETECTOR_TRANSCEIVER.MOTION_DETECTION_STATE'}, ILLUMINATION: {TYPE: 'FLOAT', OPERATIONS: 5, CONTROL: 'MOTIONDETECTOR_TRANSCEIVER.ILLUMINATION'}};
+        expect(classify(smi).widget).toBe('motion');
+        // CUxD's generic channels name a MOTION beside LEVEL and STATE, no brightness
+        const cuxd: Description = {MOTION: {TYPE: 'BOOL', OPERATIONS: 5}, STATE: {TYPE: 'BOOL', OPERATIONS: 7}};
+        expect(classify(cuxd).widget).not.toBe('motion');
+        // a MOTION that cannot be read is no detector
+        expect(classify({MOTION: {TYPE: 'BOOL', OPERATIONS: 2}, BRIGHTNESS: {TYPE: 'INTEGER', OPERATIONS: 5}}).widget).not.toBe('motion');
+    });
+});

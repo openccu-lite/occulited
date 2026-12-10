@@ -130,6 +130,8 @@
         {key: 'HUMIDITY', label: 'Humidity', unit: '%', digits: 0},
         {key: 'ILLUMINATION', label: 'Illumination', unit: 'lx', digits: 0},
         {key: 'CURRENT_ILLUMINATION', label: 'Illumination', unit: 'lx', digits: 0},
+        // occulited task 204: the BidCos motion detectors' brightness, 0 to 255 without a unit
+        {key: 'BRIGHTNESS', label: 'Brightness', unit: '', digits: 0},
         {key: 'WIND_SPEED', label: 'Wind speed', unit: 'km/h', digits: 1},
         {key: 'WIND_DIR', label: 'Wind direction', unit: '°', digits: 0},
         {key: 'WIND_DIRECTION', label: 'Wind direction', unit: '°', digits: 0},
@@ -152,8 +154,9 @@
         return {...r, text: `${r.digits === undefined ? n : n.toFixed(r.digits)} ${unit}`.trim()};
     }));
     // ---- occulited task 202: a readings channel lists all its values, in the description's order, each with its unit
-    // the known readings' block (below) - shown for a meter, a power meter, a reading and a thermostat
-    const readingsShown = $derived(readings.length > 0 && (!!meter || m.widget === 'power' || m.widget === 'reading' || m.widget === 'thermostat'));
+    // the known readings' block (below) - shown for a meter, a power meter, a reading, a thermostat and a motion detector
+    // (its brightness, task 204)
+    const readingsShown = $derived(readings.length > 0 && (!!meter || m.widget === 'power' || m.widget === 'reading' || m.widget === 'thermostat' || m.widget === 'motion'));
     const allReadings = $derived(readingsOf(m, channel.desc).filter((k) => !readingsShown || !readings.some((r) => r.key === k)).map((k) => ({key: k, label: readingLabel(k), text: readingText(channel.desc?.[k], v[k], t, i18n.language) || '–'})));
     // ---- the smoke detector's commands (HmIP-SWSD): the test, the alarm off, the alarm
     const smokeCommands = $derived(list('SMOKE_DETECTOR_COMMAND'));

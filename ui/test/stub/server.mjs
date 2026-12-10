@@ -1292,6 +1292,8 @@ export const HB_CHANNELS = {
     'HBP0000001:1': {type: 'HB_PETFLAP_SENSOR', desc: hbDesc('HB-UNI-Sen-PF-SC', 1), value: {STATE: 1, ERROR: 0, LOWBAT: false}},
     'HBD0000001:1': {type: 'HB_GENERIC_DIST', desc: hbDesc('HB-UNI-Sen-DIST-TOF', 1), value: {DISTANCE: 123.4, BATTERY_VOLTAGE: 2.9}},
     'HBL0000001:1': {type: 'CAPACITIVE_FILLING_LEVEL_SENSOR', desc: hbDesc('HB-UNI-Sen-LEV-US', 1), value: {FILLING_LEVEL: 63, FILLING_LITER: 1890, BATTERY_VOLTAGE: 3.1, FILLING_HEIGHT: 82}},
+    // occulited task 204: a stock BidCos HM-Sec-MDIR (its real VALUES; MOTION carries no CONTROL), listed with the homebrew ones
+    'MEQ0000001:1': {type: 'MOTION_DETECTOR', desc: {BRIGHTNESS: {TYPE: 'INTEGER', OPERATIONS: 5, FLAGS: 1, UNIT: ''}, ERROR: {TYPE: 'ENUM', OPERATIONS: 5, FLAGS: 9, CONTROL: 'NONE', UNIT: '', VALUE_LIST: ['NO_ERROR', 'SABOTAGE']}, INSTALL_TEST: {TYPE: 'ACTION', OPERATIONS: 4, FLAGS: 3, UNIT: ''}, MOTION: {TYPE: 'BOOL', OPERATIONS: 5, FLAGS: 1, UNIT: ''}}, value: {MOTION: false, BRIGHTNESS: 87, ERROR: 0}},
 };
 function liteValuesOf(jar) {
     const id = jar['stub-app'] ?? '';
@@ -1471,7 +1473,7 @@ const liteLimited = new Map();
 let liteSeq = 0;
 // occulited task 95: the state store's change times the stub knows (an offset from the stub's start); a setValue
 // of a kept datapoint is a change the system saw, so its event carries changed_at
-const liteChangedAgo = {'000C01:1': {STATE: (3 * 60 + 12) * 60_000}, '000C03:1': {MOTION: 14 * 60_000}, '000C04:1': {MOTION: 2 * 60_000}};
+const liteChangedAgo = {'000C01:1': {STATE: (3 * 60 + 12) * 60_000}, '000C03:1': {MOTION: 14 * 60_000}, '000C04:1': {MOTION: 2 * 60_000}, 'MEQ0000001:1': {MOTION: 14 * 60_000}};
 const liteChanged = new Map(); // stub-app -> {address: {datapoint: iso}}
 function liteChangedOf(app) {
     const id = app ?? '';
