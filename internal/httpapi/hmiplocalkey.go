@@ -24,8 +24,13 @@ func localKeyError(w http.ResponseWriter, err error) {
 	if errors.As(err, &lk) {
 		e := apiError{Error: "local-key", Message: err.Error()}
 		if lk.Code != "" {
-			// B-221: the reason's code, which the UI translates (the revert's, as revert_blocked_code)
-			e.Detail = map[string]any{"reason": lk.Code}
+			// B-221, B-224: the reason's code and the values its sentence names, which the UI
+			// translates; Message stays the English sentence
+			d := map[string]any{"reason": lk.Code}
+			for k, v := range lk.Params {
+				d[k] = v
+			}
+			e.Detail = d
 		}
 		writeJSON(w, http.StatusConflict, e)
 		return

@@ -14,6 +14,9 @@ type HmIPRestartLock struct {
 	holder string
 }
 
+// deviceKeysHolder is the device keys' apply's name in the lock (B-224: the switch's refusal names it).
+const deviceKeysHolder = "the device keys' apply"
+
 // Acquire takes the lock for what (e.g. "a local key switch"); when it is held, held names the
 // holder and ok is false.
 func (l *HmIPRestartLock) Acquire(what string) (held string, ok bool) {

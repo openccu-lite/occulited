@@ -26,11 +26,12 @@
     import {askText} from './dialog.svelte';
     import {t} from './i18n.svelte';
     import {sameHostname} from './factoryreset';
+    import {failureText, refusalText} from './localkeytext';
 
     interface Fatal { code: string; line: string; adapter?: string; cause?: string }
     // task 301: one entry of the local record of adapter exchanges
     interface Exchange { at: string; from: string; to: string; address?: string; to_version?: string; mode?: string; outcome: string; cause?: string; line?: string }
-    interface View { fatal?: Fatal; module?: string; previous: string[]; replaces_snapshots?: string[]; local_key: boolean; exchange_id: boolean; switching?: string; error?: string; exchanges?: Exchange[]; hostname: string }
+    interface View { fatal?: Fatal; module?: string; previous: string[]; replaces_snapshots?: string[]; local_key: boolean; exchange_id: boolean; switching?: string; error?: string; error_code?: string; exchanges?: Exchange[]; hostname: string }
 
     let {fatal, admin = false, ondone}: {fatal: Fatal; admin?: boolean; ondone?: (kind: 'retry' | 'fresh-start') => void} = $props();
 
@@ -65,7 +66,7 @@
             await api.post('/api/system/v1/radio/hmip/exchange/retry', {});
             ondone?.('retry');
         } catch (e) {
-            error = (e as Error).message;
+            error = refusalText(t, e);
         } finally {
             busy = '';
         }
@@ -99,7 +100,7 @@
             await api.post('/api/system/v1/radio/hmip/exchange/fresh-start', {confirm: true, hostname: typed, local_key: localKey && !view.local_key});
             ondone?.('fresh-start');
         } catch (e) {
-            error = (e as Error).message;
+            error = refusalText(t, e);
         } finally {
             busy = '';
         }
@@ -137,7 +138,7 @@
         <p>{t("HmIP-RF is down: eQ-3's key server rejected the adapter exchange to {adapter}. This system's HmIP devices belong to the adapter it was set up with, and the key server does not hand them to this one. Put the previous adapter back, or set HmIP up afresh (all HmIP devices have to be paired again).", {adapter})}</p>
     {/if}
     {#if view?.switching}<p class="ol-muted" data-switching={view.switching}><span class="ol-dot starting"></span>{t('HmIP-RF is restarting after the radio exchange.')}</p>{/if}
-    {#if error || view?.error}<p class="ol-warn">{error || view?.error}</p>{/if}
+    {#if error || view?.error}<p class="ol-warn" title={error ? undefined : view?.error}>{error || failureText(t, view?.error_code, view?.error ?? '')}</p>{/if}
     <!-- task 301: the local record of adapter exchanges - which module took which network over, when,
          whether the key server took part, how it went; kept under /etc/config, in every backup -->
     {#if view?.exchanges?.length}

@@ -432,7 +432,7 @@ func TestLocalKeyAndDeviceKeysApplyExclusive(t *testing.T) {
 	if err := d.Apply(); err != nil {
 		t.Fatal(err)
 	}
-	if err := k.Enable("generate", "", ""); !errors.As(err, &lk) || !strings.Contains(err.Error(), "device keys' apply is running") {
+	if err := k.Enable("generate", "", ""); !errors.As(err, &lk) || !strings.Contains(err.Error(), "device keys' apply is running") || lk.Code != LKDeviceKeysBusy {
 		t.Fatalf("switch during the apply: %v", err)
 	}
 	if err := d.Apply(); !errors.As(err, &dk) {
@@ -701,4 +701,73 @@ func lkCheckClosed(t *testing.T, k *HmIPLocalKey) {
 		time.Sleep(10 * time.Millisecond)
 	}
 	t.Fatalf("the check did not end: %+v", k.Status().Check)
+}
+
+// failSvc fails hmipserver's restart.
+type failSvc struct{ ServiceManager }
+
+func (f failSvc) Control(ctx context.Context, id, action string) (string, error) {
+	if id == "hmipserver" && action == "restart" {
+		return "", errors.New("unit hmipserver.service failed")
+	}
+	return f.ServiceManager.Control(ctx, id, action)
+}
+
+// B-224: every refusal names its reason with a code the page translates, with the values its
+// sentence names; a switch's failure names the step that failed
+func TestLocalKeyCodes(t *testing.T) {
+	k, _, root := lkRig(t, nil)
+	code := func(err error) (string, map[string]string) {
+		t.Helper()
+		var lk ErrLocalKey
+		if !errors.As(err, &lk) {
+			t.Fatalf("not a refusal: %v", err)
+		}
+		return lk.Code, lk.Params
+	}
+	if c, _ := code(k.Enable("other", "", "")); c != LKMode {
+		t.Errorf("mode: %q", c)
+	}
+	if c, _ := code(k.Enable("known", "0102", "")); c != LKNetworkKey {
+		t.Errorf("network key: %q", c)
+	}
+	if c, _ := code(k.Enable("known", "00112233445566778899AABBCCDDEEFF", "xyz")); c != LKBackboneKey {
+		t.Errorf("backbone key: %q", c)
+	}
+	if c, _ := code(k.Override(true)); c != LKOff {
+		t.Errorf("override: %q", c)
+	}
+	if c, _ := code(k.DiscardSnapshot("nope")); c != LKNotSGTIN {
+		t.Errorf("discard: %q", c)
+	}
+	if c, p := code(k.DiscardSnapshot(lkSGTIN)); c != LKNoSnapshot || p["sgtin"] != lkSGTIN {
+		t.Errorf("discard missing: %q %v", c, p)
+	}
+	if c, p := code(k.RestoreSnapshot(strings.ToLower(lkSGTIN))); c != LKNoSnapshot || p["sgtin"] != lkSGTIN {
+		t.Errorf("restore missing: %q %v", c, p)
+	}
+	_ = os.WriteFile(filepath.Join(root, "etc/config/hmip_address.conf"), []byte("accesspoint.exchange.id=1\n"), 0o644)
+	if c, _ := code(k.Enable("generate", "", "")); c != LKExchangeID {
+		t.Errorf("exchange id: %q", c)
+	}
+	_ = os.WriteFile(filepath.Join(root, "etc/config/hmip_address.conf"), []byte(""), 0o644)
+
+	// hmipserver's restart fails: the step is named, the English text keeps the unit's words
+	k.Services = failSvc{k.Services}
+	if err := k.Enable("generate", "", ""); err != nil {
+		t.Fatal(err)
+	}
+	st := lkWait(t, k)
+	if st.ErrorCode != StepRestart || !strings.Contains(st.Error, "unit hmipserver.service failed") {
+		t.Fatalf("failure: %q %q", st.ErrorCode, st.Error)
+	}
+	if c, _ := code(k.Enable("generate", "", "")); c != LKOnAlready {
+		t.Errorf("on already: %q", c)
+	}
+	if v := k.Exchange(); v.ErrorCode != StepRestart {
+		t.Errorf("exchange view: %q", v.ErrorCode)
+	}
+	if stepCode(errors.New("x")) != StepInternal || failed(StepConf, nil) != nil {
+		t.Error("stepCode/failed")
+	}
 }

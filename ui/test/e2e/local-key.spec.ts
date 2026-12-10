@@ -273,3 +273,32 @@ test('a generated key whose snapshot was discarded: no "set by hand" in the reas
     await expect(note).toHaveText('Jetzt nicht möglich: es gibt keine Sicherung dieses Moduls von vor dem Umschalten');
     await expect(note).toHaveAttribute('data-code', 'no-snapshot');
 });
+
+// B-224: a refusal and a switch's failure are the API's codes, translated - the English text with
+// its paths stays in the title (and the log)
+test('a refusal and a failed switch: in German, by their codes', async ({page, baseURL}) => {
+    await own(page, baseURL, {'stub-lk-failed': 'restart'});
+    await page.addInitScript(() => localStorage.setItem('ol.language', 'de'));
+    await page.goto('/system/keys');
+    const failure = page.locator('[data-notice="local-key-error"]');
+    await expect(failure).toHaveText('HmIP-RF ist nicht neu gestartet.');
+    await expect(failure).toHaveAttribute('data-code', 'restart');
+    await expect(failure).toHaveAttribute('title', 'restarting hmipserver: exit status 1 (restart)');
+
+    // a step the page does not know yet: the English text as it came
+    await own(page, baseURL, {'stub-lk-failed': 'later'});
+    await page.reload();
+    await expect(failure).toHaveText('restarting hmipserver: exit status 1 (later)');
+
+    // a refusal of the switch: a radio connection change runs
+    await page.route('**/api/system/v1/radio/hmip/local-key', (route) => route.request().method() === 'PUT'
+        ? route.fulfill({status: 409, contentType: 'application/json', body: JSON.stringify({error: 'local-key', message: 'a radio connection change or a firmware flash is running', detail: {reason: 'radio-busy'}})})
+        : route.fallback());
+    await page.getByRole('button', {name: 'Auf lokalen Schlüssel umschalten'}).first().click();
+    await page.getByLabel('Einen neuen Schlüssel erzeugen').check();
+    await page.locator('.lk-form').getByRole('button', {name: 'Auf lokalen Schlüssel umschalten'}).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByLabel('Hostname').fill('openccu');
+    await dialog.getByRole('button', {name: 'Umschalten', exact: true}).click();
+    await expect(page.locator('.ol-warn').first()).toHaveText('ein Wechsel der Funkanbindung oder ein Firmware-Flash läuft');
+});

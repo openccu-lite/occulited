@@ -2193,6 +2193,8 @@ function lkRoute(req, u, res) {
             v.switching = st.switching;
             delete st.switching;
         }
+        // B-224: `stub-lk-failed=<step>` - the last switch failed in that step
+        if (jar['stub-lk-failed']) Object.assign(v, {error: `restarting hmipserver: exit status 1 (${jar['stub-lk-failed']})`, error_code: jar['stub-lk-failed']});
         return sendJSON(res, v);
     }
     let body = '';
@@ -2200,7 +2202,8 @@ function lkRoute(req, u, res) {
     req.on('end', () => {
         const b = JSON.parse(body || '{}');
         const shared = !jar['stub-lk'];
-        const fail = (message) => sendJSON(res, {error: 'local-key', message}, 409);
+        // B-224: the refusal's code and the values its sentence names, as the daemon sends them
+        const fail = (message, reason, params = {}) => sendJSON(res, {error: 'local-key', message, ...(reason ? {detail: {reason, ...params}} : {})}, 409);
         const snapDel = /\/snapshots\/([^/]+)$/.exec(u.pathname);
         if (req.method === 'DELETE' && snapDel) {
             st.snapshots = st.snapshots.filter((x) => x.sgtin !== decodeURIComponent(snapDel[1]));
@@ -2214,16 +2217,16 @@ function lkRoute(req, u, res) {
             if (!b.confirm) return sendJSON(res, {error: 'confirm', message: 'confirm: true is required'}, 400);
             if ((b.hostname ?? '').trim().toLowerCase() !== 'openccu') return sendJSON(res, {error: 'hostname', message: 'the host name typed does not match this system\'s'}, 400);
             const snap = st.snapshots.find((x) => x.sgtin === sgtin);
-            if (!snap) return fail(`no snapshot of ${sgtin}`);
-            if (snap.kind !== 'fresh-start') return fail(`the snapshot of ${sgtin} is from a switch to local key mode; "Back to eQ-3's key server" restores it`);
-            if (st.enabled) return fail('local key mode is on: "Back to eQ-3\'s key server" is the way back to a kept identity');
-            if (sgtin !== LK_SGTIN) return fail(`the module ${sgtin} is not in use (${LK_SGTIN} is); put it back first`);
+            if (!snap) return fail(`no snapshot of ${sgtin}`, 'snapshot-missing', {sgtin});
+            if (snap.kind !== 'fresh-start') return fail(`the snapshot of ${sgtin} is from a switch to local key mode; "Back to eQ-3's key server" restores it`, 'snapshot-of-switch', {sgtin});
+            if (st.enabled) return fail('local key mode is on: "Back to eQ-3\'s key server" is the way back to a kept identity', 'local-key-on');
+            if (sgtin !== LK_SGTIN) return fail(`the module ${sgtin} is not in use (${LK_SGTIN} is); put it back first`, 'module-not-in-use', {sgtin, in_use: LK_SGTIN});
             st.snapshots = st.snapshots.filter((x) => x.sgtin !== sgtin);
             st.switching = 'restore'; // the page's next status read still sees the work running (one read)
             return sendJSON(res, {...lkView(jar, st), switching: 'restore'}, 202);
         }
         if (u.pathname.endsWith('/override')) {
-            if (!st.enabled) return fail('local key mode is off');
+            if (!st.enabled) return fail('local key mode is off', 'off');
             st.override_active = !!b.on;
             st.keyserver_mode = b.on ? 'KEYSERVER_LOCAL' : 'LOCAL';
             return sendJSON(res, lkView(jar, st), 202);
@@ -2238,8 +2241,8 @@ function lkRoute(req, u, res) {
         };
         if (req.method === 'PUT') {
             if (unconfirmed(b.mode === 'generate' && jar['stub-lk-empty'] !== '1')) return;
-            if (st.enabled) return fail('local key mode is on already');
-            if (b.mode === 'known' && !/^[0-9A-Fa-f]{32}$/.test((b.network_key ?? '').replace(/[\s:-]/g, ''))) return fail('network key: a key is 32 hexadecimal digits (16 bytes), and not the example key 0102…0F10');
+            if (st.enabled) return fail('local key mode is on already', 'on-already');
+            if (b.mode === 'known' && !/^[0-9A-Fa-f]{32}$/.test((b.network_key ?? '').replace(/[\s:-]/g, ''))) return fail('network key: a key is 32 hexadecimal digits (16 bytes), and not the example key 0102…0F10', 'network-key');
             const now = new Date().toISOString();
             const next = {...st, enabled: true, source: b.mode === 'known' ? 'entered' : 'generated', keyserver_mode: 'LOCAL', override_active: false,
                 snapshots: st.snapshots.some((x) => x.sgtin === LK_SGTIN) ? st.snapshots : [{sgtin: LK_SGTIN, at: now, files: [`${LK_SGTIN}.ap`, `${LK_SGTIN}.apkx`, `${LK_SGTIN}.bbkx`]}, ...st.snapshots],

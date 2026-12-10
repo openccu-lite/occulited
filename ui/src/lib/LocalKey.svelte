@@ -9,6 +9,7 @@
     import {onMount} from 'svelte';
     import {api, ApiError} from './api';
     import {ask, askText} from './dialog.svelte';
+    import {failureText, refusalText} from './localkeytext';
     import {sameHostname} from './factoryreset';
     import {t} from './i18n.svelte';
     import {scrollToAnchor} from './anchor';
@@ -21,7 +22,7 @@
     interface Status {
         available: boolean; sgtin?: string; enabled: boolean; source?: 'entered' | 'generated' | 'manual'; keyserver_mode: string;
         exchange_id: boolean; snapshots: Snapshot[]; revert_blocked?: string; revert_blocked_code?: string; hostname?: string; override_active: boolean; override_since?: string;
-        check?: Check; switching?: string; error?: string;
+        check?: Check; switching?: string; error?: string; error_code?: string;
     }
 
     let st = $state<Status | null>(null);
@@ -121,7 +122,7 @@
                 err = '';
                 await done();
             } catch (e) {
-                err = (e as Error).message;
+                err = refusalText(t, e);
             }
             return;
         }
@@ -131,7 +132,11 @@
             confirm: t('Switch'),
             danger: true,
             run: async () => {
-                st = await api.put<Status>('/api/system/v1/radio/hmip/local-key', {mode: 'known', network_key: nwk, backbone_key: bbk, confirm: true});
+                try {
+                    st = await api.put<Status>('/api/system/v1/radio/hmip/local-key', {mode: 'known', network_key: nwk, backbone_key: bbk, confirm: true});
+                } catch (e) {
+                    throw new Error(refusalText(t, e));
+                }
                 await done();
             },
         });
@@ -150,7 +155,10 @@
             await load();
         } catch (e) {
             const reason = e instanceof ApiError && typeof e.detail?.reason === 'string' ? e.detail.reason : undefined;
-            err = reason ? t('Not possible now: {reason}', {reason: revertReason(reason, st, (e as Error).message)}) : (e as Error).message;
+            // B-224: the way back's own reasons first (B-221), then every other refusal's
+            if (!reason) err = (e as Error).message;
+            else if (['other-module', 'manual', 'no-snapshot'].includes(reason)) err = t('Not possible now: {reason}', {reason: revertReason(reason, st, (e as Error).message)});
+            else err = t('Not possible now: {reason}', {reason: refusalText(t, e)});
         }
     }
 
@@ -159,7 +167,7 @@
             st = await api.post<Status>('/api/system/v1/radio/hmip/local-key/override', {on});
             await load();
         } catch (e) {
-            err = (e as Error).message;
+            err = refusalText(t, e);
         }
     }
 
@@ -171,7 +179,11 @@
             danger: true,
             focusCancel: true,
             run: async () => {
-                st = await api.del<Status>(`/api/system/v1/radio/hmip/local-key/snapshots/${encodeURIComponent(s.sgtin)}`);
+                try {
+                    st = await api.del<Status>(`/api/system/v1/radio/hmip/local-key/snapshots/${encodeURIComponent(s.sgtin)}`);
+                } catch (e) {
+                    throw new Error(refusalText(t, e));
+                }
             },
         });
     }
@@ -205,7 +217,7 @@
             err = '';
             await load();
         } catch (e) {
-            err = (e as Error).message;
+            err = refusalText(t, e);
         }
     }
 
@@ -218,7 +230,7 @@
 <h2 id="local-key">{t('Local key mode')}<Help>{t("HmIP devices share one network key. Normally it is locked in the radio module, and eQ-3's key server is needed to move it to another module and to pair a device without its key. In local key mode the key is kept on this system: a later radio module swap works without eQ-3's key server and without the internet, and devices are paired with the key from their QR code.")}</Help> <span class="ol-muted">· HmIP-RF</span></h2>
 {#if err}<div class="ol-warn">{err}</div>{/if}
 {#if st}
-    {#if st.error}<div class="ol-notice error" data-notice="local-key-error">{st.error}</div>{/if}
+    {#if st.error}<div class="ol-notice error" data-notice="local-key-error" data-code={st.error_code ?? ''} title={st.error}>{failureText(t, st.error_code, st.error)}</div>{/if}
     {#if st.check?.state === 'failed'}
         <div class="ol-notice error" data-notice="local-key-check">{t('{n} of {total} HmIP devices have not answered since the switch to local key mode: the key was probably not the network\'s.', {n: st.check.total - st.check.heard, total: st.check.total})}
             {#if !st.revert_blocked}<button type="button" class="hmm-button" onclick={switchOff} disabled={busy}>{t("Back to eQ-3's key server")}</button>{/if}

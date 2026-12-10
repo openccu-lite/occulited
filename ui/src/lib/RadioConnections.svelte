@@ -26,6 +26,7 @@
     import {sameHostname} from './factoryreset';
     import {firmwareRefusalLines, refusalOf, type FirmwareRefusal} from './hmipfirmware';
     import {t} from './i18n.svelte';
+    import {refusalText} from './localkeytext';
     import {link} from './router.svelte';
     import Help from './Help.svelte';
     import Icon from './Icon.svelte';
@@ -389,7 +390,7 @@
             wasRunning = true;
             await load();
         } catch (e) {
-            err = (e as Error).message;
+            err = refusalText(t, e); // B-224: the refusal's reason, translated
         }
     }
 

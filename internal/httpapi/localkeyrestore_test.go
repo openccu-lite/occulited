@@ -53,3 +53,16 @@ func TestLocalKeyRevertBlockedCode(t *testing.T) {
 		t.Errorf("refusal: %d %s", st, body)
 	}
 }
+
+// B-224: a refusal's detail carries the values its sentence names beside the reason
+func TestLocalKeyRefusalDetail(t *testing.T) {
+	dir := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(dir, "etc/config"), 0o755)
+	root := system.Root(dir)
+	srv := logDownloadServer(t, &SystemAPI{Root: root, HmIPLocalKey: &system.HmIPLocalKey{Root: root, StateDir: filepath.Join(dir, "state")}})
+	const sg = "3014F711A00000000000AAAA"
+	st, out, body := do(t, srv, "DELETE", "/api/system/v1/radio/hmip/local-key/snapshots/"+sg, "", nil)
+	if d, _ := out["detail"].(map[string]any); st != 409 || d["reason"] != system.LKNoSnapshot || d["sgtin"] != sg || out["message"] != "no snapshot of "+sg {
+		t.Errorf("refusal: %d %s", st, body)
+	}
+}

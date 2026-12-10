@@ -13547,6 +13547,9 @@
           "error": {
             "type": "string"
           },
+          "error_code": {
+            "type": "string"
+          },
           "exchange_id": {
             "type": "boolean"
           },

@@ -389,7 +389,7 @@ func (d *HmIPDeviceKeys) Apply() error {
 	if d.Restarts == nil {
 		d.Restarts = &HmIPRestartLock{}
 	}
-	if held, ok := d.Restarts.Acquire("the device keys' apply"); !ok {
+	if held, ok := d.Restarts.Acquire(deviceKeysHolder); !ok {
 		return ErrDeviceKeys{held + " is running"}
 	}
 	d.applying, d.applyErr = true, ""

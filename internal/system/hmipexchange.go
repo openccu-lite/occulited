@@ -59,14 +59,14 @@ type HmIPMoveBack struct {
 func (k *HmIPLocalKey) SnapshotBeforeMove(from string, prev radio.Choices) error {
 	from = strings.ToUpper(from)
 	if !sgtinRe.MatchString(from) {
-		return ErrLocalKey{Msg: "not an SGTIN: " + from}
+		return ErrLocalKey{Msg: "not an SGTIN: " + from, Code: LKNotSGTIN}
 	}
 	conf := k.conf()
 	if radio.ReadLocalKey(conf).Enabled() {
 		return nil
 	}
 	if s, ok := k.snapshotFor(from); ok && s.Kind == "" {
-		return ErrLocalKey{Msg: "a snapshot of " + from + " from before the switch to local key mode is kept; discard it first"}
+		return ErrLocalKey{Msg: "a snapshot of " + from + " from before the switch to local key mode is kept; discard it first", Code: LKSnapshotKept, Params: map[string]string{"sgtin": from}}
 	}
 	dir := k.snapshotDir(from)
 	if err := os.RemoveAll(dir); err != nil {
@@ -93,7 +93,7 @@ func (k *HmIPLocalKey) SnapshotBeforeMove(from string, prev radio.Choices) error
 	ids := k.identityFiles(from)
 	if len(ids) == 0 {
 		_ = os.RemoveAll(dir)
-		return ErrLocalKey{Msg: "no identity files of " + from + " in " + crRFDDataDir}
+		return ErrLocalKey{Msg: "no identity files of " + from + " in " + crRFDDataDir, Code: LKNoIdentity, Params: map[string]string{"sgtin": from}}
 	}
 	for _, name := range ids {
 		if err := copyIn(k.Root.join(filepath.Join(crRFDDataDir, name)), name); err != nil {
@@ -179,16 +179,16 @@ func (k *HmIPLocalKey) MoveBackOffer() *HmIPMoveBack {
 func (k *HmIPLocalKey) MoveBack() error {
 	snap, ok := k.moveSnapshot()
 	if !ok {
-		return ErrLocalKey{Msg: "no snapshot from before a module move is kept"}
+		return ErrLocalKey{Msg: "no snapshot from before a module move is kept", Code: LKNoMoveBack}
 	}
 	if snap.Choices == nil {
-		return ErrLocalKey{Msg: "the snapshot of " + snap.SGTIN + " carries no connection choices"}
+		return ErrLocalKey{Msg: "the snapshot of " + snap.SGTIN + " carries no connection choices", Code: LKNoChoices, Params: map[string]string{"sgtin": snap.SGTIN}}
 	}
 	if radio.ReadLocalKey(k.conf()).Enabled() {
-		return ErrLocalKey{Msg: "local key mode is on: the module is changed on the Interfaces page, no key server is involved"}
+		return ErrLocalKey{Msg: "local key mode is on: the module is changed on the Interfaces page, no key server is involved", Code: LKMoveLocalKey}
 	}
 	if k.Conn == nil {
-		return ErrLocalKey{Msg: "the connection change is not available"}
+		return ErrLocalKey{Msg: "the connection change is not available", Code: LKNoChange}
 	}
 	conf := k.conf()
 	// B-302: the counter gap, while the snapshot's access point file is still there
@@ -201,22 +201,22 @@ func (k *HmIPLocalKey) MoveBack() error {
 	restore := func() error {
 		// D-120 (task 317): the identity files as they are now, copied before anything moves
 		if _, err := k.backupIdentity("move-back"); err != nil {
-			return fmt.Errorf("the copy of the identity files failed: %w", err)
+			return failed(StepBackup, fmt.Errorf("the copy of the identity files failed: %w", err))
 		}
 		for _, p := range k.previousIdentities(snap.SGTIN) {
 			if err := k.moveIdentityAside(p, conf); err != nil {
-				return fmt.Errorf("moving the identity of %s aside: %w", p, err)
+				return failed(StepMoveAside, fmt.Errorf("moving the identity of %s aside: %w", p, err))
 			}
 		}
 		for _, f := range snap.Files {
 			b, err := os.ReadFile(filepath.Join(dir, f))
 			if err != nil {
-				return fmt.Errorf("reading the snapshot's %s: %w", f, err)
+				return failed(StepSnapshotRead, fmt.Errorf("reading the snapshot's %s: %w", f, err))
 			}
 			if f == filepath.Base(hmipAddressConf) {
 				// hmipserver's own (0644): it rewrites the file when the address changes
 				if err := writeFileAtomic(k.Root.join(hmipAddressConf), b, 0o644); err != nil {
-					return fmt.Errorf("restoring %s: %w", f, err)
+					return failed(StepRestore, fmt.Errorf("restoring %s: %w", f, err))
 				}
 				if uid, gid, ok := hmipserverIDs(); ok {
 					_ = Priv.Chown(k.Root.join(hmipAddressConf), uid, gid, false)
@@ -226,14 +226,14 @@ func (k *HmIPLocalKey) MoveBack() error {
 			// root's for a moment, as the fresh-start restore: hmipserver's prep gives the
 			// directory and what is in it back to hmipserver at its start (openccu-lite B-253)
 			if err := writeFileAtomic(k.Root.join(filepath.Join(crRFDDataDir, f)), b, 0o600); err != nil {
-				return fmt.Errorf("restoring %s: %w", f, err)
+				return failed(StepRestore, fmt.Errorf("restoring %s: %w", f, err))
 			}
 		}
 		if err := k.clearFatal(); err != nil {
 			return err
 		}
 		if err := os.RemoveAll(dir); err != nil {
-			return fmt.Errorf("removing the consumed snapshot: %w", err)
+			return failed(StepSnapshotRemove, fmt.Errorf("removing the consumed snapshot: %w", err))
 		}
 		return nil
 	}
@@ -282,6 +282,8 @@ type ExchangeView struct {
 	ExchangeID bool   `json:"exchange_id"`
 	Switching  string `json:"switching,omitempty"`
 	Error      string `json:"error,omitempty"`
+	// ErrorCode names the step that failed (B-224: Step* codes), as LocalKeyStatus.ErrorCode
+	ErrorCode string `json:"error_code,omitempty"`
 	// Exchanges is the local record of the adapter exchanges this system attempted (openccu-lite
 	// task 301), newest first: which module took which network over, when, whether the key server
 	// took part, how it went. Kept by hmipserver's unit steps under /etc/config, in every backup.
@@ -291,7 +293,7 @@ type ExchangeView struct {
 // Exchange assembles the view.
 func (k *HmIPLocalKey) Exchange() ExchangeView {
 	k.mu.Lock()
-	switching, lastErr := k.switching, k.lastErr
+	switching, lastErr, lastCode := k.switching, k.lastErr, k.lastCode
 	k.mu.Unlock()
 	sg := k.sgtin()
 	out := ExchangeView{
@@ -302,6 +304,7 @@ func (k *HmIPLocalKey) Exchange() ExchangeView {
 		ExchangeID: radio.ExchangeIDSet(readFile(k.Root.join(hmipAddressConf))),
 		Switching:  switching,
 		Error:      lastErr,
+		ErrorCode:  lastCode,
 		Exchanges:  radio.ReadHmIPExchanges(string(k.Root)),
 	}
 	if out.Exchanges == nil {
@@ -337,7 +340,7 @@ func (k *HmIPLocalKey) previousIdentities(sg string) []string {
 // was not reached; the page offers it once the network is back.
 func (k *HmIPLocalKey) RetryExchange() error {
 	if f := radio.ReadHmIPFatal(string(k.Root)); f == nil || f.Code != "adapter-exchange-rejected" {
-		return ErrLocalKey{Msg: "HmIP-RF is not stopped on a rejected adapter exchange"}
+		return ErrLocalKey{Msg: "HmIP-RF is not stopped on a rejected adapter exchange", Code: LKNotRejected}
 	}
 	ctx, err := k.begin("retry")
 	if err != nil {
@@ -383,21 +386,21 @@ func (k *HmIPLocalKey) RestartExchange() error {
 // a connection change or a flash runs, and when nothing is stopped on a rejected exchange.
 func (k *HmIPLocalKey) FreshStart(localKey bool) error {
 	if f := radio.ReadHmIPFatal(string(k.Root)); f == nil || f.Code != "adapter-exchange-rejected" {
-		return ErrLocalKey{Msg: "HmIP-RF is not stopped on a rejected adapter exchange"}
+		return ErrLocalKey{Msg: "HmIP-RF is not stopped on a rejected adapter exchange", Code: LKNotRejected}
 	}
 	sg := k.sgtin()
 	if sg == "" {
-		return ErrLocalKey{Msg: "no HmIP module is in use"}
+		return ErrLocalKey{Msg: "no HmIP module is in use", Code: LKNoModule}
 	}
 	prev := k.previousIdentities(sg)
 	if len(prev) == 0 {
-		return ErrLocalKey{Msg: "no other module's identity is on the system; there is nothing to move aside"}
+		return ErrLocalKey{Msg: "no other module's identity is on the system; there is nothing to move aside", Code: LKNoOther}
 	}
 	conf := k.conf()
 	var nwk, bbk string
 	if localKey && !radio.ReadLocalKey(conf).Enabled() {
 		if radio.ExchangeIDSet(readFile(k.Root.join(hmipAddressConf))) {
-			return ErrLocalKey{Msg: "hmip_address.conf carries accesspoint.exchange.id: hmipserver would ignore a configured key"}
+			return ErrLocalKey{Msg: "hmip_address.conf carries accesspoint.exchange.id: hmipserver would ignore a configured key", Code: LKExchangeID}
 		}
 		var err error
 		if nwk, err = radio.GenerateKey(); err != nil {
@@ -414,18 +417,18 @@ func (k *HmIPLocalKey) FreshStart(localKey bool) error {
 	go func() {
 		// D-120 (task 317): the identity files as they are now, copied before anything moves
 		if _, err := k.backupIdentity("fresh-start"); err != nil {
-			k.end(fmt.Errorf("the copy of the identity files failed, nothing was changed: %w", err))
+			k.end(failed(StepBackup, fmt.Errorf("the copy of the identity files failed, nothing was changed: %w", err)))
 			return
 		}
 		for _, p := range prev {
 			if err := k.moveIdentityAside(p, conf); err != nil {
-				k.end(fmt.Errorf("moving the identity of %s aside: %w", p, err))
+				k.end(failed(StepMoveAside, fmt.Errorf("moving the identity of %s aside: %w", p, err)))
 				return
 			}
 		}
 		if nwk != "" {
 			if err := k.editConf(func(c string) string { return radio.SetLocalKey(c, nwk, bbk) }); err != nil {
-				k.end(fmt.Errorf("writing hmip_user.conf: %w", err))
+				k.end(failed(StepConf, fmt.Errorf("writing hmip_user.conf: %w", err)))
 				return
 			}
 			k.update(func(st *localKeyState) { *st = localKeyState{Source: "generated", SwitchedAt: k.now()} })
@@ -499,7 +502,7 @@ func (k *HmIPLocalKey) clearFatal() error {
 		return nil
 	}
 	if err := remove(path); err != nil {
-		return fmt.Errorf("clearing the marker %s: %w", path, err)
+		return failed(StepMarker, fmt.Errorf("clearing the marker %s: %w", path, err))
 	}
 	return nil
 }
@@ -518,28 +521,28 @@ func (k *HmIPLocalKey) clearFatal() error {
 func (k *HmIPLocalKey) RestoreSnapshot(sgtin string) error {
 	sgtin = strings.ToUpper(sgtin)
 	if !sgtinRe.MatchString(sgtin) {
-		return ErrLocalKey{Msg: "not an SGTIN"}
+		return ErrLocalKey{Msg: "not an SGTIN", Code: LKNotSGTIN}
 	}
 	snap, ok := k.snapshotFor(sgtin)
 	if !ok {
-		return ErrLocalKey{Msg: "no snapshot of " + sgtin}
+		return ErrLocalKey{Msg: "no snapshot of " + sgtin, Code: LKNoSnapshot, Params: map[string]string{"sgtin": sgtin}}
 	}
 	if snap.Kind != SnapshotFreshStart {
-		return ErrLocalKey{Msg: "the snapshot of " + sgtin + " is from a switch to local key mode; \"Back to eQ-3's key server\" restores it"}
+		return ErrLocalKey{Msg: "the snapshot of " + sgtin + " is from a switch to local key mode; \"Back to eQ-3's key server\" restores it", Code: LKSnapshotSwitch, Params: map[string]string{"sgtin": sgtin}}
 	}
 	conf := k.conf()
 	if radio.ReadLocalKey(conf).Enabled() {
-		return ErrLocalKey{Msg: "local key mode is on: \"Back to eQ-3's key server\" is the way back to a kept identity"}
+		return ErrLocalKey{Msg: "local key mode is on: \"Back to eQ-3's key server\" is the way back to a kept identity", Code: LKLocalKeyOn}
 	}
 	sg := k.sgtin()
 	if sg == "" {
-		return ErrLocalKey{Msg: "no HmIP module is in use"}
+		return ErrLocalKey{Msg: "no HmIP module is in use", Code: LKNoModule}
 	}
 	if sg != sgtin {
-		return ErrLocalKey{Msg: "the module " + sgtin + " is not in use (" + sg + " is); put it back first"}
+		return ErrLocalKey{Msg: "the module " + sgtin + " is not in use (" + sg + " is); put it back first", Code: LKNotInUse, Params: map[string]string{"sgtin": sgtin, "in_use": sg}}
 	}
 	if len(snap.Files) == 0 {
-		return ErrLocalKey{Msg: "the snapshot of " + sgtin + " holds no identity files"}
+		return ErrLocalKey{Msg: "the snapshot of " + sgtin + " holds no identity files", Code: LKSnapshotEmpty, Params: map[string]string{"sgtin": sgtin}}
 	}
 	others := k.previousIdentities(sgtin)
 	ctx, err := k.begin("restore")
@@ -549,12 +552,12 @@ func (k *HmIPLocalKey) RestoreSnapshot(sgtin string) error {
 	go func() {
 		// D-120 (task 317): the identity files as they are now, copied before anything moves
 		if _, err := k.backupIdentity("restore"); err != nil {
-			k.end(fmt.Errorf("the copy of the identity files failed, nothing was changed: %w", err))
+			k.end(failed(StepBackup, fmt.Errorf("the copy of the identity files failed, nothing was changed: %w", err)))
 			return
 		}
 		for _, p := range others {
 			if err := k.moveIdentityAside(p, conf); err != nil {
-				k.end(fmt.Errorf("moving the identity of %s aside: %w", p, err))
+				k.end(failed(StepMoveAside, fmt.Errorf("moving the identity of %s aside: %w", p, err)))
 				return
 			}
 		}
@@ -562,13 +565,13 @@ func (k *HmIPLocalKey) RestoreSnapshot(sgtin string) error {
 		for _, f := range snap.Files {
 			b, err := os.ReadFile(filepath.Join(dir, f))
 			if err != nil {
-				k.end(fmt.Errorf("reading the snapshot's %s: %w", f, err))
+				k.end(failed(StepSnapshotRead, fmt.Errorf("reading the snapshot's %s: %w", f, err)))
 				return
 			}
 			// root's for a moment, as Disable's restore: hmipserver's prep gives the directory and
 			// what is in it back to hmipserver at its start (0600, openccu-lite B-253)
 			if err := writeFileAtomic(k.Root.join(filepath.Join(crRFDDataDir, f)), b, 0o600); err != nil {
-				k.end(fmt.Errorf("restoring %s: %w", f, err))
+				k.end(failed(StepRestore, fmt.Errorf("restoring %s: %w", f, err)))
 				return
 			}
 		}
@@ -578,7 +581,7 @@ func (k *HmIPLocalKey) RestoreSnapshot(sgtin string) error {
 		}
 		// the files are in place: the snapshot has served
 		if err := os.RemoveAll(dir); err != nil {
-			k.end(fmt.Errorf("removing the restored snapshot: %w", err))
+			k.end(failed(StepSnapshotRemove, fmt.Errorf("removing the restored snapshot: %w", err)))
 			return
 		}
 		k.log().Info("fresh-start snapshot restored: the previous module is back", "module", sgtin, "moved_aside", strings.Join(others, ","))
