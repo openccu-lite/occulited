@@ -17129,6 +17129,15 @@
               }
             ]
           },
+          "title": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "variant": {
             "type": "string"
           }

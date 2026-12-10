@@ -180,6 +180,10 @@ func TestWarningsRoutes(t *testing.T) {
 	if bt == nil || bt["variant"] != "/media/usb0/backup" || bt["href"] != "/backup" || bt["severity"] != "error" || bt["params"].(map[string]any)["path"] != "/media/usb0/backup" {
 		t.Fatalf("backup-target: %v", out)
 	}
+	// task 166: the short title in both languages, the params filled in
+	if ti, _ := bt["title"].(map[string]any); ti["de"] != "Kein Sicherungsziel: /media/usb0/backup ist nicht lesbar" || ti["en"] != "No backup target: /media/usb0/backup cannot be read" {
+		t.Errorf("backup-target title: %v", bt["title"])
+	}
 	if m := warningByID(out, "meta"); m == nil || m["variant"] != strconv.FormatInt(processStart.Unix(), 10) || m["href"] != "/app" {
 		t.Errorf("meta: %v", m)
 	}
@@ -1153,5 +1157,16 @@ func TestHMIPTasksWarning(t *testing.T) {
 	ws, _ := a.hmipTasksWarning(context.Background())
 	if len(ws) != 1 || ws[0].ID != "hmipserver-tasks" || ws[0].Params["max"] != uint64(1000) || ws[0].Href != "/system/log?unit=hmipserver" {
 		t.Fatalf("notice: %+v", ws)
+	}
+}
+
+// task 166: every warning the evaluation can raise has a short title of its own
+func TestEveryWarningHasATitle(t *testing.T) {
+	for _, src := range (&SystemAPI{}).warningSources() {
+		for _, id := range src.IDs {
+			if !warnings.HasTitle(id) {
+				t.Errorf("no title for the warning %q (internal/warnings/titles.go)", id)
+			}
+		}
 	}
 }

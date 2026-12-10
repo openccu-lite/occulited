@@ -69,6 +69,9 @@ type Warning struct {
 	Href string `json:"href,omitempty"`
 	// Silenced is the caller's own silence of this warning; set by List only
 	Silenced *Silence `json:"silenced,omitempty"`
+	// Title is the short title {de, en} with the params filled in (occulited task 166, titles.go),
+	// for programs that report warnings elsewhere; set by List only. The page's sentences are its own.
+	Title map[string]string `json:"title,omitempty"`
 }
 
 // Silence is one user's silence of one warning.
@@ -310,6 +313,7 @@ func (t *Tracker) List(ctx context.Context, user string, admin bool) []Warning {
 				}
 			}
 		}
+		w.Title = Title(w)
 		out = append(out, w)
 	}
 	return out
