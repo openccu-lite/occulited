@@ -1,0 +1,33 @@
+{
+  "title": "An addon that provides an interface writes, through its bulk route, the names of that interface's objects and its own metadata namespace, named like the addon (occulited task 232: lite-addon-logic's meta.logic.channel on Logic.var-…:1) - beside the user's rooms and other namespaces, removed with null; never enums, another namespace or an object of another interface",
+  "start": "empty",
+  "ops": [
+    {"op": "node.create", "enum": "room", "parent": null, "id": "kitchen", "name": "Küche", "expect": {"ok": true, "revision": 1}},
+    {"op": "object.set", "ref": "Logic.var-regen:1", "body": {"name": "Regen", "enums": ["room/kitchen"], "meta": {"control": {"icon": "weather_rain"}}}, "expect": {"ok": true, "revision": 2}},
+    {"op": "interface.bulk", "interface": "Logic", "namespace": "logic",
+      "set": {"Logic.var-regen:1": {"name": "Regensensor", "meta": {"logic": {"channel": "HmIP-RF.0001D0000000B1:4"}}}, "Logic.var-wind:1": {"name": "Wind"}},
+      "expect": {"ok": true, "revision": 3}},
+    {"op": "object.get", "ref": "Logic.var-regen:1", "expect": {"value": {"name": "Regensensor", "enums": ["room/kitchen"], "meta": {"control": {"icon": "weather_rain"}, "logic": {"channel": "HmIP-RF.0001D0000000B1:4"}}}}},
+    {"op": "interface.bulk", "interface": "Logic", "namespace": "logic",
+      "set": {"Logic.var-regen:1": {"meta": {"logic": {"channel": "HmIP-RF.0001D0000000B1:4"}}}},
+      "expect": {"ok": true, "unchanged": true}},
+    {"op": "interface.bulk", "interface": "Logic", "namespace": "logic",
+      "set": {"Logic.var-regen:1": {"meta": {"control": {"icon": "x"}}}}, "expect": {"error": "invalid-body"}},
+    {"op": "interface.bulk", "interface": "Logic", "namespace": "logic",
+      "set": {"Logic.var-regen:1": {"meta": {"logic": {}, "other": {}}}}, "expect": {"error": "invalid-body"}},
+    {"op": "interface.bulk", "interface": "Logic", "namespace": "logic",
+      "set": {"Logic.var-regen:1": {"enums": []}}, "expect": {"error": "invalid-body"}},
+    {"op": "interface.bulk", "interface": "Logic", "namespace": "logic",
+      "set": {"HmIP-RF.0001D0000000B1:4": {"meta": {"logic": {"variable": "regen"}}}}, "expect": {"error": "invalid-ref"}},
+    {"op": "interface.bulk", "interface": "Logic", "namespace": "logic",
+      "delete": ["HmIP-RF.0001D0000000B1:4"], "expect": {"error": "invalid-ref"}},
+    {"op": "interface.bulk", "interface": "Logic", "namespace": "logic",
+      "set": {"Logic.var-regen:1": {"meta": {"logic": null}}}, "delete": ["Logic.var-wind:1"], "expect": {"ok": true, "revision": 4}}
+  ],
+  "end": {
+    "revision": 4,
+    "objects": {
+      "Logic.var-regen:1": {"name": "Regensensor", "enums": ["room/kitchen"], "meta": {"control": {"icon": "weather_rain"}}}
+    }
+  }
+}

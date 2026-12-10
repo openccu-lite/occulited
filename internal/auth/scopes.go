@@ -59,7 +59,8 @@ const (
 	ScopeTimersAddon Scope = "timers:addon"
 	// ScopeMetaInterface is the names of an addon's own interface's devices and nothing else
 	// (occulited task 169): POST /api/meta/v1/interfaces/{interface}/objects:bulk, for the
-	// interface the calling addon provides (runtime.rpc_interface) and only for names. What
+	// interface the calling addon provides (runtime.rpc_interface) and only for names and the
+	// addon's own metadata namespace (task 232: meta.<addon id>). What
 	// lite-addon-logic declares to keep its variables' and programs' names in the metadata instead
 	// of meta:write, with which it could rename every device. Like timers:addon only an addon's
 	// manifest can ask for it: not Grantable, not Known to a token made by a person.

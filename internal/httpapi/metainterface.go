@@ -9,7 +9,6 @@ package httpapi
 import (
 	"encoding/json"
 	"net/http"
-	"strings"
 
 	"github.com/hobbyquaker/occulited/internal/addoniface"
 	"github.com/hobbyquaker/occulited/internal/auth"
@@ -20,26 +19,32 @@ func (a *MetaAPI) registerInterfaceNames(mux *http.ServeMux, p string) {
 	route(mux, auth.ScopeMetaInterface, "POST "+p+"/interfaces/{interface}/objects:bulk", a.interfaceNames)
 }
 
-// interfaceNames is POST /interfaces/{interface}/objects:bulk: {set: {"<ref>": {name}}, delete:
-// ["<ref>"]}, every ref on {interface}, which must be the calling addon's (or, for Full access, any
-// addon's: 404 unknown-interface otherwise). 403 addon-only for any other caller, 404 not-your-interface for an interface the addon does not provide (or provides
-// while it is switched off), 422 invalid-ref for a ref of another interface, 422 invalid-body for
-// anything but a name.
+// interfaceNames is POST /interfaces/{interface}/objects:bulk: {set: {"<ref>": {name?, meta?:
+// {"<addon>": …}}}, delete: ["<ref>"]}, every ref on {interface}, which must be the calling addon's
+// (or, for Full access, any addon's: 404 unknown-interface otherwise). 403 addon-only for any other
+// caller, 404 not-your-interface for an interface the addon does not provide (or provides while it
+// is switched off), 422 invalid-ref for a ref of another interface, 422 invalid-body for anything
+// but a name and the addon's own namespace (task 232: the namespace is the addon's id).
 func (a *MetaAPI) interfaceNames(w http.ResponseWriter, r *http.Request) {
 	iface := r.PathValue("interface")
 	sess := SessionFrom(r)
+	// namespace: the providing addon's id, the one metadata namespace it writes (task 232)
+	var namespace string
 	switch addon, ok := addonOfSession(sess); {
 	case ok:
 		if e, ok := addoniface.OfAddon(addon); !ok || e.Name != iface {
 			writeJSON(w, http.StatusNotFound, apiError{Error: "not-your-interface", Message: "the addon " + addon + " does not provide the interface " + iface + " (or it is switched off)"})
 			return
 		}
+		namespace = addon
 	case sess != nil && sess.Scopes.Full():
 		// Full access may do what the addon does, on an addon's interface
-		if !addoniface.Is(iface) {
+		e, ok := addoniface.Lookup(iface)
+		if !ok {
 			writeJSON(w, http.StatusNotFound, apiError{Error: "unknown-interface", Message: iface + " is no interface an addon provides"})
 			return
 		}
+		namespace = e.Addon
 	default:
 		writeJSON(w, http.StatusForbidden, apiError{Error: "addon-only", Message: "this route serves an addon's own API token, for the interface it provides"})
 		return
@@ -57,16 +62,11 @@ func (a *MetaAPI) interfaceNames(w http.ResponseWriter, r *http.Request) {
 		badBody(w, err)
 		return
 	}
-	prefix := iface + "."
 	set := make(map[string]meta.ObjectPatch, len(b.Set))
 	for ref, raw := range b.Set {
-		if !strings.HasPrefix(ref, prefix) {
-			writeErr(w, &meta.Error{Code: meta.ErrInvalidRef, Message: "ref " + ref + " is not on the interface " + iface})
-			return
-		}
 		for k := range raw {
-			if k != "name" {
-				writeErr(w, &meta.Error{Code: meta.ErrInvalidBody, Message: "only the name of an object can be set here, not " + k})
+			if k != "name" && k != "meta" {
+				writeErr(w, &meta.Error{Code: meta.ErrInvalidBody, Message: "only the name of an object and the " + namespace + " namespace can be set here, not " + k})
 				return
 			}
 		}
@@ -77,12 +77,7 @@ func (a *MetaAPI) interfaceNames(w http.ResponseWriter, r *http.Request) {
 		}
 		set[ref] = p
 	}
-	for _, ref := range b.Delete {
-		if !strings.HasPrefix(ref, prefix) {
-			writeErr(w, &meta.Error{Code: meta.ErrInvalidRef, Message: "ref " + ref + " is not on the interface " + iface})
-			return
-		}
-	}
-	rev, changed, err := a.Store.Bulk(im, set, b.Delete)
+	// the refs, the fields and the namespace are the store's rule (meta.InterfaceBulk, the corpus' interface.bulk)
+	rev, changed, err := a.Store.InterfaceBulk(im, iface, namespace, set, b.Delete)
 	mutated(w, rev, changed, err, 200)
 }

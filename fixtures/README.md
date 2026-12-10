@@ -51,6 +51,7 @@ semantics without changing a fixture here, that is the bug.
 | `node.delete` | `path`, `members`? | `DELETE /enums/{e}/nodes/{path}` |
 | `orphan.set` | `ref`, `orphaned` | owner-only; sets the flag |
 | `objects.move` | `moves: [{from, to, meta?}]` | owner-only; a replaced device's objects to the new refs, one revision (meta-format.md *A replaced device*): the moved object wins over one at `to` - its name (always, a default name with the old address too), its enums when it has any, each namespace; `meta` rewrites the moved namespaces on the way (`null` drops one); a `from` without an object is skipped; `invalid-move` when a ref is moved twice, to itself, two moves share a target, or a ref is both a source and a target |
+| `interface.bulk` | `interface`, `namespace`, `set`, `delete` | `POST /interfaces/{interface}/objects:bulk` of the addon that provides `interface` and owns `namespace` (its id; occulited task 232): `set`/`delete` as `objects.bulk`, every ref on `interface` (`invalid-ref`), a patch carries `name` and `meta` with `namespace` alone (`invalid-body` for `enums` or another namespace) |
 | `import` | `document`, `mode`? | `PUT /import` |
 | `events.since` | `since` → expect `{"kinds": [...]}` or `{"resync": true}` | change stream replay |
 

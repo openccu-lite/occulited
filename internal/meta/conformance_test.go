@@ -83,6 +83,8 @@ type op struct {
 	Mode     string          `json:"mode"`
 	Since    int64           `json:"since"`
 	Moves    []Move          `json:"moves"`
+	Iface    string          `json:"interface"`
+	NS       string          `json:"namespace"`
 	Expect   json.RawMessage `json:"expect"`
 }
 
@@ -240,6 +242,20 @@ func runCase(t *testing.T, file string) {
 			rev, changed, opErr = s.DeleteNode(nil, o.Path, o.Members == "detach")
 		case "orphan.set":
 			rev, changed, opErr = s.SetOrphaned(o.Ref, o.Orphaned != nil && *o.Orphaned)
+		case "interface.bulk":
+			// task 232: the providing addon's bulk write - names and its own namespace on its interface
+			set := map[string]ObjectPatch{}
+			for ref, b := range o.Set {
+				p, perr := parsePatch(t, b)
+				if perr != nil {
+					opErr = perr
+					break
+				}
+				set[ref] = p
+			}
+			if opErr == nil {
+				rev, changed, opErr = s.InterfaceBulk(nil, o.Iface, o.NS, set, o.Delete)
+			}
 		case "objects.move":
 			rev, changed, opErr = s.MoveObjects(nil, o.Moves)
 		case "import":
