@@ -341,3 +341,29 @@ func (noLAN) Lookup(context.Context, string) (*eq3disc.Found, error) {
 func (noLAN) Configure(context.Context, netip.Addr, string, string, eq3disc.Config, string) (bool, error) {
 	return false, eq3disc.ErrNoAnswer
 }
+
+// What a device-management addon reads (occulited task 236, docs/system-api.md *What a
+// device-management addon reads with system:read*): its own token, minted from a manifest that
+// declares system:read, reaches the HmIP pairing attempts, the device firmware and the radio's
+// busy state; the version with the local key mode is open. The table keeps them at system:read, so a
+// move to a stronger scope breaks lite-addon-devices loudly here first.
+func TestDevicesAddonReads(t *testing.T) {
+	srv, store := fullAPI(t)
+	secret, _, _, err := store.MintAddonToken("devices", []string{"system:read", "rpc:admin", "meta:write"})
+	if err != nil || secret == "" {
+		t.Fatal("no addon token", err)
+	}
+	table := RouteScopes()
+	for _, route := range []string{"GET /api/system/v1/radio/hmip/pairing", "GET /api/system/v1/firmware", "GET /api/system/v1/radio/health"} {
+		if got := table[route]; len(got) != 1 || got[0] != auth.ScopeSystemRead {
+			t.Errorf("%s: %v, want system:read", route, got)
+		}
+		_, path, _ := strings.Cut(route, " ")
+		if st, _ := callScoped(t, srv, "GET", path, secret); st == 401 || st == 403 {
+			t.Errorf("%s: the addon's token answered %d", route, st)
+		}
+	}
+	if got := table["GET /api/meta/v1/version"]; len(got) != 1 || got[0] != scopeOpen {
+		t.Errorf("version: %v, want open", got)
+	}
+}

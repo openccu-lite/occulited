@@ -1284,6 +1284,24 @@ What lighttpd adds on `/api/...`, and what that means on the direct address:
   (`ccu-addon-*`) uses `127.0.0.1:8183` only once it knows it runs on openccu-lite, for example where it reads
   `/api/auth/v1/state` today.
 
+
+## What a device-management addon reads with `system:read`
+
+An addon that pairs, deletes and updates devices (lite-addon-devices) holds `system:read` beside its `rpc:*` tier
+and reads these with it (occulited task 236; each one's own entry is the reference):
+
+| What | Where | Scope |
+| --- | --- | --- |
+| A declined HmIP key at teach-in, not a timeout | `GET /radio/hmip/pairing[?since=…]` (*HmIP pairing attempts*) | `system:read` |
+| Which device firmware is on the system, per type | `GET /firmware`: `deployed[]`, and per paired type the deployed and available version | `system:read` |
+| A firmware transfer's progress, a device's update state | the `firmware` message of lite-rpc's stream `GET /api/rpc/v1/events` (rpc-remote.md) | `rpc:read` |
+| The radio is busy (duty cycle at 80 % or more on an interface) | `GET /radio/health`: `busy`, `busy_interface` | `system:read` |
+| The local key mode (which HmIP teach-in ways work) | `GET /api/meta/v1/version`: `hmip` (meta-api.md *Feature detection*) | none |
+
+The calls themselves go through lite-rpc: `setInstallMode` and `setInstallModeWithWhitelist` are `rpc:configure`,
+`deleteDevice`, `replaceDevice`, `updateFirmware` and `installFirmware` `rpc:admin` (rpc-remote.md, the tier table
+`lite-rpc-methods.json`).
+
 ## Addon notices
 
 occulited task 119: an addon raises its own notice on the Status page - a battery due, a storage

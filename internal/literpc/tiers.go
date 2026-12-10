@@ -38,6 +38,9 @@ var tiers = map[string]auth.Scope{
 	"abortDeleteDevice": auth.ScopeRPCConfigure, "logLevel": auth.ScopeRPCConfigure, "setRFLGWInfoLED": auth.ScopeRPCConfigure,
 	"setInterfaceClock": auth.ScopeRPCConfigure, "addVirtualDevice": auth.ScopeRPCConfigure, "setMasterValue": auth.ScopeRPCConfigure,
 	"determineParameter": auth.ScopeRPCConfigure, "searchDevices": auth.ScopeRPCConfigure, "setTempKey": auth.ScopeRPCConfigure,
+	// occulited task 236: the install mode with a list of HmIP keys (teach-in by code) is the
+	// install mode - configuration, not an unknown method's administer
+	"setInstallModeWithWhitelist": auth.ScopeRPCConfigure,
 	// occulited task 224: suppressing a service message is configuration - it changes what every
 	// client is told, and writes nothing to the device
 	"suppressServiceMessages": auth.ScopeRPCConfigure,

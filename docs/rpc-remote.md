@@ -23,7 +23,7 @@ machine-readable descriptions are [openapi.json](openapi.json) and [asyncapi.jso
 - `POST /api/rpc/v1/json/<interface>`: the same as JSON-RPC 2.0; a batch (an array of requests) is the multicall
   equivalent. A process's fault keeps its code.
 - **Scopes:** reads need `rpc:read`; `setValue`, `putParamset(…, "VALUES")` and `reportValueUsage` `rpc:operate`;
-  paramsets, links, install mode, metadata, teams and `suppressServiceMessages` `rpc:configure`; deleting, re-keying,
+  paramsets, links, install mode (`setInstallMode`, `setInstallModeWithWhitelist`), metadata, teams and `suppressServiceMessages` `rpc:configure`; deleting, re-keying,
   firmware and restore `rpc:admin`. A method the table does not know needs `rpc:admin`. A `system.multicall` is checked
   per inner call.
 - **Types in JSON-RPC:** `i4`/`int`/`double` are numbers (an integral number is sent as `i4`; write
