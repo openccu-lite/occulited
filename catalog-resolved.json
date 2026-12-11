@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-11T00:08:51Z",
+  "generated_at": "2026-12-11T07:41:10Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -16487,6 +16487,46 @@
     "openccu-lite/lite-addon-logic": {
       "releases": [
         {
+          "tag_name": "v1.0.0-beta.10",
+          "name": "v1.0.0-beta.10",
+          "draft": false,
+          "prerelease": true,
+          "html_url": "https://github.com/openccu-lite/lite-addon-logic/releases/tag/v1.0.0-beta.10",
+          "published_at": "2026-12-11T07:39:49Z",
+          "assets": [
+            {
+              "name": "logic-aarch64-1.0.0-beta.10.tar.gz",
+              "size": 9116841,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.10/logic-aarch64-1.0.0-beta.10.tar.gz"
+            },
+            {
+              "name": "logic-aarch64-1.0.0-beta.10.tar.gz.sha256",
+              "size": 101,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.10/logic-aarch64-1.0.0-beta.10.tar.gz.sha256"
+            },
+            {
+              "name": "logic-armv7l-1.0.0-beta.10.tar.gz",
+              "size": 9395947,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.10/logic-armv7l-1.0.0-beta.10.tar.gz"
+            },
+            {
+              "name": "logic-armv7l-1.0.0-beta.10.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.10/logic-armv7l-1.0.0-beta.10.tar.gz.sha256"
+            },
+            {
+              "name": "logic-x86_64-1.0.0-beta.10.tar.gz",
+              "size": 9810402,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.10/logic-x86_64-1.0.0-beta.10.tar.gz"
+            },
+            {
+              "name": "logic-x86_64-1.0.0-beta.10.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.10/logic-x86_64-1.0.0-beta.10.tar.gz.sha256"
+            }
+          ]
+        },
+        {
           "tag_name": "v1.0.0-beta.9",
           "name": "v1.0.0-beta.9",
           "draft": false,
@@ -16843,46 +16883,6 @@
               "name": "logic-x86_64-1.0.0-beta.1.tar.gz.sha256",
               "size": 99,
               "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.1/logic-x86_64-1.0.0-beta.1.tar.gz.sha256"
-            }
-          ]
-        },
-        {
-          "tag_name": "v1.0.0-beta.0",
-          "name": "v1.0.0-beta.0",
-          "draft": false,
-          "prerelease": true,
-          "html_url": "https://github.com/openccu-lite/lite-addon-logic/releases/tag/v1.0.0-beta.0",
-          "published_at": "2026-11-23T07:51:07Z",
-          "assets": [
-            {
-              "name": "logic-aarch64-1.0.0-beta.0.tar.gz",
-              "size": 7126110,
-              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.0/logic-aarch64-1.0.0-beta.0.tar.gz"
-            },
-            {
-              "name": "logic-aarch64-1.0.0-beta.0.tar.gz.sha256",
-              "size": 100,
-              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.0/logic-aarch64-1.0.0-beta.0.tar.gz.sha256"
-            },
-            {
-              "name": "logic-armv7l-1.0.0-beta.0.tar.gz",
-              "size": 7439087,
-              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.0/logic-armv7l-1.0.0-beta.0.tar.gz"
-            },
-            {
-              "name": "logic-armv7l-1.0.0-beta.0.tar.gz.sha256",
-              "size": 99,
-              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.0/logic-armv7l-1.0.0-beta.0.tar.gz.sha256"
-            },
-            {
-              "name": "logic-x86_64-1.0.0-beta.0.tar.gz",
-              "size": 7687694,
-              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.0/logic-x86_64-1.0.0-beta.0.tar.gz"
-            },
-            {
-              "name": "logic-x86_64-1.0.0-beta.0.tar.gz.sha256",
-              "size": 99,
-              "browser_download_url": "https://github.com/openccu-lite/lite-addon-logic/releases/download/v1.0.0-beta.0/logic-x86_64-1.0.0-beta.0.tar.gz.sha256"
             }
           ]
         }
@@ -29177,7 +29177,7 @@
       "git": "https://github.com/openccu-lite/lite-addon-logic",
       "manifest": "addon/openccu-lite.json",
       "id": "logic",
-      "tag": "v1.0.0-beta.9",
+      "tag": "v1.0.0-beta.10",
       "release_repo": "openccu-lite/lite-addon-logic",
       "images": {
         "icon": "ok",
