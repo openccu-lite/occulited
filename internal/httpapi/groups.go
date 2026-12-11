@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/hobbyquaker/occulited/internal/auth"
@@ -43,6 +44,14 @@ type GroupsAPI struct {
 	// ChannelsRetry is the wait before asking Channels again when a new group's device is not
 	// there yet (1 s when zero; two more tries).
 	ChannelsRetry time.Duration
+	// TypeTimeout and TypeFailFor override the limit of one type's members in GET /groups/types
+	// and how long a type that got no answer is answered with that at once (B-228; tests);
+	// Now is the clock (tests).
+	TypeTimeout, TypeFailFor time.Duration
+	Now                      func() time.Time
+
+	mu         sync.Mutex
+	typeFailed map[string]typeFailure
 }
 
 // MetaNamespace is the objects' meta namespace the group membership lives in; the WebUI wrote
@@ -116,8 +125,26 @@ func (a *SystemAPI) groupsList(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]any{"groups": out, "devices_to_configure": members(v.DevicesToConfigure)})
 }
 
+// TypeTimeout bounds one group type's suitableGroupMembers in GET /groups/types (occulited
+// B-228). hmipserver answers it in well under a second (1.1 s cold on a Pi 3, 85 ms warm; 5.3 s
+// cold on a Pi 4 that asks an addon's interface for 129 devices' links); for HomeMatic.heating it
+// asks every BidCos-style interface in InterfacesList.xml for its links, and an addon's interface
+// that does not know getLinks - or is down - makes its worker die: that type is never answered.
+const TypeTimeout = 15 * time.Second
+
+// typeFailFor is how long a type that got no answer is answered with its error at once, before
+// hmipserver is asked again (B-228: the editor and every other client of the route open fast).
+const typeFailFor = 2 * time.Minute
+
+// typeFailure is a group type whose suitableGroupMembers got no answer, and when.
+type typeFailure struct {
+	at  time.Time
+	err error
+}
+
 // GET /groups/types: the group types the editor offers, each with what a group of it could take
-// now and what fits no group any more.
+// now and what fits no group any more. A type whose members hmipserver does not answer within
+// TypeTimeout carries error and error_code instead (B-228); the others are answered as usual.
 func (a *SystemAPI) groupsTypes(w http.ResponseWriter, r *http.Request) {
 	if a.groupsUnavailable(w) {
 		return
@@ -132,17 +159,82 @@ func (a *SystemAPI) groupsTypes(w http.ResponseWriter, r *http.Request) {
 		Label      string       `json:"label"`
 		Assignable []memberView `json:"assignable"`
 		Leftover   []memberView `json:"leftover"`
+		// Error is why the type's members are not known (B-228): error_code "timeout" -
+		// hmipserver gave no answer - or "hmipserver", its refusal; assignable and leftover are
+		// empty then.
+		Error     string `json:"error,omitempty"`
+		ErrorCode string `json:"error_code,omitempty"`
 	}
 	out := make([]typeView, 0, len(ev.Types))
 	for _, t := range ev.Types {
-		assignable, leftover, err := a.Groups.Client.SuitableMembers(r.Context(), t.ID)
-		if err != nil {
-			groupsErr(w, err)
-			return
+		v := typeView{ID: t.ID, Label: t.Label, Assignable: []memberView{}, Leftover: []memberView{}}
+		assignable, leftover, err := a.Groups.suitable(r.Context(), t.ID)
+		switch {
+		case err == nil:
+			v.Assignable, v.Leftover = members(assignable), members(leftover)
+		case r.Context().Err() != nil:
+			return // the client went away
+		case errors.Is(err, errTypeTimeout):
+			v.Error, v.ErrorCode = err.Error(), "timeout"
+		default:
+			v.Error, v.ErrorCode = err.Error(), "hmipserver"
 		}
-		out = append(out, typeView{ID: t.ID, Label: t.Label, Assignable: members(assignable), Leftover: members(leftover)})
+		out = append(out, v)
 	}
 	writeJSON(w, 200, map[string]any{"types": out})
+}
+
+// errTypeTimeout is a group type hmipserver did not answer within TypeTimeout.
+var errTypeTimeout = errors.New("hmipserver gave no answer for this group type")
+
+// suitable is SuitableMembers within TypeTimeout; a type that got no answer is answered with
+// that at once for typeFailFor.
+func (g *GroupsAPI) suitable(ctx context.Context, typeID string) (assignable, leftover []hmgroups.Member, err error) {
+	now := g.now()
+	g.mu.Lock()
+	f, failed := g.typeFailed[typeID]
+	g.mu.Unlock()
+	if failed && now.Sub(f.at) < g.failFor() {
+		return nil, nil, f.err
+	}
+	limit := g.TypeTimeout
+	if limit <= 0 {
+		limit = TypeTimeout
+	}
+	tctx, cancel := context.WithTimeout(ctx, limit)
+	defer cancel()
+	assignable, leftover, err = g.Client.SuitableMembers(tctx, typeID)
+	if err != nil && ctx.Err() == nil && errors.Is(tctx.Err(), context.DeadlineExceeded) {
+		err = fmt.Errorf("%w within %s (%s): hmipserver asks every BidCos interface in InterfacesList.xml for its links, and an addon's interface that does not answer getLinks stops it", errTypeTimeout, limit, typeID)
+		g.log().Warn("groups: hmipserver gave no answer for a group type", "type", typeID, "limit", limit)
+		g.mu.Lock()
+		if g.typeFailed == nil {
+			g.typeFailed = map[string]typeFailure{}
+		}
+		g.typeFailed[typeID] = typeFailure{at: now, err: err}
+		g.mu.Unlock()
+		return nil, nil, err
+	}
+	if err == nil {
+		g.mu.Lock()
+		delete(g.typeFailed, typeID)
+		g.mu.Unlock()
+	}
+	return assignable, leftover, err
+}
+
+func (g *GroupsAPI) now() time.Time {
+	if g.Now != nil {
+		return g.Now()
+	}
+	return time.Now()
+}
+
+func (g *GroupsAPI) failFor() time.Duration {
+	if g.TypeFailFor > 0 {
+		return g.TypeFailFor
+	}
+	return typeFailFor
 }
 
 // GET /groups/{id}: one group with its members, what it could take, and what fits no more.

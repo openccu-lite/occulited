@@ -16737,6 +16737,12 @@
               "null"
             ]
           },
+          "error": {
+            "type": "string"
+          },
+          "error_code": {
+            "type": "string"
+          },
           "id": {
             "type": "string"
           },

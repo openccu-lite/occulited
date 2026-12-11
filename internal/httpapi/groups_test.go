@@ -21,6 +21,13 @@ import (
 // that knows the two devices.
 func groupsRig(t *testing.T) (*http.ServeMux, *hmgroupstest.Fake, *meta.Store, *hmgroups.Session) {
 	t.Helper()
+	mux, f, ms, s, _ := groupsRigAPI(t)
+	return mux, f, ms, s
+}
+
+// groupsRigAPI is groupsRig with the GroupsAPI, for the tests that set its limits.
+func groupsRigAPI(t *testing.T) (*http.ServeMux, *hmgroupstest.Fake, *meta.Store, *hmgroups.Session, *GroupsAPI) {
+	t.Helper()
 	s := hmgroups.NewSession()
 	f := hmgroupstest.New(s.SID())
 	t.Cleanup(f.Close)
@@ -40,7 +47,7 @@ func groupsRig(t *testing.T) (*http.ServeMux, *hmgroupstest.Fake, *meta.Store, *
 	a := &SystemAPI{Groups: &GroupsAPI{Client: c, Session: s, Meta: ms, Interface: "VirtualDevices", Log: slog.New(slog.DiscardHandler), Channels: channels}}
 	mux := http.NewServeMux()
 	a.Register(mux)
-	return mux, f, ms, s
+	return mux, f, ms, s, a.Groups
 }
 
 func inGroup(t *testing.T, ms *meta.Store, ref string) any {
@@ -494,5 +501,53 @@ func TestGroupsHeal(t *testing.T) {
 	<-done
 	if got := objectName(ms, "VirtualDevices.INT0000003"); got != "Gästetoilette INT0000003" {
 		t.Fatalf("after hmipserver came up: %q", got)
+	}
+}
+
+// occulited B-228: a type hmipserver never answers is answered with its error within the limit,
+// the other types as usual; for a while the type is answered with that at once.
+func TestGroupsTypesTypeWithoutAnswer(t *testing.T) {
+	mux, f, _, _, g := groupsRigAPI(t)
+	g.TypeTimeout = 100 * time.Millisecond
+	g.TypeFailFor = time.Minute
+	now := time.Unix(1_800_000_000, 0)
+	g.Now = func() time.Time { return now }
+	f.Set(func(f *hmgroupstest.Fake) { f.SuitableDies = map[string]bool{"HomeMatic.heating": true} })
+	const p = "/api/system/v1/groups/types"
+	start := time.Now()
+	st, out := warnCall(t, mux, "GET", p, "", "admin", auth.RoleAdmin)
+	if took := time.Since(start); st != 200 || took > 250*time.Millisecond {
+		t.Fatalf("types with a dying type: %d after %s %v", st, took, out)
+	}
+	types := out["types"].([]any)
+	heating, hmip := types[0].(map[string]any), types[1].(map[string]any)
+	if heating["id"] != "HomeMatic.heating" || heating["error_code"] != "timeout" || !strings.Contains(heating["error"].(string), "getLinks") || len(heating["assignable"].([]any)) != 0 {
+		t.Fatalf("the dying type: %v", heating)
+	}
+	if hmip["error"] != nil || len(hmip["assignable"].([]any)) != 2 {
+		t.Fatalf("the other type: %v", hmip)
+	}
+	// within TypeFailFor: answered at once, hmipserver not asked again for it
+	asked := func() int {
+		n := 0
+		f.Set(func(f *hmgroupstest.Fake) {
+			for _, c := range f.Calls {
+				if strings.HasPrefix(c, "suitableGroupMembers ") && strings.Contains(c, "HomeMatic.heating") {
+					n++
+				}
+			}
+		})
+		return n
+	}
+	before := asked()
+	if st, out := warnCall(t, mux, "GET", p, "", "admin", auth.RoleAdmin); st != 200 || out["types"].([]any)[0].(map[string]any)["error_code"] != "timeout" || asked() != before {
+		t.Fatalf("again within the minute: %d %v, asked %d -> %d", st, out, before, asked())
+	}
+	// after it, and hmipserver answers again: the type is back
+	now = now.Add(2 * time.Minute)
+	f.Set(func(f *hmgroupstest.Fake) { f.SuitableDies = nil })
+	st, out = warnCall(t, mux, "GET", p, "", "admin", auth.RoleAdmin)
+	if heating := out["types"].([]any)[0].(map[string]any); st != 200 || heating["error"] != nil || len(heating["assignable"].([]any)) != 2 || asked() != before+1 {
+		t.Fatalf("after the minute: %d %v", st, out)
 	}
 }

@@ -56,6 +56,10 @@ type Fake struct {
 	// and its name were stored and before its members were: no answer at all, as a member list it
 	// cannot parse does. SaveUnanswered the number that store everything and still do not answer.
 	SaveDies, SaveUnanswered int
+	// SuitableDies are the group types whose suitableGroupMembers dies in hmipserver's worker,
+	// never answered (occulited B-228: an addon's interface that does not answer getLinks does
+	// that to HomeMatic.heating).
+	SuitableDies map[string]bool
 	// Conns counts the connections the server accepted.
 	Conns int
 
@@ -161,6 +165,10 @@ func (f *Fake) serve(w http.ResponseWriter, r *http.Request) {
 		g.DeviceName = str(body["groupDeviceName"])
 		f.envelope(w, true, "", f.page(g, false))
 	case "suitableGroupMembers":
+		if f.SuitableDies[str(body["groupTypeId"])] {
+			f.die(r)
+			return
+		}
 		assignable, leftover := []map[string]any{}, []map[string]any{}
 		for _, d := range f.Devices {
 			row := map[string]any{"id": d.ID, "serialNumber": d.Serial, "type": d.Type}
