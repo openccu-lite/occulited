@@ -17,7 +17,8 @@
     import Loading from './Loading.svelte';
     import {band, bars, COUNTRIES, joinable, type ScanResult, type WiFiSettings, type WiFiView} from './wifi';
     import {parseWifiCode} from './devicekeys';
-    import QrScanner from './QrScanner.svelte';
+    // occulited task 242: the scanner is the UI kit's (occulite-ui 0.5.0), which grew from this one
+    import QrScanner from 'occulite-ui/components/QrScanner';
     import type {NetIface} from './netpanels';
 
     // iface: the live interface while its driver is loaded; details: the Network page's own rendering

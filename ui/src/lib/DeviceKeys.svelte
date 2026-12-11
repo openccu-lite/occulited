@@ -17,7 +17,8 @@
     import Disclosure from './Disclosure.svelte';
     import Help from './Help.svelte';
     import KeySheet from './KeySheet.svelte';
-    import QrScanner from './QrScanner.svelte';
+    // occulited task 242: the scanner is the UI kit's (occulite-ui 0.5.0), which grew from this one
+    import QrScanner from 'occulite-ui/components/QrScanner';
 
     const EXPORT = DEVICE_KEYS + '/export';
 

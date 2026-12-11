@@ -1,5 +1,7 @@
 // German first, English alongside (D-12). A flat catalogue keyed by the English text, the same
 // shape as homematic-manager's UI_MESSAGES, so the strings can move into the shared kit later.
+import {i18n as kitI18n} from 'occulite-ui/i18n';
+
 export type Language = 'de' | 'en';
 
 const CATALOGUE: Record<string, {de: string; en?: string}> = {
@@ -3617,17 +3619,6 @@ const CATALOGUE: Record<string, {de: string; en?: string}> = {
     'The sheet holds every HmIP device key in clear.': {de: 'Das Blatt enthält jeden HmIP-Geräteschlüssel im Klartext.'},
     'The prepared backup is no longer there. Start the download again.': {de: 'Die vorbereitete Sicherung ist nicht mehr da. Starten Sie den Download erneut.'},
     'The confirmation at the identity provider was refused: {reason}': {de: 'Die Bestätigung beim Identitätsanbieter wurde abgelehnt: {reason}'},
-    'Reading the photo…': {de: 'Das Foto wird gelesen…'},
-    'No QR code found in the photo. Take it closer and sharper, with the whole code in the picture.': {
-        de: 'Im Foto wurde kein QR-Code gefunden. Näher und schärfer aufnehmen, mit dem ganzen Code im Bild.',
-    },
-    'The camera could not be opened: {reason}': {de: 'Die Kamera ließ sich nicht öffnen: {reason}'},
-    'Photo of the code': {de: 'Foto des Codes'},
-    'Close the camera': {de: 'Kamera schließen'},
-    Camera: {de: 'Kamera'},
-    'The live camera needs the page over HTTPS; a photo works here.': {de: 'Die Live-Kamera braucht die Seite über HTTPS; ein Foto geht auch hier.'},
-    'Hold one code after another in front of the camera.': {de: 'Einen Code nach dem anderen vor die Kamera halten.'},
-    'Hold the code in front of the camera.': {de: 'Den Code vor die Kamera halten.'},
     'HmIP device key sheet': {de: 'Schlüsselblatt der HmIP-Geräte'},
     // task 89: a Wi-Fi network's QR code, through task 154's scanner
     'QR code…': {de: 'QR-Code…'},
@@ -4983,6 +4974,10 @@ function initial(): Language {
 
 export const i18n = $state({language: initial()});
 
+// occulited task 242: the components the shell takes from the UI kit (occulite-ui: the QR
+// scanner) translate with the kit's own catalogue, in the language the shell sets here
+kitI18n.language = i18n.language;
+
 // 28.5, the Node-RED half: the editor's language is a localStorage key of the origin it is served
 // from ("editor-language", read before the editor loads), and an addon behind lighttpd shares the
 // shell's origin. The shell keeps it in step so a framed editor speaks the shell's language;
@@ -4998,6 +4993,7 @@ syncEditorLanguage(i18n.language);
 
 export function setLanguage(l: Language): void {
     i18n.language = l;
+    kitI18n.language = l;
     try {
         localStorage.setItem('ol.language', l);
     } catch {
