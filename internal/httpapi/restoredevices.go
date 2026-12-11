@@ -37,7 +37,7 @@ func (a *SystemAPI) restoreUploadPath(w http.ResponseWriter, file string) (strin
 	}
 	path := filepath.Join(string(a.Root), system.BackupDir, file)
 	if _, err := os.Stat(path); err != nil {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "upload not found - check it again"})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "upload not found - check it again"})
 		return "", false
 	}
 	return path, true
@@ -401,7 +401,7 @@ func (a *SystemAPI) radioImportRetry(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if a.ImportRecord.Read() == nil {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "no device import is recorded"})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "no device import is recorded"})
 		return
 	}
 	if !a.localKeyReady(w) {

@@ -56,7 +56,7 @@ func TestPinRoutes(t *testing.T) {
 	}
 
 	// only the two purposes take pins; a user may not
-	if st, out := admin("POST", "/api/system/v1/trust/occulited/pins", body(map[string]string{"spki": spki})); st != 404 || out["error"] != "not_found" {
+	if st, out := admin("POST", "/api/system/v1/trust/occulited/pins", body(map[string]string{"spki": spki})); st != 404 || out["error"] != "not-found" {
 		t.Errorf("occulited: %d %v", st, out)
 	}
 	// the peer: nothing configured, then a URL given, then the configured one

@@ -90,7 +90,7 @@ func TestBackupAddonsRoutes(t *testing.T) {
 	if st, _, _ := do(t, srv, "PUT", "/api/system/v1/backup/addons/history", `{}`, admin); st != http.StatusUnprocessableEntity {
 		t.Errorf("no enabled: %d", st)
 	}
-	if st, out, _ := do(t, srv, "PUT", "/api/system/v1/backup/addons/mosquitto", `{"enabled":true}`, admin); st != http.StatusNotFound || out["error"] != "not_found" {
+	if st, out, _ := do(t, srv, "PUT", "/api/system/v1/backup/addons/mosquitto", `{"enabled":true}`, admin); st != http.StatusNotFound || out["error"] != "not-found" {
 		t.Errorf("an addon without the block: %d %v", st, out)
 	}
 	st, out, raw = do(t, srv, "PUT", "/api/system/v1/backup/addons/history", `{"enabled":true}`, admin)

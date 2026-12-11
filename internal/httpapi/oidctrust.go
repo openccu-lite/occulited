@@ -82,7 +82,7 @@ func trustError(w http.ResponseWriter, err error) {
 	case errors.Is(err, trust.ErrNotYetValid):
 		code = "not_yet_valid"
 	case errors.Is(err, trust.ErrUnknown):
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 		return
 	}
 	if code == "" {

@@ -47,7 +47,7 @@ func (a *SystemAPI) trustReady(w http.ResponseWriter) bool {
 func trustStoreError(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, trust.ErrStore):
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 	case errors.Is(err, trust.ErrReadOnly):
 		writeJSON(w, http.StatusNotImplemented, apiError{Error: "read_only", Message: err.Error()})
 	case errors.Is(err, trust.ErrSame), errors.Is(err, trust.ErrNoRemove):

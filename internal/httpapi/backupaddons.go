@@ -61,7 +61,7 @@ func (a *SystemAPI) backupAddonPut(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := a.BackupHooks.SetEnabled(id, *body.Enabled); err != nil {
 		if errors.Is(err, system.ErrNoBackupBlock) {
-			writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "the addon " + id + " declares no backup block"})
+			writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "the addon " + id + " declares no backup block"})
 			return
 		}
 		writeJSON(w, http.StatusInternalServerError, apiError{Error: "config", Message: err.Error()})

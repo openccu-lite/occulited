@@ -164,6 +164,19 @@ func TestGroupsRoutes(t *testing.T) {
 	if st, _ := warnCall(t, mux, "PUT", p+"/1", `{"name":"\n"}`, "admin", auth.RoleAdmin); st != 422 {
 		t.Errorf("a bad name: %d", st)
 	}
+	// a group keeps its type: its own is taken, another refused before hmipserver is asked to save
+	if st, _ := warnCall(t, mux, "PUT", p+"/1", `{"type":"HomeMatic.heating"}`, "admin", auth.RoleAdmin); st != 200 {
+		t.Errorf("the group's own type: %d", st)
+	}
+	calls = len(f.Calls)
+	if st, out := warnCall(t, mux, "PUT", p+"/1", `{"type":"hmip.heating.group"}`, "admin", auth.RoleAdmin); st != 422 || out["error"] != "invalid" || !strings.Contains(out["message"].(string), "keeps its type") {
+		t.Errorf("another type: %d %v", st, out)
+	}
+	for _, c := range f.Calls[calls:] {
+		if strings.HasPrefix(c, "save ") {
+			t.Errorf("a refused type change reached hmipserver's save: %s", c)
+		}
+	}
 	// delete: the former members' flag off, the object gone
 	st, out = warnCall(t, mux, "DELETE", p+"/1", "", "admin", auth.RoleAdmin)
 	if st != 200 || out["deleted"] != float64(1) || len(out["former_members"].([]any)) != 1 {

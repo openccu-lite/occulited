@@ -418,7 +418,7 @@ func (a *SystemAPI) restoreDecrypt(w http.ResponseWriter, r *http.Request) {
 	}
 	path := filepath.Join(string(a.Root), system.BackupDir, body.File)
 	if _, err := os.Stat(path); err != nil {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "upload not found - check it again"})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "upload not found - check it again"})
 		return
 	}
 	sec, err := backupcrypt.ParseSecret(body.RecoveryKey)

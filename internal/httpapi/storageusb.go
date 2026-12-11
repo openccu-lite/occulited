@@ -191,7 +191,7 @@ func (a *SystemAPI) usbDiskFor(w http.ResponseWriter, r *http.Request) (system.U
 			return d, h, true
 		}
 	}
-	writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "no USB stick " + name})
+	writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "no USB stick " + name})
 	return system.USBDisk{}, nil, false
 }
 

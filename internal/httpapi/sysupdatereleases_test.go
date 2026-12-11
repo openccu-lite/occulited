@@ -57,7 +57,7 @@ func TestSystemUpdateReleases(t *testing.T) {
 	if st, _, _ := do(t, srv, "GET", "/api/system/v1/system-update/releases?channel=nightly", "", nil); st != 400 {
 		t.Errorf("unknown channel: %d", st)
 	}
-	if st, out, _ := do(t, srv, "POST", "/api/system/v1/system-update/download", `{"version":"1.0.0-dev.7"}`, nil); st != 404 || out["error"] != "not_found" {
+	if st, out, _ := do(t, srv, "POST", "/api/system/v1/system-update/download", `{"version":"1.0.0-dev.7"}`, nil); st != 404 || out["error"] != "not-found" {
 		t.Errorf("unknown version: %d %v", st, out)
 	}
 	st, out, _ = do(t, srv, "POST", "/api/system/v1/system-update/download", `{"version":"1.0.0-dev.41"}`, nil)

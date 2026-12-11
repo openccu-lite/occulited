@@ -1149,7 +1149,7 @@ func (a *SystemAPI) reinstallDismiss(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if found == nil {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "no such addon"})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "no such addon"})
 		return
 	}
 	a.MarkPayloadMissing(list)
@@ -1691,7 +1691,7 @@ func (a *SystemAPI) networkFinish(w http.ResponseWriter, r *http.Request, confir
 		err = a.NetTx.Revert(r.Context(), body.Token)
 	}
 	if errors.Is(err, system.ErrNoTx) {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 		return
 	}
 	if err != nil {
@@ -2742,7 +2742,7 @@ func (a *SystemAPI) restoreApply(w http.ResponseWriter, r *http.Request) {
 	}
 	path := filepath.Join(string(a.Root), system.BackupDir, body.File)
 	if _, err := os.Stat(path); err != nil {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "upload not found - check it again"})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "upload not found - check it again"})
 		return
 	}
 	// occulited task 142 (D-125): a restore is for an openccu-lite backup. An (Open)CCU or CCU3
@@ -3457,7 +3457,7 @@ func (a *SystemAPI) systemUpdateDownload(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if errors.Is(err, sysupdate.ErrNoSuchVersion) {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 		return
 	}
 	if errors.Is(err, sysupdate.ErrDownloadCancelled) {

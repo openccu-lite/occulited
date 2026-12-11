@@ -139,7 +139,7 @@ func (a *SystemAPI) ipv6Finish(w http.ResponseWriter, r *http.Request, confirm b
 		err = a.IPv6.Revert(r.Context(), body.Token)
 	}
 	if errors.Is(err, system.ErrNoIPv6Tx) {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "no such pending IPv6 change: it was confirmed, reverted or rolled back already"})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "no such pending IPv6 change: it was confirmed, reverted or rolled back already"})
 		return
 	}
 	if err != nil {

@@ -266,13 +266,13 @@ func (a *SystemAPI) locationDirs(w http.ResponseWriter, r *http.Request) {
 	case kind == location.KindUSB && name != "":
 		s, ok := a.Root.USBStickByLabel(name)
 		if !ok {
-			writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "the USB stick " + name + " is not plugged in"})
+			writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "the USB stick " + name + " is not plugged in"})
 			return
 		}
 		root = a.Root.Path(s.Mount)
 	case kind == location.KindShare && name != "" && a.Shares != nil:
 		if _, ok, _ := a.Shares.Store.Get(name); !ok {
-			writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "no share " + name})
+			writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "no share " + name})
 			return
 		}
 		root = a.Root.Path(location.SharePath(name, ""))

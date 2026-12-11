@@ -48,7 +48,7 @@ func (a *SystemAPI) targetsReady(w http.ResponseWriter) bool {
 func writeTargetErr(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, backuptarget.ErrNotFound):
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 	case errors.Is(err, backuptarget.ErrInvalid):
 		writeJSON(w, http.StatusBadRequest, apiError{Error: "invalid", Message: err.Error()})
 	case errors.Is(err, backuptarget.ErrNotMount):

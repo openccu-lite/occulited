@@ -36,7 +36,7 @@ func (a *SystemAPI) sharesReady(w http.ResponseWriter) bool {
 func writeShareErr(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, shares.ErrNotFound):
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 	case errors.Is(err, shares.ErrInvalid):
 		writeJSON(w, http.StatusBadRequest, apiError{Error: "invalid", Message: err.Error()})
 	case errors.Is(err, shares.ErrInUse):

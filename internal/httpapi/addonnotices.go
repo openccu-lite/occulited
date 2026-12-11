@@ -124,7 +124,7 @@ func (a *SystemAPI) addonNoticeDelete(w http.ResponseWriter, r *http.Request) {
 	err := a.AddonNotices.Delete(addon, r.PathValue("id"))
 	switch {
 	case errors.Is(err, warnings.ErrNoSuchNotice):
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 		return
 	case err != nil:
 		writeErr(w, err)

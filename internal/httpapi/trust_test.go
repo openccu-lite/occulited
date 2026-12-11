@@ -184,7 +184,7 @@ func TestTrustRoutes(t *testing.T) {
 	if st, out := warnCall(t, mux, "POST", "/api/system/v1/trust/acme", body(map[string]string{"pem": "x"}), "admin", auth.RoleAdmin); st != 422 || out["error"] != "no_certificate" {
 		t.Errorf("no certificate: %d %v", st, out)
 	}
-	if st, out := warnCall(t, mux, "POST", "/api/system/v1/trust/nope", body(map[string]string{"pem": string(ca["C"])}), "admin", auth.RoleAdmin); st != 404 || out["error"] != "not_found" {
+	if st, out := warnCall(t, mux, "POST", "/api/system/v1/trust/nope", body(map[string]string{"pem": string(ca["C"])}), "admin", auth.RoleAdmin); st != 404 || out["error"] != "not-found" {
 		t.Errorf("unknown store: %d %v", st, out)
 	}
 	// copy B from the system store into occulited's

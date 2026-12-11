@@ -450,6 +450,11 @@ func (a *SystemAPI) groupsUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	if b.Type == "" {
 		b.Type = ev.Type
+	} else if b.Type != ev.Type {
+		// the WebUI never changed a group's type, and the read-back after a failed save
+		// compares name, members and "operate as group only" only: a new type is a new group
+		writeJSON(w, http.StatusUnprocessableEntity, apiError{Error: "invalid", Message: "type: a group keeps its type (" + ev.Type + "); create a new group for another"})
+		return
 	}
 	if b.Members == nil {
 		for _, m := range ev.Assigned {
@@ -811,7 +816,7 @@ func loopbackOnly(r *http.Request) bool {
 	return ip != nil && ip.IsLoopback()
 }
 
-// GroupsScopes documents the routes' scopes: reads system:read, changes system:write.
+// GroupsScopes documents the routes' scopes: reads system:read, changes rpc:configure or system:write.
 var _ = auth.ScopeSystemWrite
 
 // ---- B-102: the heal at start ----------------------------------------------------------------

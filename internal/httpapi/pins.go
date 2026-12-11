@@ -32,7 +32,7 @@ func (a *SystemAPI) registerPins(mux *http.ServeMux, p string) {
 func pinError(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, trust.ErrPinPurpose):
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 	case errors.Is(err, trust.ErrPinMode), errors.Is(err, trust.ErrPinSPKI):
 		writeJSON(w, http.StatusUnprocessableEntity, apiError{Error: "invalid", Message: err.Error()})
 	case errors.Is(err, trust.ErrPinPresent):

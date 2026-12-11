@@ -1476,7 +1476,7 @@ func (a *AuthAPI) createToken(w http.ResponseWriter, r *http.Request) {
 
 func (a *AuthAPI) deleteToken(w http.ResponseWriter, r *http.Request) {
 	if err := a.Store.DeleteToken(r.PathValue("name")); err != nil {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 		return
 	}
 	writeJSON(w, 200, map[string]any{"ok": true})

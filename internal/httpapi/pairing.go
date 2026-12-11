@@ -72,7 +72,7 @@ func pairingError(w http.ResponseWriter, err error) {
 	case errors.Is(err, pairing.ErrInvalid), errors.Is(err, auth.ErrBadScope):
 		writeJSON(w, http.StatusUnprocessableEntity, apiError{Error: "invalid", Message: err.Error()})
 	case errors.Is(err, pairing.ErrUnknown):
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 	case errors.Is(err, pairing.ErrPoll):
 		writeJSON(w, http.StatusForbidden, apiError{Error: "forbidden", Message: err.Error()})
 	case errors.Is(err, pairing.ErrWrongCode):
@@ -306,7 +306,7 @@ func (a *AuthAPI) patchToken(w http.ResponseWriter, r *http.Request) {
 	t, err := a.Store.UpdateToken(r.PathValue("name"), b.Label, b.Scopes)
 	switch {
 	case errors.Is(err, auth.ErrUnknownToken):
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: err.Error()})
 	case errors.Is(err, auth.ErrWiden), errors.Is(err, auth.ErrBadScope):
 		writeJSON(w, http.StatusUnprocessableEntity, apiError{Error: "invalid", Message: err.Error()})
 	case err != nil:
@@ -327,7 +327,7 @@ func (a *AuthAPI) rotateToken(w http.ResponseWriter, r *http.Request) {
 	name := strings.TrimPrefix(sess.ID, auth.TokenSessionPrefix)
 	secret, err := a.Store.RotateToken(name, time.Minute)
 	if err != nil {
-		writeJSON(w, http.StatusNotFound, apiError{Error: "not_found", Message: "only a stored token rotates: " + err.Error()})
+		writeJSON(w, http.StatusNotFound, apiError{Error: "not-found", Message: "only a stored token rotates: " + err.Error()})
 		return
 	}
 	withCaller(r, a.pairLog()).Info("auth: token rotated", "token", name)
