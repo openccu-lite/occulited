@@ -1,7 +1,7 @@
 <script lang="ts">
     /*
      * occulited B-84 (the maintainer, 2026-10-20: "never automatic"): the names in the metadata of
-     * interfaces this system does not list right now (InterfacesList.xml) - an addon that is not
+     * interfaces this system does not list right now (its interface list) - an addon that is not
      * installed (CUxD), or a radio module that did not answer at the last start. Nothing removes
      * them at start any more (beta.10 had, and lost every HmIP name of a system whose stick missed
      * one boot); this panel under Control's unassigned channels lists them per interface with the

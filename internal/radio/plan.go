@@ -499,8 +499,9 @@ func MakePlan(in Inputs) Plan {
 
 	// InterfacesList.xml (S49): the template's entries (re-copied, so foreign entries are lost as
 	// on OpenCCU, D-97), HmIP-RF without an HmIP module and BidCos-RF without a BidCos module or
-	// LAN gateway removed; a BidCos-Wired entry exactly when hs485d runs (deviation 12, D-96:
-	// upstream on lite never wrote one, the CCU WebUI's wired page did)
+	// LAN gateway removed. Nothing else (D-128): hmipserver is the file's only reader and calls
+	// every entry but VirtualDevices as a BidCos interface, so BidCos-Wired and the addons'
+	// interfaces are occulited's own list (system.Root.Interfaces), never the file's
 	p.Interfaces = TemplateInterfaces(in.TemplateInterfacesList)
 	if p.HmIP == nil {
 		p.Interfaces = removeInterface(p.Interfaces, "HmIP-RF")
@@ -508,19 +509,7 @@ func MakePlan(in Inputs) Plan {
 	if p.HmRF == nil && !(in.RFDConfExists && gatewayRe.MatchString(in.RFDConf)) {
 		p.Interfaces = removeInterface(p.Interfaces, "BidCos-RF")
 	}
-	switch {
-	case p.HS485D.Run && !hasInterface(p.Interfaces, "BidCos-Wired"):
-		p.Interfaces = append(p.Interfaces, BidCosWired)
-	case !p.HS485D.Run:
-		p.Interfaces = removeInterface(p.Interfaces, "BidCos-Wired")
-	}
-	// occulited task 169: the interfaces addons provide, as occulited listed them last; a name the
-	// list has already is the system's own and stays
-	for _, a := range in.AddonInterfaces {
-		if !hasInterface(p.Interfaces, a.Name) {
-			p.Interfaces = append(p.Interfaces, a)
-		}
-	}
+	p.Interfaces = removeInterface(p.Interfaces, BidCosWired.Name)
 	return p
 }
 

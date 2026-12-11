@@ -50,7 +50,7 @@ func (a *SystemAPI) radioSubscriberRemove(w http.ResponseWriter, r *http.Request
 		}
 	}
 	if !known {
-		writeJSON(w, http.StatusUnprocessableEntity, apiError{Error: "unknown-interface", Message: "no such interface in InterfacesList.xml"})
+		writeJSON(w, http.StatusUnprocessableEntity, apiError{Error: "unknown-interface", Message: "no such interface in the system's interface list"})
 		return
 	}
 	if !a.Root.HasSubscriber(body.Interface, body.ID, body.URL) {

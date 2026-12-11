@@ -128,8 +128,9 @@ func (a *SystemAPI) groupsList(w http.ResponseWriter, r *http.Request) {
 // TypeTimeout bounds one group type's suitableGroupMembers in GET /groups/types (occulited
 // B-228). hmipserver answers it in well under a second (1.1 s cold on a Pi 3, 85 ms warm; 5.3 s
 // cold on a Pi 4 that asks an addon's interface for 129 devices' links); for HomeMatic.heating it
-// asks every BidCos-style interface in InterfacesList.xml for its links, and an addon's interface
-// that does not know getLinks - or is down - makes its worker die: that type is never answered.
+// asks every BidCos-style interface in InterfacesList.xml for its links, and one that does not know
+// getLinks - or is down - makes its worker die: that type is never answered. That was an addon's
+// interface while they were in the file (D-128 keeps them out); the bound stays for the radios.
 const TypeTimeout = 15 * time.Second
 
 // typeFailFor is how long a type that got no answer is answered with its error at once, before
@@ -205,7 +206,7 @@ func (g *GroupsAPI) suitable(ctx context.Context, typeID string) (assignable, le
 	defer cancel()
 	assignable, leftover, err = g.Client.SuitableMembers(tctx, typeID)
 	if err != nil && ctx.Err() == nil && errors.Is(tctx.Err(), context.DeadlineExceeded) {
-		err = fmt.Errorf("%w within %s (%s): hmipserver asks every BidCos interface in InterfacesList.xml for its links, and an addon's interface that does not answer getLinks stops it", errTypeTimeout, limit, typeID)
+		err = fmt.Errorf("%w within %s (%s): hmipserver asks every BidCos interface in InterfacesList.xml for its links, and one that does not answer getLinks stops it", errTypeTimeout, limit, typeID)
 		g.log().Warn("groups: hmipserver gave no answer for a group type", "type", typeID, "limit", limit)
 		g.mu.Lock()
 		if g.typeFailed == nil {

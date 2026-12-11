@@ -604,7 +604,7 @@ func ChangeKey(ctx context.Context, ifs []Interface, key string) error {
 			return ctx.Err()
 		}
 	}
-	return errors.New("no BidCos-RF interface in InterfacesList.xml")
+	return errors.New("no BidCos-RF interface in the system's interface list")
 }
 
 // Init makes the XML-RPC init(url, id) call on one interface process, named as in
@@ -629,7 +629,7 @@ func Init(ctx context.Context, ifs []Interface, name, url, id string) error {
 			return ctx.Err()
 		}
 	}
-	return fmt.Errorf("no %s interface in InterfacesList.xml", name)
+	return fmt.Errorf("no %s interface in the system's interface list", name)
 }
 
 // SetLogLevel sends the numeric level (1 debug, 2 info, 4 warning, 5 error) to one interface
@@ -653,7 +653,7 @@ func SetLogLevel(ctx context.Context, ifs []Interface, name string, level int) e
 			return ctx.Err()
 		}
 	}
-	return fmt.Errorf("no %s interface in InterfacesList.xml", name)
+	return fmt.Errorf("no %s interface in the system's interface list", name)
 }
 
 // DeviceState is one device's UNREACH as Reachability reads it.
@@ -930,5 +930,5 @@ func InstallFirmware(ctx context.Context, ifs []Interface, name, address string,
 		q := xmlrpc.Q(v)
 		return q.Bool(), false, nil
 	}
-	return false, false, fmt.Errorf("no %s interface in InterfacesList.xml", name)
+	return false, false, fmt.Errorf("no %s interface in the system's interface list", name)
 }

@@ -1083,3 +1083,39 @@ func TestAnInterfaceThatRefusedIsRegisteredSoonAfterItsFix(t *testing.T) {
 		t.Fatalf("%d ticks asked for", len(s.kick))
 	}
 }
+
+// D-128: with List set the subscriber follows occulited's own interface list instead of a file -
+// an entry the list gains is registered at a tick, one it loses is dropped, and an unchanged
+// list does not churn the set.
+func TestFollowsTheOwnList(t *testing.T) {
+	rfd := newFakeDaemon(t)
+	var mu sync.Mutex
+	list := []Entry{{Name: "BidCos-RF", URL: rfd.url()}}
+	calls := 0
+	s, _ := startSub(t, Config{List: func() []Entry {
+		mu.Lock()
+		defer mu.Unlock()
+		calls++
+		return append([]Entry(nil), list...)
+	}})
+	waitRegistered(t, s, "BidCos-RF")
+	wired := newFakeDaemon(t)
+	mu.Lock()
+	list = append(list, Entry{Name: "BidCos-Wired", URL: wired.url()})
+	mu.Unlock()
+	waitRegistered(t, s, "BidCos-Wired")
+	mu.Lock()
+	list = list[:1]
+	mu.Unlock()
+	waitFor(t, "BidCos-Wired dropped", func() bool {
+		st := s.Status()
+		return len(st) == 1 && st[0].Name == "BidCos-RF"
+	})
+	mu.Lock()
+	before := calls
+	mu.Unlock()
+	waitFor(t, "more ticks", func() bool { mu.Lock(); defer mu.Unlock(); return calls > before+2 })
+	if st := s.Status(); len(st) != 1 || !st[0].Registered {
+		t.Fatalf("an unchanged list changed the set: %+v", st)
+	}
+}

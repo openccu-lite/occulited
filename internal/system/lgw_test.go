@@ -222,9 +222,10 @@ func TestLANGatewaysKeepTheUSBAdapter(t *testing.T) {
 	}
 }
 
-// B-166: InterfacesList.xml follows hs485d.conf while the system runs, as the marker does - the
-// last wired gateway removed takes BidCos-Wired out, the first one puts it in, the other entries
-// stay byte for byte, and a system without the file gets none.
+// B-166, D-128: BidCos-Wired follows hs485d.conf while the system runs - in the system's own list
+// (by hs485d's marker), never in InterfacesList.xml: the first wired gateway lists it, the last one
+// takes it away; an old entry in the file is taken out at the next write, the other entries stay
+// byte for byte; a system without the file gets none.
 func TestWiredGatewayKeepsInterfacesList(t *testing.T) {
 	const head = "<?xml version=\"1.0\" encoding=\"utf-8\" ?> \n<interfaces v=\"1.0\">\n" +
 		"\t<ipc>\n\t \t<name>BidCos-RF</name>\n\t \t<url>xmlrpc_bin://127.0.0.1:32001</url> \n\t \t<info>BidCos-RF</info> \n\t</ipc>\n" +
@@ -232,25 +233,28 @@ func TestWiredGatewayKeepsInterfacesList(t *testing.T) {
 		"\t<ipc>\n\t \t<name>HmIP-RF</name>\n\t \t<url>xmlrpc://127.0.0.1:32010</url>\n\t \t<info>HmIP-RF</info>\n\t</ipc>\n"
 	const wired = "\t<ipc>\n\t \t<name>BidCos-Wired</name>\n\t \t<url>xmlrpc_bin://127.0.0.1:32000</url> \n\t \t<info>BidCos-Wired</info> \n\t</ipc>\n"
 	const without, with = head + "</interfaces>\n", head + wired + "</interfaces>\n"
-	r := rootWith(t, map[string]string{"etc/config/InterfacesList.xml": without})
+	r := rootWith(t, map[string]string{"etc/config/InterfacesList.xml": with})
 	list := r.join("/etc/config/InterfacesList.xml")
 	read := func() string { b, _ := os.ReadFile(list); return string(b) }
+	names := func() string {
+		var n []string
+		for _, i := range r.Interfaces() {
+			n = append(n, i.Name)
+		}
+		return strings.Join(n, " ")
+	}
 
 	if _, err := r.WriteLANGateways(GatewayWired, []LANGatewaySpec{{Type: "HMWLGW", Serial: "LEQ9000004", Key: "k1"}}); err != nil {
 		t.Fatal(err)
 	}
-	if got := read(); got != with {
-		t.Fatalf("after the first wired gateway:\n%q\nwant\n%q", got, with)
-	}
-	// a second write with a gateway leaves the file as it is
-	if _, err := r.WriteLANGateways(GatewayWired, []LANGatewaySpec{{Type: "HMWLGW", Serial: "LEQ9000004"}}); err != nil || read() != with {
-		t.Fatalf("a second write: %v\n%q", err, read())
+	if got := read(); got != without || names() != "BidCos-RF VirtualDevices HmIP-RF BidCos-Wired" {
+		t.Fatalf("after the first wired gateway: %s\n%q", names(), got)
 	}
 	if _, err := r.WriteLANGateways(GatewayWired, nil); err != nil {
 		t.Fatal(err)
 	}
-	if got := read(); got != without {
-		t.Fatalf("after the last wired gateway went:\n%q\nwant\n%q", got, without)
+	if got := read(); got != without || names() != "BidCos-RF VirtualDevices HmIP-RF" {
+		t.Fatalf("after the last wired gateway went: %s\n%q", names(), got)
 	}
 	// the rf class never touches it
 	_ = os.WriteFile(r.join("/etc/config/rfd.conf"), []byte(rfdConf), 0o600)

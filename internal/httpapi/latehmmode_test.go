@@ -82,9 +82,11 @@ func TestRadioFollowsLateHMMode(t *testing.T) {
 		t.Errorf("status after the detection: %v", m)
 	}
 
-	// occu-init-hs485d rewrites the list (HmIP and wired now), and a second detection - a flash,
-	// a module plugged in - rewrites /var/hm_mode: both show at once
-	write(ifList, "<interfaces>"+ipc("BidCos-RF", "xmlrpc_bin://127.0.0.1:32001")+ipc("HmIP-RF", "xmlrpc://127.0.0.1:32010")+ipc("BidCos-Wired", "xmlrpc_bin://127.0.0.1:32000")+"</interfaces>")
+	// occu-init-hs485d rewrites the list (HmIP now) and hs485d is switched on (its marker: D-128
+	// keeps BidCos-Wired out of the file), and a second detection - a flash, a module plugged in -
+	// rewrites /var/hm_mode: all show at once
+	write(ifList, "<interfaces>"+ipc("BidCos-RF", "xmlrpc_bin://127.0.0.1:32001")+ipc("HmIP-RF", "xmlrpc://127.0.0.1:32010")+"</interfaces>")
+	write(filepath.Join(string(r), "run/occulite/radio/hs485d.enabled"), "")
 	write(hmMode, "HM_MODE='HmIP-RFUSB'\nHM_HMIP_DEV='HMIP-RFUSB'\n")
 	out = radio()
 	if n := names(out); len(n) != 3 || n[1] != "HmIP-RF" || n[2] != "BidCos-Wired" {

@@ -259,7 +259,7 @@ func (r Root) ReadRadio() Radio {
 			rad.LEDs[strings.ToLower(strings.TrimPrefix(k, "HM_LED_"))] = v
 		}
 	}
-	rad.Interfaces = parseInterfacesList(readFile(r.join("/etc/config/InterfacesList.xml")))
+	rad.Interfaces = r.Interfaces() // D-128: the system's own list, not InterfacesList.xml
 	for i := range rad.Interfaces {
 		rad.Interfaces[i].Subscribers = r.InterfaceSubscribers(rad.Interfaces[i].Name)
 	}

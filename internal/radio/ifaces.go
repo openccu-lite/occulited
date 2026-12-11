@@ -12,9 +12,9 @@ type Interface struct {
 	Info string `json:"info"`
 }
 
-// BidCosWired is the entry hs485d gets where a wired interface is configured: the template has
-// none (D-96), so the plan appends it at boot, and the Interfaces page's write of the wired
-// gateways adds or removes it while the system runs (B-166).
+// BidCosWired is hs485d's interface where a wired interface is configured. It is never in
+// InterfacesList.xml (D-128): occulited lists it itself (system.Root.Interfaces) while hs485d
+// runs.
 var BidCosWired = Interface{Name: "BidCos-Wired", URL: "xmlrpc_bin://127.0.0.1:32000", Info: "BidCos-Wired"}
 
 var (
@@ -60,15 +60,6 @@ func removeInterface(list []Interface, name string) []Interface {
 		}
 	}
 	return out
-}
-
-func hasInterface(list []Interface, name string) bool {
-	for _, i := range list {
-		if i.Name == name {
-			return true
-		}
-	}
-	return false
 }
 
 // RenderInterfaces writes the file as upstream's S49hs485d left it: the template's own bytes,

@@ -60,9 +60,10 @@ var handlerFiles = map[string]string{
 	"VirtualDevices": "/var/HMSERVER.handlers",
 }
 
-// InterfaceURL is the URL InterfacesList.xml gives the interface of that name, "" when it has none.
+// InterfaceURL is the URL the system's interface list gives the interface of that name (D-128:
+// Root.Interfaces), "" when it has none.
 func (r Root) InterfaceURL(name string) string {
-	for _, i := range parseInterfacesList(readFile(r.join("/etc/config/InterfacesList.xml"))) {
+	for _, i := range r.Interfaces() {
 		if i.Name == name {
 			return i.URL
 		}
@@ -71,12 +72,12 @@ func (r Root) InterfaceURL(name string) string {
 }
 
 // InterfacePorts are the ports of the system's interface processes (openccu-lite B-228): every
-// InterfacesList.xml entry's, and the classic ports with their loopback backends whether or not
+// entry's of the system's interface list (Root.Interfaces), and the classic ports with their loopback backends whether or not
 // they are switched on. A daemon's connection to one of them is interface process to interface
 // process, never a callback listener. Sorted, each once.
 func (r Root) InterfacePorts() []uint16 {
 	seen := map[uint16]bool{}
-	for _, i := range parseInterfacesList(readFile(r.join("/etc/config/InterfacesList.xml"))) {
+	for _, i := range r.Interfaces() {
 		if p := urlPort(i.URL); p > 0 && p < 65536 {
 			seen[uint16(p)] = true
 		}

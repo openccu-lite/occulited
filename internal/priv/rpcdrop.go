@@ -67,16 +67,29 @@ type rpcDropEnv struct {
 	shut       func(ctx context.Context, pid, fd int) error
 }
 
-var interfaceURL = regexp.MustCompile(`<url>\s*([^<\s]+)\s*</url>`)
+var (
+	interfaceURL = regexp.MustCompile(`<url>\s*([^<\s]+)\s*</url>`)
+	recordURL    = regexp.MustCompile(`"url"\s*:\s*"([^"\s]+)"`)
+)
 
-// interfacePorts are the ports of InterfacesList.xml's entries on the loopback.
+// interfacePorts are the ports of the system's interface processes on the loopback: the entries of
+// InterfacesList.xml, of the addons' interfaces' record (addon-interfaces.json) and hs485d's while
+// its marker is there - the system's own list (D-128: the file holds only the radios hmipserver
+// reaches; occulited lists BidCos-Wired and the addons' interfaces itself).
 func interfacePorts(root string) map[int]bool {
 	b, err := os.ReadFile(filepath.Join(root, "etc/config/InterfacesList.xml"))
 	if err != nil {
 		return nil
 	}
+	urls := interfaceURL.FindAllStringSubmatch(string(b), -1)
+	if rec, err := os.ReadFile(filepath.Join(root, "etc/config/addon-interfaces.json")); err == nil {
+		urls = append(urls, recordURL.FindAllStringSubmatch(string(rec), -1)...)
+	}
+	if _, err := os.Stat(filepath.Join(root, "run/occulite/radio/hs485d.enabled")); err == nil {
+		urls = append(urls, []string{"", "xmlrpc_bin://127.0.0.1:32000"})
+	}
 	out := map[int]bool{}
-	for _, m := range interfaceURL.FindAllStringSubmatch(string(b), -1) {
+	for _, m := range urls {
 		_, rest, ok := strings.Cut(m[1], "://")
 		if !ok {
 			continue
@@ -94,7 +107,7 @@ func interfacePorts(root string) map[int]bool {
 // dropRPC ends the connections and answers how many it ended.
 func dropRPC(ctx context.Context, env rpcDropEnv, port int, remote string) (int, error) {
 	if !interfacePorts(env.root)[port] {
-		return 0, fmt.Errorf("port %d is not an interface process of InterfacesList.xml", port)
+		return 0, fmt.Errorf("port %d is not an interface process of the system", port)
 	}
 	want, err := netip.ParseAddrPort(remote)
 	if err != nil {

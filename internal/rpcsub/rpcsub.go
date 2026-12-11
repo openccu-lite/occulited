@@ -70,8 +70,12 @@ const CallbackPath = "/cb/"
 
 // Config is what New takes; the zero value of everything but Log is the default.
 type Config struct {
-	Listen     string
+	Listen string
+	// Interfaces is the interface list file, read whenever it changes; List, when set, is asked
+	// instead at every watch tick (D-128: occulited's own list - InterfacesList.xml holds only the
+	// radios hmipserver reaches, BidCos-Wired and the addons' interfaces are occulited's).
 	Interfaces string
+	List       func() []Entry
 	// PingAfter is the silence after which an interface is pinged; PingTimeout how long the
 	// answer may take before the registration is made afresh.
 	PingAfter   time.Duration
@@ -342,9 +346,29 @@ func (s *Subscriber) Run(ctx context.Context) error {
 func (s *Subscriber) watch(ctx context.Context) {
 	var lastMod time.Time
 	var lastSize int64
+	var lastList string
 	t := time.NewTicker(s.cfg.Watch)
 	defer t.Stop()
 	for {
+		if s.cfg.List != nil {
+			entries := s.cfg.List()
+			var b strings.Builder
+			for _, e := range entries {
+				b.WriteString(e.Name + "\x00" + e.URL + "\x00" + e.Info + "\n")
+			}
+			if b.String() != lastList || lastMod.IsZero() {
+				lastList, lastMod = b.String(), time.Unix(1, 0)
+				s.Set(entries)
+			}
+			s.tick(ctx)
+			select {
+			case <-ctx.Done():
+				return
+			case <-t.C:
+			case <-s.kick:
+			}
+			continue
+		}
 		st, err := os.Stat(s.cfg.Interfaces)
 		if err == nil && (!st.ModTime().Equal(lastMod) || st.Size() != lastSize) {
 			lastMod, lastSize = st.ModTime(), st.Size()

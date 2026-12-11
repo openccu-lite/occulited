@@ -10,8 +10,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-
-	"github.com/hobbyquaker/occulited/internal/radio"
 )
 
 // LAN gateways and the system security key, written the way the CCU WebUI wrote them
@@ -194,39 +192,13 @@ func (r Root) syncHS485DMarker() {
 	_ = remove(r.join(HS485DEnabledMarker))
 }
 
-// syncWiredInterface keeps InterfacesList.xml's BidCos-Wired entry with hs485d.conf, as the
-// marker above (B-166): the boot's radio run lists it exactly when hs485d runs, and hs485d's
-// loader adds it when the daemon starts, but nothing took it away when the last wired gateway
-// went - clients kept calling 127.0.0.1:32000 with nothing behind it until the next boot. The
-// file is edited in place (radio.RenderInterfaces: the other entries byte for byte, the entry in
-// the plan's layout), not re-rendered from the template, which is the boot's business. No file
-// is left alone too: the next radio run writes it.
+// syncWiredInterface keeps BidCos-Wired out of InterfacesList.xml (D-128): occulited lists it
+// itself while hs485d's marker is there (Root.Interfaces), and the marker follows the wired
+// gateways (syncHS485DMarker). Before D-128 this added the entry with the first wired gateway and
+// took it away with the last (B-166); an entry left from then is removed here too.
 func (r Root) syncWiredInterface() error {
-	path := r.join("/etc/config/InterfacesList.xml")
-	text := readFile(path)
-	if text == "" {
-		return nil
-	}
-	wired := len(r.readInterfaceSections(GatewayWired.confPath())) > 0
-	list := radio.ParseInterfaces(text)
-	has := false
-	var without []radio.Interface
-	for _, i := range list {
-		if i.Name == radio.BidCosWired.Name {
-			has = true
-			continue
-		}
-		without = append(without, i)
-	}
-	switch {
-	case wired && !has:
-		list = append(list, radio.BidCosWired)
-	case !wired && has:
-		list = without
-	default:
-		return nil
-	}
-	return writeFileAtomic(path, []byte(radio.RenderInterfaces(text, list)), 0o644)
+	r.CleanInterfacesList()
+	return nil
 }
 
 // configHeader splits the file for a rewrite: the header (everything before the first active

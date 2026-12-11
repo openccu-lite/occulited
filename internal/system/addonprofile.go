@@ -167,12 +167,12 @@ func (a *SystemdAddons) syncProfilesAfterChange(adopt ...string) string {
 	results := syncAddonProfiles(a.Scripts.Root, a.Systemd.addonSwitchedOff, adopt...)
 	logProfiles(results)
 	out := profileOutput(results)
-	// occulited task 169: an addon's interface in InterfacesList.xml follows it the same way
+	// occulited task 169: an addon's interface in the system's interface list follows it the same way
 	for _, c := range a.Scripts.Root.SyncAddonInterfaces(a.Systemd.addonSwitchedOff) {
 		if c[0] == '+' {
-			out += "\n[system] rpc_interface: " + c[1:] + " listed in InterfacesList.xml (lite-rpc offers it)"
+			out += "\n[system] rpc_interface: " + c[1:] + " listed among the system's interfaces (lite-rpc offers it)"
 		} else {
-			out += "\n[system] rpc_interface: " + c[1:] + " removed from InterfacesList.xml"
+			out += "\n[system] rpc_interface: " + c[1:] + " removed from the system's interfaces"
 		}
 	}
 	return out

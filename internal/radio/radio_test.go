@@ -205,7 +205,8 @@ func TestPlanWiredAndLGWMode(t *testing.T) {
 	in := inputs(rpiRFMod("/dev/raw-uart"))
 	in.HS485DConf, in.HS485DConfExists = "Listen Port = 2000\n\n[Interface 0]\nType = HMWLGW\nSerial Number = LEQ0123456\n", true
 	p := MakePlan(in)
-	if !p.HS485D.Run || names(p.Interfaces) != "BidCos-RF,VirtualDevices,HmIP-RF,BidCos-Wired" {
+	// D-128: hs485d runs, and its interface is occulited's own list's, never the file's
+	if !p.HS485D.Run || names(p.Interfaces) != "BidCos-RF,VirtualDevices,HmIP-RF" {
 		t.Fatalf("wired: %+v %s", p.HS485D, names(p.Interfaces))
 	}
 	f := Render(in, p)
@@ -549,15 +550,9 @@ func TestDetectUSBAdapterAndFallback(t *testing.T) {
 	if !det.TTYFallback || len(det.Modules) != 2 || det.Modules[0].Node != "/dev/ttyAMA0" || !det.Modules[1].USBAdapter || det.Modules[1].Serial != "KEQ0123456" || !det.Found() {
 		t.Fatalf("%+v", det)
 	}
-	// occulited task 169: the addon interfaces' record beside InterfacesList.xml
-	_ = os.MkdirAll(filepath.Join(root, "etc/config"), 0o755)
-	_ = os.WriteFile(filepath.Join(root, "etc/config/addon-interfaces.json"), []byte(`{"interfaces":[{"name":"Logic","addon":"logic","url":"xmlrpc://127.0.0.1:39310"}]}`), 0o644)
 	in := Load(context.Background(), root, fp.run, det)
 	if in.Host != "" || in.Mode != "NORMAL" || in.RFDConfExists || in.Arch != "aarch64" {
 		t.Fatalf("%+v", in)
-	}
-	if len(in.AddonInterfaces) != 1 || in.AddonInterfaces[0].Name != "Logic" || in.AddonInterfaces[0].URL != "xmlrpc://127.0.0.1:39310" {
-		t.Fatalf("addon interfaces %+v", in.AddonInterfaces)
 	}
 }
 
@@ -589,17 +584,18 @@ func TestHMServerConfDiagramDirs(t *testing.T) {
 	}
 }
 
-// occulited task 169: the interfaces addons provide (addoniface.File) are appended after the
-// system's own; a name the list has already stays the system's; the rendered file has them.
-func TestPlanAddonInterfaces(t *testing.T) {
+// D-128: the file holds the template's radio entries only - an addon's interface or a
+// BidCos-Wired entry the template carried is left out of the rendered file.
+func TestPlanFileHoldsTheRadiosOnly(t *testing.T) {
 	in := inputs(rpiRFMod("/dev/raw-uart"))
-	in.AddonInterfaces = []Interface{{Name: "Logic", URL: "xmlrpc://127.0.0.1:39310", Info: "Logic"}, {Name: "HmIP-RF", URL: "xmlrpc://127.0.0.1:1", Info: "x"}}
+	in.TemplateInterfacesList = strings.Replace(in.TemplateInterfacesList, "</interfaces>",
+		"\t<ipc>\n\t\t<name>BidCos-Wired</name>\n\t\t<url>xmlrpc_bin://127.0.0.1:32000</url>\n\t\t<info>BidCos-Wired</info>\n\t</ipc>\n</interfaces>", 1)
+	in.HS485DConf, in.HS485DConfExists = "[Interface 0]\nType = HMWLGW\nSerial Number = LEQ0123456\n", true
 	p := MakePlan(in)
-	if names(p.Interfaces) != "BidCos-RF,VirtualDevices,HmIP-RF,Logic" {
+	if names(p.Interfaces) != "BidCos-RF,VirtualDevices,HmIP-RF" {
 		t.Fatalf("%s", names(p.Interfaces))
 	}
-	f := Render(in, p)
-	if got := ParseInterfaces(f.InterfacesList); len(got) != 4 || got[3].URL != "xmlrpc://127.0.0.1:39310" || got[2].URL != "xmlrpc://127.0.0.1:32010" {
-		t.Fatalf("%+v", got)
+	if got := names(ParseInterfaces(Render(in, p).InterfacesList)); got != "BidCos-RF,VirtualDevices,HmIP-RF" {
+		t.Fatalf("rendered: %s", got)
 	}
 }

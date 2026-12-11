@@ -156,7 +156,7 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["name", "port"],
-          "description": "the addon is an interface process of its own (occulited task 169; openccu-lite from 2.0.0-rc.1): it speaks the interface processes' XML-RPC on 127.0.0.1:<port><path>, and the system lists it in InterfacesList.xml under this name while the addon is installed and switched on, so lite-rpc offers it like the radios' interfaces",
+          "description": "the addon is an interface process of its own (occulited task 169; openccu-lite from 2.0.0-rc.1): it speaks the interface processes' XML-RPC on 127.0.0.1:<port><path>, and the system lists it under this name among its own interfaces (never in InterfacesList.xml) while the addon is installed and switched on, so lite-rpc offers it like the radios' interfaces",
           "properties": {
             "name": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{1,31}$", "not": {"enum": ["BidCos-RF", "BidCos-Wired", "HmIP-RF", "VirtualDevices", "CUxD", "ReGaHSS", "ReGa", "System", "CCU-Jack"]}},
             "port": {"type": "integer", "minimum": 1024, "maximum": 65535},

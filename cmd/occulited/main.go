@@ -650,6 +650,11 @@ func run(opts daemonOptions) error {
 	// occulited task 169: the interfaces addons provide, from the record, before the first poll;
 	// they are no radios - the radio health poll, the key change and the log levels leave them out
 	root.LoadAddonInterfaces()
+	// D-128 (task 244): an update from a system whose InterfacesList.xml listed BidCos-Wired or an
+	// addon's interface leaves neither in it - hmipserver calls every entry as a BidCos interface
+	if gone := root.CleanInterfacesList(); len(gone) > 0 {
+		log.Info("radio: taken out of InterfacesList.xml, the system lists them itself", "interfaces", strings.Join(gone, ", "))
+	}
 	radioIfs := func() []interfaces.Interface {
 		var list []struct{ Name, URL string }
 		for _, i := range root.ReadRadio().Interfaces {
@@ -802,7 +807,16 @@ func run(opts daemonOptions) error {
 	}
 	tracer := rpctrace.New(rpctrace.Options{Log: slog.New(traceHandler), Store: &traceStore{path: *cfgPath}})
 	// B-270: an init the daemon answered late but took (its handlers file says so) is a registration
-	rpcSub := rpcsub.New(rpcsub.Config{Listen: cfg.RPC.CallbackListen, Interfaces: filepath.Join(*rootDir, "etc/config/InterfacesList.xml"), Log: area("radio"), Trace: tracer, Enrich: devState.Enrich,
+	// D-128 (task 244): the subscriber reads the system's own interface list - InterfacesList.xml's
+	// radios, BidCos-Wired while hs485d runs, the addons' interfaces - never the file alone
+	ownList := func() []rpcsub.Entry {
+		var out []rpcsub.Entry
+		for _, i := range root.Interfaces() {
+			out = append(out, rpcsub.Entry{Name: i.Name, URL: i.URL, Info: i.Info})
+		}
+		return out
+	}
+	rpcSub := rpcsub.New(rpcsub.Config{Listen: cfg.RPC.CallbackListen, List: ownList, Log: area("radio"), Trace: tracer, Enrich: devState.Enrich,
 		Taken: system.Root(*rootDir).HoldsRegistration})
 	rpcSub.Attach(sampler, serviceMsgs, devState, firmwareBus{fw})
 	// occulited task 44: every device whose firmware state or transfer changed goes onto the bus as
@@ -2809,7 +2823,8 @@ func wifiCarrier(root string) bool {
 	return false
 }
 
-// listedInterfaces names the interfaces InterfacesList.xml lists now; none when no list was read.
+// listedInterfaces names the interfaces of the system's list now (D-128: Root.Interfaces); none when
+// InterfacesList.xml was not read.
 func listedInterfaces(root system.Root) []string {
 	var out []string
 	for _, i := range root.ReadRadio().Interfaces {
@@ -2818,7 +2833,7 @@ func listedInterfaces(root system.Root) []string {
 	return out
 }
 
-// knownInterface says whether InterfacesList.xml lists the interface; with no list (none read) every
+// knownInterface says whether the system's interface list has the interface; with no list (none read) every
 // interface is taken, so an import never drops names for want of the file (occulited B-84).
 func knownInterface(root system.Root, name string) bool {
 	ifs := root.ReadRadio().Interfaces

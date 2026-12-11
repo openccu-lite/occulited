@@ -37,18 +37,30 @@ func installInterfaceAddon(t *testing.T, root Root, id, name string, port int) {
 	}
 }
 
+// interfaceNames is the system's own interface list (D-128: Root.Interfaces).
 func interfaceNames(t *testing.T, root Root) string {
 	t.Helper()
 	var n []string
-	for _, i := range radio.ParseInterfaces(readFile(root.join(InterfacesListPath))) {
+	for _, i := range root.Interfaces() {
 		n = append(n, i.Name+"="+i.URL)
 	}
 	return strings.Join(n, " ")
 }
 
+// fileNames is InterfacesList.xml's entries.
+func fileNames(t *testing.T, root Root) string {
+	t.Helper()
+	var n []string
+	for _, i := range radio.ParseInterfaces(readFile(root.join(InterfacesListPath))) {
+		n = append(n, i.Name)
+	}
+	return strings.Join(n, " ")
+}
+
 // occulited task 169: an addon's interface is listed while the addon is installed and switched on,
-// follows a port change, goes when the addon is disabled, switched off or uninstalled; the other
-// entries stay byte for byte; a name the file has already is never taken over; the record follows.
+// follows a port change, goes when the addon is disabled, switched off or uninstalled; a name the
+// file has already is never taken over; the record follows. D-128 (task 244): it is the system's own
+// list's, and InterfacesList.xml never holds it - the file stays the template byte for byte.
 func TestSyncAddonInterfaces(t *testing.T) {
 	root := profileBox(t)
 	t.Cleanup(func() { addoniface.Set(nil) })
@@ -72,9 +84,8 @@ func TestSyncAddonInterfaces(t *testing.T) {
 	if got := sync(); got != "+Logic" {
 		t.Fatalf("install: %q", got)
 	}
-	text := readFile(root.join(InterfacesListPath))
-	if !strings.HasPrefix(text, strings.TrimSuffix(ifaceTemplate, "</interfaces>\n")) {
-		t.Fatalf("the other entries changed:\n%s", text)
+	if text := readFile(root.join(InterfacesListPath)); text != ifaceTemplate {
+		t.Fatalf("the file changed:\n%s", text)
 	}
 	if got := interfaceNames(t, root); got != "BidCos-RF=xmlrpc_bin://127.0.0.1:32001 HmIP-RF=xmlrpc://127.0.0.1:32010 Logic=xmlrpc://127.0.0.1:39310" {
 		t.Fatal(got)
@@ -94,7 +105,7 @@ func TestSyncAddonInterfaces(t *testing.T) {
 	if got := sync(); got != "-Logic +Logic" {
 		t.Fatalf("port: %q", got)
 	}
-	if got := interfaceNames(t, root); !strings.HasSuffix(got, "Logic=xmlrpc://127.0.0.1:39311") {
+	if got := interfaceNames(t, root); !strings.HasSuffix(got, "Logic=xmlrpc://127.0.0.1:39311") || fileNames(t, root) != "BidCos-RF HmIP-RF" {
 		t.Fatal(got)
 	}
 	// the Services page's switch, then Disable on the Addons page
@@ -158,6 +169,52 @@ func TestSyncAddonInterfaces(t *testing.T) {
 	root.LoadAddonInterfaces()
 	if !addoniface.Is("Logic") {
 		t.Fatal("not loaded from the record")
+	}
+}
+
+// D-128 (task 244): a system updated from one whose InterfacesList.xml listed an addon's interface
+// and BidCos-Wired (task 169's sync, hs485d's loader): the start and every sync take both out of
+// the file, the other entries byte for byte; the system's own list still has both.
+func TestInterfacesListCleanedOnUpdate(t *testing.T) {
+	root := profileBox(t)
+	t.Cleanup(func() { addoniface.Set(nil) })
+	_ = os.MkdirAll(root.join("/etc/config"), 0o755)
+	_ = os.MkdirAll(root.join("/run/occulite/radio"), 0o755)
+	old := strings.Replace(ifaceTemplate, "</interfaces>", "\t<ipc>\n\t \t<name>BidCos-Wired</name>\n\t \t<url>xmlrpc_bin://127.0.0.1:32000</url> \n\t \t<info>BidCos-Wired</info> \n\t</ipc>\n"+
+		"\t<ipc>\n\t \t<name>Logic</name>\n\t \t<url>xmlrpc://127.0.0.1:39310</url> \n\t \t<info>Logic</info> \n\t</ipc>\n</interfaces>", 1)
+	_ = os.WriteFile(root.join(InterfacesListPath), []byte(old), 0o644)
+	_ = os.WriteFile(root.join(addoniface.File), addoniface.Encode([]addoniface.Entry{{Name: "Logic", Addon: "logic", URL: "xmlrpc://127.0.0.1:39310"}}), 0o644)
+	_ = os.WriteFile(root.join(HS485DEnabledMarker), nil, 0o644)
+	installInterfaceAddon(t, root, "logic", "Logic", 39310)
+
+	// the start: the record loaded, the file cleaned
+	root.LoadAddonInterfaces()
+	if gone := strings.Join(root.CleanInterfacesList(), " "); gone != "BidCos-Wired Logic" {
+		t.Fatalf("cleaned %q", gone)
+	}
+	if readFile(root.join(InterfacesListPath)) != ifaceTemplate {
+		t.Fatalf("not the template:\n%s", readFile(root.join(InterfacesListPath)))
+	}
+	if got := interfaceNames(t, root); got != "BidCos-RF=xmlrpc_bin://127.0.0.1:32001 HmIP-RF=xmlrpc://127.0.0.1:32010 BidCos-Wired=xmlrpc_bin://127.0.0.1:32000 Logic=xmlrpc://127.0.0.1:39310" {
+		t.Fatalf("own list %s", got)
+	}
+	if got := root.CleanInterfacesList(); got != nil {
+		t.Fatalf("twice: %v", got)
+	}
+	// hs485d's loader writes its entry again (before it runs with -dw): the next sync takes it out
+	_ = os.WriteFile(root.join(InterfacesListPath), []byte(old), 0o644)
+	if got := strings.Join(root.SyncAddonInterfaces(nil), " "); got != "" || fileNames(t, root) != "BidCos-RF HmIP-RF" || !addoniface.Is("Logic") {
+		t.Fatalf("sync %q: file %s", got, fileNames(t, root))
+	}
+	// hs485d switched off: BidCos-Wired leaves the own list
+	_ = os.Remove(root.join(HS485DEnabledMarker))
+	if got := interfaceNames(t, root); strings.Contains(got, "Wired") {
+		t.Fatalf("own list %s", got)
+	}
+	// no file (before the boot's radio run): no list at all
+	_ = os.Remove(root.join(InterfacesListPath))
+	if got := root.Interfaces(); len(got) != 0 {
+		t.Fatalf("%+v", got)
 	}
 }
 
