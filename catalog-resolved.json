@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-11T15:55:27Z",
+  "generated_at": "2026-12-11T20:33:28Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -15134,6 +15134,292 @@
       "per_page": 100,
       "stars": 14
     },
+    "homematic-community/ccu-addon-longpressdim": {
+      "releases": [
+        {
+          "tag_name": "v0.1.6",
+          "name": "v0.1.6",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/tag/v0.1.6",
+          "published_at": "2026-11-23T21:21:10Z",
+          "assets": [
+            {
+              "name": "longpressdim-aarch64-0.1.6.tar.gz",
+              "size": 3258097,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.6/longpressdim-aarch64-0.1.6.tar.gz"
+            },
+            {
+              "name": "longpressdim-aarch64-0.1.6.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.6/longpressdim-aarch64-0.1.6.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.6.tar.gz",
+              "size": 3482842,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.6/longpressdim-armv7l-0.1.6.tar.gz"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.6.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.6/longpressdim-armv7l-0.1.6.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.6.tar.gz",
+              "size": 3609504,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.6/longpressdim-x86_64-0.1.6.tar.gz"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.6.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.6/longpressdim-x86_64-0.1.6.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.5",
+          "name": "v0.1.5",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/tag/v0.1.5",
+          "published_at": "2026-11-22T10:54:28Z",
+          "assets": [
+            {
+              "name": "longpressdim-aarch64-0.1.5.tar.gz",
+              "size": 3257875,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.5/longpressdim-aarch64-0.1.5.tar.gz"
+            },
+            {
+              "name": "longpressdim-aarch64-0.1.5.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.5/longpressdim-aarch64-0.1.5.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.5.tar.gz",
+              "size": 3483113,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.5/longpressdim-armv7l-0.1.5.tar.gz"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.5.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.5/longpressdim-armv7l-0.1.5.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.5.tar.gz",
+              "size": 3609209,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.5/longpressdim-x86_64-0.1.5.tar.gz"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.5.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.5/longpressdim-x86_64-0.1.5.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.4",
+          "name": "v0.1.4",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/tag/v0.1.4",
+          "published_at": "2026-11-17T21:14:32Z",
+          "assets": [
+            {
+              "name": "longpressdim-aarch64-0.1.4.tar.gz",
+              "size": 3254599,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.4/longpressdim-aarch64-0.1.4.tar.gz"
+            },
+            {
+              "name": "longpressdim-aarch64-0.1.4.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.4/longpressdim-aarch64-0.1.4.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.4.tar.gz",
+              "size": 3479177,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.4/longpressdim-armv7l-0.1.4.tar.gz"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.4.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.4/longpressdim-armv7l-0.1.4.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.4.tar.gz",
+              "size": 3605543,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.4/longpressdim-x86_64-0.1.4.tar.gz"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.4.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.4/longpressdim-x86_64-0.1.4.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.3",
+          "name": "v0.1.3",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/tag/v0.1.3",
+          "published_at": "2026-10-28T13:01:45Z",
+          "assets": [
+            {
+              "name": "longpressdim-aarch64-0.1.3.tar.gz",
+              "size": 3252835,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.3/longpressdim-aarch64-0.1.3.tar.gz"
+            },
+            {
+              "name": "longpressdim-aarch64-0.1.3.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.3/longpressdim-aarch64-0.1.3.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.3.tar.gz",
+              "size": 3478177,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.3/longpressdim-armv7l-0.1.3.tar.gz"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.3.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.3/longpressdim-armv7l-0.1.3.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.3.tar.gz",
+              "size": 3603910,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.3/longpressdim-x86_64-0.1.3.tar.gz"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.3.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.3/longpressdim-x86_64-0.1.3.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.2",
+          "name": "v0.1.2",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/tag/v0.1.2",
+          "published_at": "2026-10-28T08:29:37Z",
+          "assets": [
+            {
+              "name": "longpressdim-aarch64-0.1.2.tar.gz",
+              "size": 3261268,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.2/longpressdim-aarch64-0.1.2.tar.gz"
+            },
+            {
+              "name": "longpressdim-aarch64-0.1.2.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.2/longpressdim-aarch64-0.1.2.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.2.tar.gz",
+              "size": 3485657,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.2/longpressdim-armv7l-0.1.2.tar.gz"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.2.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.2/longpressdim-armv7l-0.1.2.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.2.tar.gz",
+              "size": 3613740,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.2/longpressdim-x86_64-0.1.2.tar.gz"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.2.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.2/longpressdim-x86_64-0.1.2.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.1",
+          "name": "v0.1.1",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/tag/v0.1.1",
+          "published_at": "2026-10-27T19:42:01Z",
+          "assets": [
+            {
+              "name": "longpressdim-aarch64-0.1.1.tar.gz",
+              "size": 3258867,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.1/longpressdim-aarch64-0.1.1.tar.gz"
+            },
+            {
+              "name": "longpressdim-aarch64-0.1.1.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.1/longpressdim-aarch64-0.1.1.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.1.tar.gz",
+              "size": 3483236,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.1/longpressdim-armv7l-0.1.1.tar.gz"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.1.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.1/longpressdim-armv7l-0.1.1.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.1.tar.gz",
+              "size": 3610966,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.1/longpressdim-x86_64-0.1.1.tar.gz"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.1.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.1/longpressdim-x86_64-0.1.1.tar.gz.sha256"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "v0.1.0",
+          "draft": false,
+          "prerelease": false,
+          "html_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/tag/v0.1.0",
+          "published_at": "2026-10-27T15:02:40Z",
+          "assets": [
+            {
+              "name": "longpressdim-aarch64-0.1.0.tar.gz",
+              "size": 3258676,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.0/longpressdim-aarch64-0.1.0.tar.gz"
+            },
+            {
+              "name": "longpressdim-aarch64-0.1.0.tar.gz.sha256",
+              "size": 100,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.0/longpressdim-aarch64-0.1.0.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.0.tar.gz",
+              "size": 3483045,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.0/longpressdim-armv7l-0.1.0.tar.gz"
+            },
+            {
+              "name": "longpressdim-armv7l-0.1.0.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.0/longpressdim-armv7l-0.1.0.tar.gz.sha256"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.0.tar.gz",
+              "size": 3610834,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.0/longpressdim-x86_64-0.1.0.tar.gz"
+            },
+            {
+              "name": "longpressdim-x86_64-0.1.0.tar.gz.sha256",
+              "size": 99,
+              "browser_download_url": "https://github.com/homematic-community/ccu-addon-longpressdim/releases/download/v0.1.0/longpressdim-x86_64-0.1.0.tar.gz.sha256"
+            }
+          ]
+        }
+      ],
+      "per_page": 10,
+      "stars": 0
+    },
     "homematic-community/ccu-addon-mosquitto": {
       "releases": [
         {
@@ -29053,7 +29339,7 @@
       }
     },
     {
-      "git": "https://github.com/hobbyquaker/ccu-addon-longpressdim",
+      "git": "https://github.com/homematic-community/ccu-addon-longpressdim",
       "manifest": "addon/openccu-lite.json",
       "id": "longpressdim",
       "tag": "v0.1.6",
