@@ -2,11 +2,13 @@ package literpc
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -998,4 +1000,63 @@ func TestTookWrite(t *testing.T) {
 			t.Errorf("TookWrite(%v) = %v, want %v", c.err, got, c.want)
 		}
 	}
+}
+
+// occulited B-229: a call's limit is its method's - a firmware update outlives the default, the
+// rest is cut at it - and a multicall gets the longest of its inner calls.
+func TestCallTimeoutPerMethod(t *testing.T) {
+	svc := New(Config{})
+	for _, tc := range []struct {
+		c    Call
+		want time.Duration
+	}{
+		{Call{Method: "getValue"}, DefaultTimeout},
+		{Call{Method: "updateFirmware"}, 20 * time.Minute},
+		{Call{Method: "installFirmware"}, 5 * time.Minute},
+		{Call{Method: "searchDevices"}, 5 * time.Minute},
+		{multicall("getValue", "updateFirmware"), 20 * time.Minute},
+		{multicall("getValue", "ping"), DefaultTimeout},
+	} {
+		if got := svc.CallTimeout(tc.c); got != tc.want {
+			t.Errorf("CallTimeout(%s %v) = %s, want %s", tc.c.Method, Calls(tc.c), got, tc.want)
+		}
+	}
+
+	hold := make(chan struct{})
+	defer close(hold)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		if bytes.Contains(body, []byte("slow")) {
+			select {
+			case <-time.After(300 * time.Millisecond):
+			case <-hold:
+				return
+			}
+		}
+		w.Header().Set("Content-Type", "text/xml")
+		_, _ = w.Write([]byte(`<?xml version="1.0"?><methodResponse><params><param><value>ok</value></param></params></methodResponse>`))
+	}))
+	defer srv.Close()
+	i := Interface{Name: "HmIP-RF", addr: srv.URL}
+	svc = New(Config{Timeout: 100 * time.Millisecond, Timeouts: map[string]time.Duration{"slowLong": 2 * time.Second}})
+	if _, err := svc.Forward(context.Background(), i, Call{Method: "slowShort"}); !errors.Is(err, ErrDown) || !strings.Contains(err.Error(), "slowShort: no answer within 100ms") {
+		t.Errorf("slowShort past the default: %v, want ErrDown naming the limit", err)
+	}
+	if v, err := svc.Forward(context.Background(), i, Call{Method: "slowLong"}); err != nil || xmlrpc.Q(v).String() != "ok" {
+		t.Errorf("slowLong within its own limit: %v %v", v, err)
+	}
+	if _, err := svc.Forward(context.Background(), i, multicall("slowShort", "slowLong")); err != nil {
+		t.Errorf("a multicall holding slowLong: %v", err)
+	}
+}
+
+func multicall(methods ...string) Call {
+	arr := &xmlrpc.Array{}
+	for _, m := range methods {
+		arr.Data = append(arr.Data, &xmlrpc.Value{Struct: &xmlrpc.Struct{Members: []*xmlrpc.Member{
+			{Name: "methodName", Value: &xmlrpc.Value{FlatString: m}},
+			{Name: "params", Value: &xmlrpc.Value{Array: &xmlrpc.Array{}}},
+		}}})
+	}
+	return Call{Method: "system.multicall", Params: []*xmlrpc.Value{{Array: arr}}}
 }

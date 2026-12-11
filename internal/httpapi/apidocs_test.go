@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/hobbyquaker/occulited/internal/apidoc"
 	"github.com/hobbyquaker/occulited/internal/auth"
@@ -381,6 +382,18 @@ func methodCatalogue(t *testing.T) map[string]any {
 			t.Errorf("Tier(%s %d params) = %s, the catalogue says %s", c.call.Method, len(c.call.Params), got, c.want)
 		}
 	}
+	// occulited B-229: how long a forwarded call may take to answer
+	long := map[string]int{}
+	for m, d := range literpc.MethodTimeouts {
+		long[m] = int(d / time.Second)
+	}
+	timeouts := map[string]any{
+		"description": "How long occulited waits for the interface process's answer, in seconds: default for every method not listed. " +
+			"A system.multicall gets the longest of its inner calls, each request of a JSON-RPC batch its own. " +
+			"A call cut off is answered as a process that does not answer (XML-RPC: 503 down; JSON-RPC: -32000), with \"no answer within\" in the message.",
+		"default": int(literpc.DefaultTimeout / time.Second),
+		"methods": long,
+	}
 	return map[string]any{
 		"$comment": "Generated from occulited's tier table (internal/literpc/tiers.go) by internal/httpapi's tests; " +
 			"OCCULITED_UPDATE_DOCS=1 go test ./internal/httpapi -run TestAPIDocuments rewrites it.",
@@ -393,5 +406,6 @@ func methodCatalogue(t *testing.T) map[string]any {
 		"rules":    rules,
 		"tiers":    tiers,
 		"methods":  flat,
+		"timeouts": timeouts,
 	}
 }

@@ -19,7 +19,6 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"net"
 	"net/http"
 	"net/url"
 	"sort"
@@ -55,15 +54,33 @@ const (
 	Subprotocol = "openccu-lite.rpc-events.v1"
 )
 
+// DefaultTimeout bounds a forwarded call whose method has no limit of its own.
+const DefaultTimeout = 30 * time.Second
+
+// MethodTimeouts are the methods that may take longer than DefaultTimeout to answer (occulited
+// B-229): updateFirmware answers when the transfer is over - rfd sends a BidCos device's firmware
+// over the radio, in pieces the duty cycle paces, for many minutes; installFirmware, the HmIP
+// install of a transferred firmware, answers at once on the lab but is given room; searchDevices
+// scans the wired bus. A system.multicall gets the longest limit of its inner calls. Through
+// lighttpd the client waits as long (it sets no limit on the backend's answer), and the client's
+// own limit still applies: it has to allow as much.
+var MethodTimeouts = map[string]time.Duration{
+	"updateFirmware":  20 * time.Minute,
+	"installFirmware": 5 * time.Minute,
+	"searchDevices":   5 * time.Minute,
+}
+
 // Config wires the service.
 type Config struct {
 	// Sub is task 75's subscriber: the bus the stream reads and the interface list.
 	Sub *rpcsub.Subscriber
-	// Timeout bounds one forwarded call (30 s by default: hmipserver's listDevices takes a
-	// few seconds on a Pi 3).
+	// Timeout bounds one forwarded call whose method has no limit of its own in Timeouts
+	// (DefaultTimeout when 0: hmipserver's listDevices takes a few seconds on a Pi 3).
 	Timeout time.Duration
-	Log     *slog.Logger
-	Now     func() time.Time
+	// Timeouts replaces MethodTimeouts (tests): the methods with a limit longer than Timeout.
+	Timeouts map[string]time.Duration
+	Log      *slog.Logger
+	Now      func() time.Time
 	// PerSubject and Total override the limits: PerSubject from occulited.json's
 	// rpc.streams_per_session, Total in the tests. 0 = the default.
 	PerSubject, Total int
@@ -221,7 +238,10 @@ type Service struct {
 // New makes the service.
 func New(cfg Config) *Service {
 	if cfg.Timeout == 0 {
-		cfg.Timeout = 30 * time.Second
+		cfg.Timeout = DefaultTimeout
+	}
+	if cfg.Timeouts == nil {
+		cfg.Timeouts = MethodTimeouts
 	}
 	if cfg.Log == nil {
 		cfg.Log = slog.Default()
@@ -238,7 +258,19 @@ func New(cfg Config) *Service {
 	if cfg.Heartbeat == 0 {
 		cfg.Heartbeat = Heartbeat
 	}
-	return &Service{cfg: cfg, log: cfg.Log, streams: map[string]*Stream{}, client: &http.Client{Timeout: cfg.Timeout}}
+	return &Service{cfg: cfg, log: cfg.Log, streams: map[string]*Stream{}, client: &http.Client{}}
+}
+
+// CallTimeout is how long a call may take to answer: its method's limit (Config.Timeouts), else
+// Config.Timeout; a system.multicall the longest of its inner calls.
+func (s *Service) CallTimeout(c Call) time.Duration {
+	d := s.cfg.Timeout
+	for _, ic := range Calls(c) {
+		if t, ok := s.cfg.Timeouts[ic.Method]; ok && t > d {
+			d = t
+		}
+	}
+	return d
 }
 
 // Limits are the stream limits in force: per token or session, and in total.
@@ -530,6 +562,9 @@ func (s *Service) send(ctx context.Context, i Interface, c Call) (*xmlrpc.Value,
 	if err != nil {
 		return nil, err
 	}
+	limit := s.CallTimeout(c)
+	ctx, cancel := context.WithTimeout(ctx, limit)
+	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, i.addr, bytes.NewReader(body))
 	if err != nil {
 		return nil, err
@@ -537,21 +572,25 @@ func (s *Service) send(ctx context.Context, i Interface, c Call) (*xmlrpc.Value,
 	req.Header.Set("Content-Type", "text/xml")
 	resp, err := s.client.Do(req)
 	if err != nil {
-		var ne net.Error
-		if errors.As(err, &ne) || errors.Is(err, context.DeadlineExceeded) || strings.Contains(err.Error(), "connection refused") {
-			return nil, fmt.Errorf("%w: %s: %v", ErrDown, i.Name, err)
-		}
-		return nil, fmt.Errorf("%w: %s: %v", ErrDown, i.Name, err)
+		return nil, s.downErr(ctx, i, c, limit, err)
 	}
 	defer resp.Body.Close()
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, 16<<20))
 	if err != nil {
-		return nil, fmt.Errorf("%w: %s: %v", ErrDown, i.Name, err)
+		return nil, s.downErr(ctx, i, c, limit, err)
 	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		return nil, fmt.Errorf("%w: %s: HTTP %s", ErrDown, i.Name, resp.Status)
 	}
 	return decodeResponse(raw)
+}
+
+// downErr is ErrDown for a call that got no answer; one cut off at its limit says so (B-229).
+func (s *Service) downErr(ctx context.Context, i Interface, c Call, limit time.Duration, err error) error {
+	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+		return fmt.Errorf("%w: %s: %s: no answer within %s", ErrDown, i.Name, c.Method, limit)
+	}
+	return fmt.Errorf("%w: %s: %v", ErrDown, i.Name, err)
 }
 
 // encodeCall is the request body in ISO-8859-1.

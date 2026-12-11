@@ -175,5 +175,14 @@
       "system.methodSignature"
     ]
   },
+  "timeouts": {
+    "default": 30,
+    "description": "How long occulited waits for the interface process's answer, in seconds: default for every method not listed. A system.multicall gets the longest of its inner calls, each request of a JSON-RPC batch its own. A call cut off is answered as a process that does not answer (XML-RPC: 503 down; JSON-RPC: -32000), with \"no answer within\" in the message.",
+    "methods": {
+      "installFirmware": 300,
+      "searchDevices": 300,
+      "updateFirmware": 1200
+    }
+  },
   "unknown": "rpc:admin"
 }
