@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-11T20:41:22Z",
+  "generated_at": "2026-12-12T07:43:37Z",
   "catalog": "file:///home/runner/work/occulited/occulited/catalog/catalog.json",
   "repos": {
     "SukramJ/openccu-loom": {
@@ -15287,7 +15287,7 @@
         }
       ],
       "per_page": 100,
-      "stars": 14
+      "stars": 15
     },
     "homematic-community/ccu-addon-longpressdim": {
       "releases": [
@@ -28963,7 +28963,7 @@
         }
       ],
       "per_page": 100,
-      "stars": 14
+      "stars": 15
     },
     "rdmtc/RedMatic": {
       "releases": [
